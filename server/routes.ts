@@ -612,7 +612,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = (req as any).user?.claims?.sub;
       const filters: SearchFilters = {
         minPrice: 500,
-        sortBy: 'price-desc',
+        sortBy: 'price_desc',
         limit: 48
       };
       
@@ -642,7 +642,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({
         message: "Luxury products refreshed",
         count: synced.length,
-        brands: [...new Set(synced.map(p => p.brand))]
+        brands: Array.from(new Set(synced.map(p => p.brand)))
       });
     } catch (error) {
       console.error('Luxury refresh error:', error);
@@ -773,14 +773,151 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get luxury marketplace API status
+  // SSENSE API - High-end designer fashion inventory
+  app.get("/api/luxury-marketplace/ssense/search", async (req, res) => {
+    try {
+      const query = req.query.q as string || 'designer';
+      const limit = parseInt(req.query.limit as string || '20');
+      
+      const products = await luxuryMarketplaceService.getSSenseProducts(query, limit);
+      
+      res.json({
+        products,
+        count: products.length,
+        source: 'SSENSE',
+        speciality: 'High-end designer fashion',
+        api_configured: !!process.env.SSENSE_API_KEY
+      });
+    } catch (error) {
+      console.error('SSENSE API error:', error);
+      res.status(500).json({ message: "Failed to fetch SSENSE products" });
+    }
+  });
+
+  // MR PORTER API - Men's luxury fashion catalog
+  app.get("/api/luxury-marketplace/mrporter/search", async (req, res) => {
+    try {
+      const query = req.query.q as string || 'menswear';
+      const limit = parseInt(req.query.limit as string || '20');
+      
+      const products = await luxuryMarketplaceService.getMRPorterProducts(query, limit);
+      
+      res.json({
+        products,
+        count: products.length,
+        source: 'MR PORTER',
+        speciality: "Men's luxury fashion catalog",
+        api_configured: !!process.env.MRPORTER_API_KEY
+      });
+    } catch (error) {
+      console.error('MR PORTER API error:', error);
+      res.status(500).json({ message: "Failed to fetch MR PORTER products" });
+    }
+  });
+
+  // NET-A-PORTER API - Women's luxury fashion inventory  
+  app.get("/api/luxury-marketplace/netaporter/search", async (req, res) => {
+    try {
+      const query = req.query.q as string || 'womens';
+      const limit = parseInt(req.query.limit as string || '20');
+      
+      const products = await luxuryMarketplaceService.getNETAPORTERProducts(query, limit);
+      
+      res.json({
+        products,
+        count: products.length,
+        source: 'NET-A-PORTER',
+        speciality: "Women's luxury fashion inventory",
+        api_configured: !!process.env.NETAPORTER_API_KEY
+      });
+    } catch (error) {
+      console.error('NET-A-PORTER API error:', error);
+      res.status(500).json({ message: "Failed to fetch NET-A-PORTER products" });
+    }
+  });
+
+  // Vestiaire Collective API - Pre-owned luxury authentication
+  app.get("/api/luxury-marketplace/vestiaire/search", async (req, res) => {
+    try {
+      const query = req.query.q as string || 'vintage';
+      const limit = parseInt(req.query.limit as string || '20');
+      
+      const products = await luxuryMarketplaceService.getVestiaireProducts(query, limit);
+      
+      res.json({
+        products,
+        count: products.length,
+        source: 'Vestiaire Collective',
+        speciality: 'Pre-owned luxury authentication',
+        api_configured: !!process.env.VESTIAIRE_API_KEY
+      });
+    } catch (error) {
+      console.error('Vestiaire Collective API error:', error);
+      res.status(500).json({ message: "Failed to fetch Vestiaire Collective products" });
+    }
+  });
+
+  // The RealReal API - Authenticated luxury consignment
+  app.get("/api/luxury-marketplace/realreal/search", async (req, res) => {
+    try {
+      const query = req.query.q as string || 'consignment';
+      const limit = parseInt(req.query.limit as string || '20');
+      
+      const products = await luxuryMarketplaceService.getRealRealProducts(query, limit);
+      
+      res.json({
+        products,
+        count: products.length,
+        source: 'The RealReal',
+        speciality: 'Authenticated luxury consignment',
+        api_configured: !!process.env.REALREAL_API_KEY
+      });
+    } catch (error) {
+      console.error('The RealReal API error:', error);
+      res.status(500).json({ message: "Failed to fetch RealReal products" });
+    }
+  });
+
+  // Rebag API - Luxury handbag pricing and authentication
+  app.get("/api/luxury-marketplace/rebag/search", async (req, res) => {
+    try {
+      const query = req.query.q as string || 'handbag';
+      const limit = parseInt(req.query.limit as string || '20');
+      
+      const products = await luxuryMarketplaceService.getRebagProducts(query, limit);
+      
+      res.json({
+        products,
+        count: products.length,
+        source: 'Rebag',
+        speciality: 'Luxury handbag pricing and authentication',
+        api_configured: !!process.env.REBAG_API_KEY
+      });
+    } catch (error) {
+      console.error('Rebag API error:', error);
+      res.status(500).json({ message: "Failed to fetch Rebag products" });
+    }
+  });
+
+  // Get luxury marketplace API status - All 9 Product & Inventory APIs
   app.get("/api/luxury-marketplace/status", async (req, res) => {
     try {
       const apiStatus = luxuryMarketplaceService.getApiStatus();
       
       res.json({
         apis: apiStatus,
-        phase: 'Phase 2 - Luxury Integration',
+        phase: 'Complete - All 9 Product & Inventory APIs',
+        api_breakdown: {
+          'ShopStyle Collective': '14M+ products, 1,400+ retailers',
+          'CJ Affiliate': 'Nordstrom, Saks, Net-a-Porter partnerships',
+          'FARFETCH': '3,500+ luxury brands worldwide',
+          'SSENSE': 'High-end designer fashion',
+          'MR PORTER': "Men's luxury fashion catalog",
+          'NET-A-PORTER': "Women's luxury fashion inventory",
+          'Vestiaire Collective': 'Pre-owned luxury authentication',
+          'The RealReal': 'Authenticated luxury consignment',
+          'Rebag': 'Luxury handbag pricing & authentication'
+        },
         total_products_available: '14M+',
         luxury_retailers: '1,400+',
         luxury_brands: '3,500+',

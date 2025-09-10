@@ -14,6 +14,12 @@ export default function ApiKeyCollection() {
     shopstyle: "",
     cj_api: "",
     farfetch: "",
+    ssense: "",
+    mrporter: "",
+    netaporter: "",
+    vestiaire: "",
+    realreal: "",
+    rebag: "",
     entrupy: "",
     instagram: ""
   });
@@ -79,7 +85,55 @@ export default function ApiKeyCollection() {
       ]
     },
     {
-      title: "4. Entrupy Authentication API",
+      title: "4. SSENSE API",
+      description: "High-end designer fashion inventory",
+      link: "https://www.ssense.com/en-us/men",
+      fields: [
+        { key: "ssense", label: "SSENSE_API_KEY", placeholder: "Enter your SSENSE API Key here..." }
+      ]
+    },
+    {
+      title: "5. MR PORTER API",
+      description: "Men's luxury fashion catalog from Net-a-Porter Group",
+      link: "https://www.mrporter.com/en-us/",
+      fields: [
+        { key: "mrporter", label: "MRPORTER_API_KEY", placeholder: "Enter your MR PORTER API Key here..." }
+      ]
+    },
+    {
+      title: "6. NET-A-PORTER API", 
+      description: "Women's luxury fashion inventory",
+      link: "https://www.net-a-porter.com/en-us/",
+      fields: [
+        { key: "netaporter", label: "NETAPORTER_API_KEY", placeholder: "Enter your NET-A-PORTER API Key here..." }
+      ]
+    },
+    {
+      title: "7. Vestiaire Collective API",
+      description: "Pre-owned luxury authentication and marketplace",
+      link: "https://www.vestiairecollective.com/",
+      fields: [
+        { key: "vestiaire", label: "VESTIAIRE_API_KEY", placeholder: "Enter your Vestiaire Collective API Key here..." }
+      ]
+    },
+    {
+      title: "8. The RealReal API",
+      description: "Authenticated luxury consignment marketplace",
+      link: "https://www.therealreal.com/",
+      fields: [
+        { key: "realreal", label: "REALREAL_API_KEY", placeholder: "Enter your RealReal API Key here..." }
+      ]
+    },
+    {
+      title: "9. Rebag API",
+      description: "Luxury handbag pricing and authentication",
+      link: "https://rebag.com/",
+      fields: [
+        { key: "rebag", label: "REBAG_API_KEY", placeholder: "Enter your Rebag API Key here..." }
+      ]
+    },
+    {
+      title: "10. Entrupy Authentication API",
       description: "AI-powered luxury goods authentication service",
       link: "https://www.entrupy.com/business",
       fields: [
@@ -87,7 +141,7 @@ export default function ApiKeyCollection() {
       ]
     },
     {
-      title: "5. Instagram Basic Display API",
+      title: "11. Instagram Basic Display API",
       description: "Free - Social proof and user-generated content",
       link: "https://developers.facebook.com/docs/instagram-basic-display-api/getting-started",
       fields: [

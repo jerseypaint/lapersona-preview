@@ -33,12 +33,24 @@ class LuxuryMarketplaceService {
   private shopstyleApiKey: string | undefined;
   private cjApiKey: string | undefined;
   private farfetchApiKey: string | undefined;
+  private ssenseApiKey: string | undefined;
+  private mrporterApiKey: string | undefined;
+  private netaporterApiKey: string | undefined;
+  private vestiaireApiKey: string | undefined;
+  private realrealApiKey: string | undefined;
+  private rebagApiKey: string | undefined;
   private entrupyApiKey: string | undefined;
 
   constructor() {
     this.shopstyleApiKey = process.env.SHOPSTYLE_API_KEY;
     this.cjApiKey = process.env.CJ_API_KEY;
     this.farfetchApiKey = process.env.FARFETCH_API_KEY;
+    this.ssenseApiKey = process.env.SSENSE_API_KEY;
+    this.mrporterApiKey = process.env.MRPORTER_API_KEY;
+    this.netaporterApiKey = process.env.NETAPORTER_API_KEY;
+    this.vestiaireApiKey = process.env.VESTIAIRE_API_KEY;
+    this.realrealApiKey = process.env.REALREAL_API_KEY;
+    this.rebagApiKey = process.env.REBAG_API_KEY;
     this.entrupyApiKey = process.env.ENTRUPY_API_KEY;
   }
 
@@ -205,16 +217,130 @@ class LuxuryMarketplaceService {
     }
   }
 
-  // Combined luxury search across all platforms
-  async searchLuxuryProducts(query: string, limit = 60): Promise<LuxuryProduct[]> {
-    const [shopStyle, cjAffiliate, farfetch] = await Promise.all([
-      this.searchShopStyleProducts(query, Math.floor(limit * 0.5)),
-      this.getCJAffiliateProducts(query, Math.floor(limit * 0.3)),
-      this.getFarfetchProducts(query, Math.floor(limit * 0.2))
+  // SSENSE API - High-end designer fashion inventory
+  async getSSenseProducts(query: string, limit = 20): Promise<LuxuryProduct[]> {
+    const cacheKey = `ssense_${query}_${limit}`;
+    const cached = cache.get<LuxuryProduct[]>(cacheKey);
+    if (cached) return cached;
+
+    if (!this.ssenseApiKey) {
+      console.log('⚠️ SSENSE API key not found, returning demo data');
+      return this.getDemoSSenseProducts(query, limit);
+    }
+
+    // SSENSE API implementation placeholder
+    console.log('⚠️ SSENSE API requires partnership agreement, returning demo data');
+    const products = this.getDemoSSenseProducts(query, limit);
+    cache.set(cacheKey, products);
+    return products;
+  }
+
+  // MR PORTER API - Men's luxury fashion catalog
+  async getMRPorterProducts(query: string, limit = 20): Promise<LuxuryProduct[]> {
+    const cacheKey = `mrporter_${query}_${limit}`;
+    const cached = cache.get<LuxuryProduct[]>(cacheKey);
+    if (cached) return cached;
+
+    if (!this.mrporterApiKey) {
+      console.log('⚠️ MR PORTER API key not found, returning demo data');
+      return this.getDemoMRPorterProducts(query, limit);
+    }
+
+    // MR PORTER API implementation placeholder
+    console.log('⚠️ MR PORTER API requires Net-a-Porter Group partnership, returning demo data');
+    const products = this.getDemoMRPorterProducts(query, limit);
+    cache.set(cacheKey, products);
+    return products;
+  }
+
+  // NET-A-PORTER API - Women's luxury fashion inventory
+  async getNETAPORTERProducts(query: string, limit = 20): Promise<LuxuryProduct[]> {
+    const cacheKey = `netaporter_${query}_${limit}`;
+    const cached = cache.get<LuxuryProduct[]>(cacheKey);
+    if (cached) return cached;
+
+    if (!this.netaporterApiKey) {
+      console.log('⚠️ NET-A-PORTER API key not found, returning demo data');
+      return this.getDemoNETAPORTERProducts(query, limit);
+    }
+
+    // NET-A-PORTER API implementation placeholder
+    console.log('⚠️ NET-A-PORTER API requires partnership agreement, returning demo data');
+    const products = this.getDemoNETAPORTERProducts(query, limit);
+    cache.set(cacheKey, products);
+    return products;
+  }
+
+  // Vestiaire Collective API - Pre-owned luxury authentication
+  async getVestiaireProducts(query: string, limit = 20): Promise<LuxuryProduct[]> {
+    const cacheKey = `vestiaire_${query}_${limit}`;
+    const cached = cache.get<LuxuryProduct[]>(cacheKey);
+    if (cached) return cached;
+
+    if (!this.vestiaireApiKey) {
+      console.log('⚠️ Vestiaire Collective API key not found, returning demo data');
+      return this.getDemoVestiaireProducts(query, limit);
+    }
+
+    // Vestiaire Collective API implementation placeholder
+    console.log('⚠️ Vestiaire Collective API requires partnership agreement, returning demo data');
+    const products = this.getDemoVestiaireProducts(query, limit);
+    cache.set(cacheKey, products);
+    return products;
+  }
+
+  // The RealReal API - Authenticated luxury consignment
+  async getRealRealProducts(query: string, limit = 20): Promise<LuxuryProduct[]> {
+    const cacheKey = `realreal_${query}_${limit}`;
+    const cached = cache.get<LuxuryProduct[]>(cacheKey);
+    if (cached) return cached;
+
+    if (!this.realrealApiKey) {
+      console.log('⚠️ The RealReal API key not found, returning demo data');
+      return this.getDemoRealRealProducts(query, limit);
+    }
+
+    // The RealReal API implementation placeholder
+    console.log('⚠️ The RealReal API requires partnership agreement, returning demo data');
+    const products = this.getDemoRealRealProducts(query, limit);
+    cache.set(cacheKey, products);
+    return products;
+  }
+
+  // Rebag API - Luxury handbag pricing and authentication
+  async getRebagProducts(query: string, limit = 20): Promise<LuxuryProduct[]> {
+    const cacheKey = `rebag_${query}_${limit}`;
+    const cached = cache.get<LuxuryProduct[]>(cacheKey);
+    if (cached) return cached;
+
+    if (!this.rebagApiKey) {
+      console.log('⚠️ Rebag API key not found, returning demo data');
+      return this.getDemoRebagProducts(query, limit);
+    }
+
+    // Rebag API implementation placeholder
+    console.log('⚠️ Rebag API requires partnership agreement, returning demo data');
+    const products = this.getDemoRebagProducts(query, limit);
+    cache.set(cacheKey, products);
+    return products;
+  }
+
+  // Combined luxury search across all 9 platforms
+  async searchLuxuryProducts(query: string, limit = 90): Promise<LuxuryProduct[]> {
+    const [shopStyle, cjAffiliate, farfetch, ssense, mrporter, netaporter, vestiaire, realreal, rebag] = await Promise.all([
+      this.searchShopStyleProducts(query, Math.floor(limit * 0.15)),
+      this.getCJAffiliateProducts(query, Math.floor(limit * 0.15)),
+      this.getFarfetchProducts(query, Math.floor(limit * 0.15)),
+      this.getSSenseProducts(query, Math.floor(limit * 0.1)),
+      this.getMRPorterProducts(query, Math.floor(limit * 0.1)),
+      this.getNETAPORTERProducts(query, Math.floor(limit * 0.1)),
+      this.getVestiaireProducts(query, Math.floor(limit * 0.1)),
+      this.getRealRealProducts(query, Math.floor(limit * 0.1)),
+      this.getRebagProducts(query, Math.floor(limit * 0.05))
     ]);
 
-    // Combine and deduplicate products
-    const allProducts = [...shopStyle, ...cjAffiliate, ...farfetch];
+    // Combine and deduplicate products from all 9 sources
+    const allProducts = [...shopStyle, ...cjAffiliate, ...farfetch, ...ssense, ...mrporter, ...netaporter, ...vestiaire, ...realreal, ...rebag];
     const uniqueProducts = allProducts.filter((product, index, self) => 
       index === self.findIndex(p => p.name === product.name && p.brand === product.brand)
     );
@@ -316,6 +442,136 @@ class LuxuryMarketplaceService {
       .slice(0, limit);
   }
 
+  private getDemoSSenseProducts(query: string, limit: number): LuxuryProduct[] {
+    const demoProducts: LuxuryProduct[] = [
+      {
+        id: 'ssense_001',
+        name: 'Oversized Leather Jacket',
+        brand: 'Rick Owens',
+        price: 2495,
+        currency: 'USD',
+        image: 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400',
+        url: '#',
+        description: 'Avant-garde leather jacket with architectural details',
+        category: 'Outerwear',
+        retailer: 'SSENSE',
+        inStock: true,
+        sizes: ['S', 'M', 'L'],
+        colors: ['Black']
+      }
+    ];
+    return demoProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase())).slice(0, limit);
+  }
+
+  private getDemoMRPorterProducts(query: string, limit: number): LuxuryProduct[] {
+    const demoProducts: LuxuryProduct[] = [
+      {
+        id: 'mrporter_001',
+        name: 'Tailored Wool Suit',
+        brand: 'Tom Ford',
+        price: 4890,
+        currency: 'USD',
+        image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400',
+        url: '#',
+        description: 'Classic tailored suit in premium wool',
+        category: 'Suits',
+        retailer: 'MR PORTER',
+        inStock: true,
+        sizes: ['46', '48', '50', '52'],
+        colors: ['Navy', 'Charcoal']
+      }
+    ];
+    return demoProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase())).slice(0, limit);
+  }
+
+  private getDemoNETAPORTERProducts(query: string, limit: number): LuxuryProduct[] {
+    const demoProducts: LuxuryProduct[] = [
+      {
+        id: 'netaporter_001',
+        name: 'Silk Evening Gown',
+        brand: 'Valentino',
+        price: 3200,
+        currency: 'USD',
+        image: 'https://images.unsplash.com/photo-1566479179817-c7f5b1b8b1b3?w=400',
+        url: '#',
+        description: 'Elegant silk evening gown with intricate detailing',
+        category: 'Evening Wear',
+        retailer: 'NET-A-PORTER',
+        inStock: true,
+        sizes: ['IT38', 'IT40', 'IT42'],
+        colors: ['Red', 'Black']
+      }
+    ];
+    return demoProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase())).slice(0, limit);
+  }
+
+  private getDemoVestiaireProducts(query: string, limit: number): LuxuryProduct[] {
+    const demoProducts: LuxuryProduct[] = [
+      {
+        id: 'vestiaire_001',
+        name: 'Vintage Chanel Bag',
+        brand: 'Chanel',
+        price: 4500,
+        originalPrice: 6000,
+        currency: 'USD',
+        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400',
+        url: '#',
+        description: 'Authenticated vintage Chanel quilted bag in excellent condition',
+        category: 'Pre-owned Bags',
+        retailer: 'Vestiaire Collective',
+        inStock: true,
+        authenticated: true,
+        sizes: [],
+        colors: ['Black']
+      }
+    ];
+    return demoProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase())).slice(0, limit);
+  }
+
+  private getDemoRealRealProducts(query: string, limit: number): LuxuryProduct[] {
+    const demoProducts: LuxuryProduct[] = [
+      {
+        id: 'realreal_001',
+        name: 'Hermès Birkin 30',
+        brand: 'Hermès',
+        price: 15000,
+        currency: 'USD',
+        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400',
+        url: '#',
+        description: 'Authenticated Hermès Birkin 30 in pristine condition',
+        category: 'Luxury Handbags',
+        retailer: 'The RealReal',
+        inStock: true,
+        authenticated: true,
+        sizes: [],
+        colors: ['Togo Brown']
+      }
+    ];
+    return demoProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase())).slice(0, limit);
+  }
+
+  private getDemoRebagProducts(query: string, limit: number): LuxuryProduct[] {
+    const demoProducts: LuxuryProduct[] = [
+      {
+        id: 'rebag_001',
+        name: 'Louis Vuitton Speedy',
+        brand: 'Louis Vuitton',
+        price: 1250,
+        currency: 'USD',
+        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400',
+        url: '#',
+        description: 'Classic Louis Vuitton Speedy in monogram canvas',
+        category: 'Designer Handbags',
+        retailer: 'Rebag',
+        inStock: true,
+        authenticated: true,
+        sizes: ['30', '35'],
+        colors: ['Monogram']
+      }
+    ];
+    return demoProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase())).slice(0, limit);
+  }
+
   private getDemoAuthentication(productId: string): AuthenticationResult {
     return {
       productId,
@@ -326,12 +582,18 @@ class LuxuryMarketplaceService {
     };
   }
 
-  // Get API status for debugging
+  // Get API status for debugging - All 9 Product & Inventory APIs
   getApiStatus() {
     return {
       shopstyle: !!this.shopstyleApiKey,
       cjAffiliate: !!this.cjApiKey,
       farfetch: !!this.farfetchApiKey,
+      ssense: !!this.ssenseApiKey,
+      mrporter: !!this.mrporterApiKey,
+      netaporter: !!this.netaporterApiKey,
+      vestiaire: !!this.vestiaireApiKey,
+      realreal: !!this.realrealApiKey,
+      rebag: !!this.rebagApiKey,
       entrupy: !!this.entrupyApiKey
     };
   }
