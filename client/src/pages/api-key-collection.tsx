@@ -61,21 +61,21 @@ export default function ApiKeyCollection() {
 
   const apiConfigs = [
     {
-      title: "1. ShopStyle Collective API",
-      description: "Access to 14M+ products from 1,400+ luxury retailers",
-      link: "https://help.shopstylecollective.com/hc/en-us/categories/115000180326-ShopStyle-API",
+      title: "1. Collective Voice (formerly ShopStyle)",
+      description: "Access to thousands of luxury brands - now Collective Voice",
+      link: "https://app.collectivevoice.com/signup",
       guidelines: [
-        "1. Visit ShopStyle Collective API help center",
-        "2. Review API documentation and requirements",
-        "3. Contact ShopStyle for API registration",
-        "4. Submit your fashion platform details for review",
-        "5. Wait for approval and receive API key",
+        "1. Sign up at app.collectivevoice.com/signup",
+        "2. Choose Standard (instant approval) or Advanced tier",
+        "3. Complete creator profile with platform details",
+        "4. Wait for approval (instant or 2-3 days)",
+        "5. Access dashboard and generate affiliate API key",
         "6. Copy the API key and paste it below"
       ],
-      requirements: "Business description, website URL, expected monthly API calls",
-      cost: "Free tier: 1,000 calls/month, Premium: Contact for pricing",
+      requirements: "Content creator account, blog/social media presence",
+      cost: "Free to join, earn via pay-per-click (5¢) + commission on sales",
       fields: [
-        { key: "shopstyle", label: "SHOPSTYLE_API_KEY", placeholder: "Enter your ShopStyle API Key here..." }
+        { key: "shopstyle", label: "COLLECTIVE_VOICE_API_KEY", placeholder: "Enter your Collective Voice API Key here..." }
       ]
     },
     {
