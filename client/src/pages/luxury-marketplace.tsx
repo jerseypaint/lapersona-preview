@@ -218,8 +218,10 @@ export default function LuxuryMarketplace() {
       if (!response.ok) throw new Error('Failed to fetch products');
       const allProducts = await response.json();
       
-      // Just return all products - let's not filter for now to ensure display
-      return allProducts;
+      // Filter to only show PERSONA products
+      return allProducts.filter((product: Product) => 
+        product.brand && product.brand.toLowerCase().includes('persona')
+      );
     },
     refetchOnMount: true,
   });
@@ -1080,7 +1082,7 @@ export default function LuxuryMarketplace() {
                         <div className="space-y-4">
                           <div>
                             <p className="text-xs text-black/50 uppercase tracking-[0.2em] font-medium mb-1">
-                              {typeof product.brand === 'string' ? product.brand : product.brand?.name || 'Unknown Brand'}
+                              {product.brand}
                             </p>
                             <h3 className="text-sm text-black font-light leading-snug mb-2">
                               {product.name}
@@ -1185,7 +1187,7 @@ export default function LuxuryMarketplace() {
                           <div className="flex-1 p-6">
                             <div className="flex items-start justify-between mb-4">
                               <div>
-                                <h3 className="font-semibold text-lg mb-1">{typeof product.brand === 'string' ? product.brand : product.brand?.name || 'Unknown Brand'}</h3>
+                                <h3 className="font-semibold text-lg mb-1">{product.brand}</h3>
                                 <p className="text-gray-600">{product.name}</p>
                               </div>
                               <Button
@@ -1294,7 +1296,7 @@ export default function LuxuryMarketplace() {
                 <div className="space-y-8">
                   <div>
                     <p className="text-xs text-black/40 uppercase tracking-[0.2em] font-medium mb-2">
-                      {typeof selectedProduct.brand === 'string' ? selectedProduct.brand : selectedProduct.brand?.name || 'Unknown Brand'}
+                      {selectedProduct.brand}
                     </p>
                     <h2 className="text-3xl font-extralight text-black mb-4 leading-tight tracking-wide">
                       {selectedProduct.name}

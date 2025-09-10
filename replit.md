@@ -74,41 +74,6 @@ Core entities include brands, products, categories, retailers, and users. Commer
 - **Fashion Shows**: Real-time fashion show data from Paris, Milan, New York, London Fashion Weeks.
 - **Content Integration**: 6+ fashion videos, 5+ fashion shows, editorial images integrated through `/api/media/*` endpoints.
 
-## Affiliate Commission System (ModeSens/Lyst Style)
-
-### **Latest Implementation: September 2024**
-Successfully implemented comprehensive affiliate commission system replicating ModeSens and Lyst's redirect-based monetization model.
-
-**Key Features:**
-- **Link Generation**: ModeSens-style LinkBuilder functionality for creating tracked affiliate URLs
-- **30-Day Attribution**: Cookie-based tracking matching ModeSens attribution window
-- **Commission Tiers**: 8-25% commission rates across 9 luxury marketplace APIs
-- **Real-time Tracking**: Click tracking, conversion monitoring, and commission calculation
-- **Dashboard Analytics**: Complete performance metrics similar to ModeSens ambassador dashboard
-
-**Commission Rates by Retailer:**
-- The RealReal: 25% (luxury consignment premium)
-- Vestiaire Collective: 22% (pre-owned luxury authentication)
-- Rebag: 20% (handbag specialist)
-- MR PORTER & NET-A-PORTER: 18% (luxury fashion catalogs)
-- SSENSE: 15% (high-end designer fashion)
-- CJ Affiliate: 12% (premium partnerships)
-- FARFETCH: 10% (luxury brands worldwide)
-- ShopStyle Collective: 8% (broad retailer network)
-
-**API Endpoints:**
-- `/api/affiliate/generate-link` - Generate tracked affiliate links
-- `/api/affiliate/redirect/:clickId` - Handle redirects and track clicks
-- `/api/affiliate/record-commission` - Process commission recordings
-- `/api/affiliate/stats/:affiliateId` - Individual performance dashboard
-- `/api/affiliate/admin/*` - Administrative management tools
-
-**Technical Implementation:**
-- **Attribution System**: 30-day cookie tracking with automatic expiration
-- **Caching**: 30-minute TTL for performance optimization
-- **Security**: IP tracking, user agent logging, privacy-compliant data handling
-- **Integration**: Works seamlessly with all 9 Product & Inventory APIs
-
 ## External Dependencies
 
 ### Core Infrastructure
@@ -127,4 +92,3 @@ Successfully implemented comprehensive affiliate commission system replicating M
 - **Stripe**: Payment processing infrastructure.
 - **Affiliate Networks**: Integration with major fashion retailers.
 - **Wholesale Partners**: Direct brand relationships.
-- **Affiliate Commission System**: ModeSens/Lyst-style redirect monetization with 9 luxury marketplace integrations.
