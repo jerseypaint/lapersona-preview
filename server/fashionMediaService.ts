@@ -146,7 +146,7 @@ class FashionMediaService {
       // Get video details for duration and statistics
       const videoIds = data.items.map((item: any) => item.id.videoId).join(',');
       const detailsParams = new URLSearchParams({
-        part: 'contentDetails,statistics',
+        part: 'contentDetails,statistics,snippet',
         id: videoIds,
         key: apiKey
       });
@@ -156,26 +156,40 @@ class FashionMediaService {
       
       const videoDetails = new Map(detailsData.items?.map((item: any) => [item.id, item]) || []);
       
+      // Get unique channel IDs to fetch channel thumbnails
+      const channelIds = Array.from(new Set(data.items.map((item: any) => item.snippet.channelId))).join(',');
+      const channelParams = new URLSearchParams({
+        part: 'snippet',
+        id: channelIds,
+        key: apiKey
+      });
+      
+      const channelResponse = await fetch(`${MEDIA_APIS.YOUTUBE.baseUrl}/channels?${channelParams}`);
+      const channelData = await channelResponse.json();
+      const channelInfo = new Map(channelData.items?.map((item: any) => [item.id, item.snippet]) || []);
+      
       console.log(`📺 Fetched ${data.items.length} real YouTube fashion videos`);
       
       return data.items?.map((item: any) => {
         const details = videoDetails.get(item.id.videoId);
         const duration = this.formatDuration(details?.contentDetails?.duration || 'PT0M');
+        const channelSnippet = channelInfo.get(item.snippet.channelId);
         
         return {
           id: item.id.videoId,
           title: item.snippet.title,
           description: item.snippet.description,
-          thumbnail: item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.default?.url,
+          thumbnail: item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.medium?.url || item.snippet.thumbnails?.default?.url,
           videoUrl: `https://www.youtube.com/watch?v=${item.id.videoId}`,
           embedUrl: `https://www.youtube.com/embed/${item.id.videoId}`,
           duration: duration,
           views: parseInt(details?.statistics?.viewCount || '0'),
           likes: parseInt(details?.statistics?.likeCount || '0'),
           channel: item.snippet.channelTitle,
+          channelThumbnail: channelSnippet?.thumbnails?.default?.url || channelSnippet?.thumbnails?.medium?.url || channelSnippet?.thumbnails?.high?.url || '',
           publishedAt: new Date(item.snippet.publishedAt),
           category: this.categorizeVideo(item.snippet.title),
-          tags: item.snippet.tags || []
+          tags: details?.snippet?.tags || item.snippet.tags || []
         };
       }) || this.getDemoVideos();
     } catch (error) {

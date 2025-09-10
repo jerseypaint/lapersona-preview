@@ -1169,7 +1169,7 @@ export default function FashionVideos() {
       shares: Math.floor(Math.random() * 1000),
       comments: Math.floor(Math.random() * 500),
       saves: Math.floor(Math.random() * 2000),
-      thumbnail: video.thumbnail || `/api/placeholder/400/300?text=${encodeURIComponent(video.title?.slice(0, 20) || 'Fashion')}`,
+      thumbnail: video.thumbnail || '',
       videoUrl: video.videoUrl || video.embedUrl || '#',
       description: video.description || 'Fashion video content',
       releaseDate: video.publishedAt || new Date().toISOString(),
@@ -1184,7 +1184,7 @@ export default function FashionVideos() {
       resolution: '1080p' as const,
       creator: {
         name: video.channel || 'Fashion Creator',
-        avatar: video.channelThumbnail || `/api/placeholder/40/40?text=${encodeURIComponent((video.channel || 'F')[0])}`,
+        avatar: video.channelThumbnail || `https://ui-avatars.com/api/?name=${encodeURIComponent(video.channel || 'Fashion')}&background=000&color=fff&size=40`,
         verified: true,
         subscribers: Math.floor(Math.random() * 1000000),
         level: 'pro' as const,
