@@ -5,7 +5,7 @@ const MEDIA_APIS = {
   // YouTube Data API - Fashion Videos & Documentaries
   YOUTUBE: {
     name: 'YouTube',
-    apiKey: process.env.YOUTUBE_API_KEY || 'AIzaSyDemoKey', // Free 10,000 units/day
+    apiKey: process.env.YOUTUBE_API_KEY, // Free 10,000 units/day
     baseUrl: 'https://www.googleapis.com/youtube/v3',
     channels: {
       'Vogue': 'UCRXiA3h1no_PFkb1JCP0yMA',
@@ -123,7 +123,8 @@ class FashionMediaService {
       const response = await fetch(`${MEDIA_APIS.YOUTUBE.baseUrl}/search?${params}`);
       
       if (!response.ok) {
-        console.error('YouTube API error:', response.statusText);
+        const errorData = await response.text();
+        console.error('YouTube API error:', response.status, response.statusText, errorData);
         return this.getDemoVideos();
       }
 
