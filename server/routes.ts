@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import express from "express";
+import { websocketHandler } from "./websocketHandler";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import shopRoutes from "./routes/shop";
@@ -4580,6 +4581,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use("/api/creators", creatorRoutes);
 
   const httpServer = createServer(app);
+  
+  // Initialize WebSocket handler for real-time prediction market updates
+  websocketHandler.initialize(httpServer);
 
   return httpServer;
 }
