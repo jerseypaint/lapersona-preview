@@ -158,7 +158,7 @@ export default function AffiliateDashboard() {
   const displayMetrics = metrics || mockMetrics;
   
   // Commission rates from our luxury marketplace APIs
-  const commissionRates = globalStats?.commission_rates || {
+  const commissionRates = (globalStats as any)?.commission_rates || {
     'ShopStyle Collective': 0.08,
     'CJ Affiliate': 0.12,
     'FARFETCH': 0.10,
