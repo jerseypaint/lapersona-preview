@@ -16,6 +16,7 @@ import { timeoutManager } from "./resilience";
 import { initializeAsosProducts } from "./asosProductService";
 import { initializeLuxuryProducts } from "./luxuryAffiliateService";
 import { initializeFashionMedia } from "./fashionMediaService";
+import { initializeSocialMedia } from "./socialMediaService";
 import path from "path";
 
 const app = express();
@@ -178,6 +179,11 @@ app.use((req, res, next) => {
   // Initialize fashion media content (videos, shows, images)
   initializeFashionMedia().catch(error => {
     log("Fashion media initialization failed:", error);
+  });
+
+  // Initialize social media content and feeds
+  initializeSocialMedia().catch(error => {
+    log("Social media initialization failed:", error);
   });
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {

@@ -12,6 +12,7 @@ import { seedFashionData } from "./seedFashionData";
 import { asosProductService } from "./asosProductService";
 import { luxuryAffiliateService } from "./luxuryAffiliateService";
 import { fashionMediaService } from "./fashionMediaService";
+import { socialMediaService } from "./socialMediaService";
 import { db } from "./db";
 import { userInteractions } from "@shared/schema";
 import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
@@ -751,6 +752,190 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('All media error:', error);
       res.status(500).json({ message: "Failed to fetch fashion media" });
+    }
+  });
+
+  // Social Media Routes
+  app.get('/api/social/feed', async (req, res) => {
+    try {
+      const { userId, filter, page, limit } = req.query;
+      const feed = await socialMediaService.getSocialFeed(userId as string, {
+        filter: filter as any,
+        page: parseInt(page as string) || 1,
+        limit: parseInt(limit as string) || 20
+      });
+      res.json({ posts: feed });
+    } catch (error) {
+      console.error('Error fetching social feed:', error);
+      res.status(500).json({ error: 'Failed to fetch social feed' });
+    }
+  });
+
+  app.get('/api/social/user/:username', async (req, res) => {
+    try {
+      const { username } = req.params;
+      const user = await socialMediaService.getUserProfile(username);
+      res.json(user);
+    } catch (error) {
+      console.error('Error fetching user profile:', error);
+      res.status(500).json({ error: 'Failed to fetch user profile' });
+    }
+  });
+
+  app.post('/api/social/follow', async (req, res) => {
+    try {
+      const { userId, targetUserId } = req.body;
+      const result = await socialMediaService.toggleFollow(userId, targetUserId);
+      res.json(result);
+    } catch (error) {
+      console.error('Error toggling follow:', error);
+      res.status(500).json({ error: 'Failed to update follow status' });
+    }
+  });
+
+  app.post('/api/social/posts', async (req, res) => {
+    try {
+      const { userId, content, images, videoUrl, hashtags, location } = req.body;
+      const result = await socialMediaService.createPost(userId, {
+        content,
+        images,
+        videoUrl,
+        hashtags,
+        location
+      });
+      res.json(result);
+    } catch (error) {
+      console.error('Error creating post:', error);
+      res.status(500).json({ error: 'Failed to create post' });
+    }
+  });
+
+  app.post('/api/social/like', async (req, res) => {
+    try {
+      const { userId, postId } = req.body;
+      const result = await socialMediaService.toggleLike(userId, postId);
+      res.json(result);
+    } catch (error) {
+      console.error('Error toggling like:', error);
+      res.status(500).json({ error: 'Failed to update like status' });
+    }
+  });
+
+  app.get('/api/social/live-streams', async (req, res) => {
+    try {
+      const { category } = req.query;
+      const streams = await socialMediaService.getLiveStreams(category as string);
+      res.json({ streams });
+    } catch (error) {
+      console.error('Error fetching live streams:', error);
+      res.status(500).json({ error: 'Failed to fetch live streams' });
+    }
+  });
+
+  app.post('/api/social/live-streams', async (req, res) => {
+    try {
+      const { userId, title, description, category, tags } = req.body;
+      const result = await socialMediaService.startLiveStream(userId, {
+        title,
+        description,
+        category,
+        tags
+      });
+      res.json(result);
+    } catch (error) {
+      console.error('Error starting live stream:', error);
+      res.status(500).json({ error: 'Failed to start live stream' });
+    }
+  });
+
+  app.get('/api/social/chat/:roomId', async (req, res) => {
+    try {
+      const { roomId } = req.params;
+      const { limit, before } = req.query;
+      const messages = await socialMediaService.getChatMessages(roomId, {
+        limit: parseInt(limit as string) || 50,
+        before: before as string
+      });
+      res.json({ messages });
+    } catch (error) {
+      console.error('Error fetching chat messages:', error);
+      res.status(500).json({ error: 'Failed to fetch chat messages' });
+    }
+  });
+
+  app.post('/api/social/chat/:roomId', async (req, res) => {
+    try {
+      const { roomId } = req.params;
+      const { userId, message } = req.body;
+      const result = await socialMediaService.sendChatMessage(userId, roomId, message);
+      res.json(result);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      res.status(500).json({ error: 'Failed to send message' });
+    }
+  });
+
+  app.get('/api/social/trending', async (req, res) => {
+    try {
+      const hashtags = await socialMediaService.getTrendingHashtags();
+      res.json({ hashtags });
+    } catch (error) {
+      console.error('Error fetching trending hashtags:', error);
+      res.status(500).json({ error: 'Failed to fetch trending hashtags' });
+    }
+  });
+
+  app.get('/api/social/influencers', async (req, res) => {
+    try {
+      const influencers = await socialMediaService.getFashionInfluencers();
+      res.json({ influencers });
+    } catch (error) {
+      console.error('Error fetching influencers:', error);
+      res.status(500).json({ error: 'Failed to fetch influencers' });
+    }
+  });
+
+  app.get('/api/social/instagram/:userId', async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const posts = await socialMediaService.getInstagramPosts(userId);
+      res.json({ posts });
+    } catch (error) {
+      console.error('Error fetching Instagram posts:', error);
+      res.status(500).json({ error: 'Failed to fetch Instagram posts' });
+    }
+  });
+
+  app.get('/api/social/tiktok/:userId', async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const videos = await socialMediaService.getTikTokVideos(userId);
+      res.json({ videos });
+    } catch (error) {
+      console.error('Error fetching TikTok videos:', error);
+      res.status(500).json({ error: 'Failed to fetch TikTok videos' });
+    }
+  });
+
+  app.get('/api/social/twitter/:username', async (req, res) => {
+    try {
+      const { username } = req.params;
+      const posts = await socialMediaService.getTwitterPosts(username);
+      res.json({ posts });
+    } catch (error) {
+      console.error('Error fetching Twitter posts:', error);
+      res.status(500).json({ error: 'Failed to fetch Twitter posts' });
+    }
+  });
+
+  app.get('/api/social/all', async (req, res) => {
+    try {
+      const { userId } = req.query;
+      const content = await socialMediaService.getAllSocialContent(userId as string);
+      res.json(content);
+    } catch (error) {
+      console.error('Error fetching social content:', error);
+      res.status(500).json({ error: 'Failed to fetch social content' });
     }
   });
 
