@@ -53,6 +53,27 @@ export default function LuxuryMarketplace() {
   const [wishlist, setWishlist] = useState<Set<string>>(new Set());
   const [sortBy, setSortBy] = useState("popularity");
   const [priceRange, setPriceRange] = useState([0, 5000]);
+  
+  // Fetch real luxury products from API
+  const { data: productsData, isLoading: productsLoading } = useQuery({
+    queryKey: ['/api/luxury-marketplace/search', searchQuery || 'designer fashion'],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      params.append('q', searchQuery || 'designer fashion');
+      params.append('limit', '20');
+      const response = await fetch(`/api/luxury-marketplace/search?${params}`);
+      return response.json();
+    }
+  });
+  
+  // Fetch trending products
+  const { data: trendingData } = useQuery({
+    queryKey: ['/api/products/trending'],
+    queryFn: async () => {
+      const response = await fetch('/api/products/trending');
+      return response.json();
+    }
+  });
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
