@@ -282,10 +282,16 @@ export default function ApiKeyCollection() {
                     variant="outline"
                     size="sm"
                     className="bg-white text-black hover:bg-gray-100"
-                    onClick={() => window.open(config.link, '_blank')}
+                    onClick={() => {
+                      if (config.link.startsWith('mailto:')) {
+                        window.location.href = config.link;
+                      } else {
+                        window.open(config.link, '_blank');
+                      }
+                    }}
                   >
                     <ExternalLink className="w-4 h-4 mr-2" />
-                    Get API Key
+                    {config.link.startsWith('mailto:') ? 'Contact Team' : 'Get API Key'}
                   </Button>
                 </div>
               </CardHeader>
