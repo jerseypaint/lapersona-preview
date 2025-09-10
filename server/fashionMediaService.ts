@@ -107,6 +107,11 @@ class FashionMediaService {
   } = {}) {
     const apiKey = MEDIA_APIS.YOUTUBE.apiKey;
     
+    if (!apiKey) {
+      console.log('📺 No YouTube API key, returning demo videos');
+      return this.getDemoVideos();
+    }
+    
     try {
       const searchQuery = options.category ? `${query} ${options.category}` : query;
       const searchParams: Record<string, string> = {
@@ -115,10 +120,10 @@ class FashionMediaService {
         type: 'video',
         maxResults: (options.maxResults || 20).toString(),
         order: 'relevance',
-        videoDuration: options.category === 'documentary' ? 'long' : 'medium'
+        videoDuration: options.category === 'documentary' ? 'long' : 'medium',
+        key: apiKey
       };
 
-      if (apiKey) searchParams.key = apiKey;
       if (options.channelId) searchParams.channelId = options.channelId;
 
       const params = new URLSearchParams(searchParams);
@@ -133,22 +138,65 @@ class FashionMediaService {
 
       const data = await response.json();
       
-      return data.items?.map((item: any) => ({
-        id: item.id.videoId,
-        title: item.snippet.title,
-        description: item.snippet.description,
-        thumbnail: item.snippet.thumbnails.high.url,
-        videoUrl: `https://www.youtube.com/watch?v=${item.id.videoId}`,
-        embedUrl: `https://www.youtube.com/embed/${item.id.videoId}`,
-        channel: item.snippet.channelTitle,
-        publishedAt: new Date(item.snippet.publishedAt),
-        category: this.categorizeVideo(item.snippet.title),
-        tags: item.snippet.tags || []
-      })) || this.getDemoVideos();
+      if (!data.items || data.items.length === 0) {
+        console.log('📺 No videos found, returning demo videos');
+        return this.getDemoVideos();
+      }
+      
+      // Get video details for duration and statistics
+      const videoIds = data.items.map((item: any) => item.id.videoId).join(',');
+      const detailsParams = new URLSearchParams({
+        part: 'contentDetails,statistics',
+        id: videoIds,
+        key: apiKey
+      });
+      
+      const detailsResponse = await fetch(`${MEDIA_APIS.YOUTUBE.baseUrl}/videos?${detailsParams}`);
+      const detailsData = await detailsResponse.json();
+      
+      const videoDetails = new Map(detailsData.items?.map((item: any) => [item.id, item]) || []);
+      
+      console.log(`📺 Fetched ${data.items.length} real YouTube fashion videos`);
+      
+      return data.items?.map((item: any) => {
+        const details = videoDetails.get(item.id.videoId);
+        const duration = this.formatDuration(details?.contentDetails?.duration || 'PT0M');
+        
+        return {
+          id: item.id.videoId,
+          title: item.snippet.title,
+          description: item.snippet.description,
+          thumbnail: item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.default?.url,
+          videoUrl: `https://www.youtube.com/watch?v=${item.id.videoId}`,
+          embedUrl: `https://www.youtube.com/embed/${item.id.videoId}`,
+          duration: duration,
+          views: parseInt(details?.statistics?.viewCount || '0'),
+          likes: parseInt(details?.statistics?.likeCount || '0'),
+          channel: item.snippet.channelTitle,
+          publishedAt: new Date(item.snippet.publishedAt),
+          category: this.categorizeVideo(item.snippet.title),
+          tags: item.snippet.tags || []
+        };
+      }) || this.getDemoVideos();
     } catch (error) {
       console.error('YouTube fetch error:', error);
       return this.getDemoVideos();
     }
+  }
+  
+  // Format YouTube duration from ISO 8601 to readable format
+  private formatDuration(isoDuration: string): string {
+    const match = isoDuration.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+    if (!match) return '0:00';
+    
+    const hours = match[1] ? parseInt(match[1]) : 0;
+    const minutes = match[2] ? parseInt(match[2]) : 0;
+    const seconds = match[3] ? parseInt(match[3]) : 0;
+    
+    if (hours > 0) {
+      return `${hours}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   }
 
   // Fetch Fashion Images from Unsplash

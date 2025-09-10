@@ -931,6 +931,74 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Fashion Media Endpoints
   
+  // Fashion News API endpoints
+  app.get("/api/news/fashion", async (req, res) => {
+    try {
+      const { newsApiService } = await import('./newsApiService');
+      
+      const { q, sortBy, pageSize, page } = req.query;
+      
+      const news = await newsApiService.getFashionNews({
+        query: q as string,
+        sortBy: sortBy as 'relevancy' | 'popularity' | 'publishedAt',
+        pageSize: pageSize ? parseInt(pageSize as string) : 20,
+        page: page ? parseInt(page as string) : 1
+      });
+      
+      res.json(news);
+    } catch (error) {
+      console.error('Fashion news error:', error);
+      res.status(500).json({ message: "Failed to fetch fashion news", articles: [] });
+    }
+  });
+  
+  app.get("/api/news/trending", async (req, res) => {
+    try {
+      const { newsApiService } = await import('./newsApiService');
+      
+      const { country } = req.query;
+      const news = await newsApiService.getTrendingFashionHeadlines(country as string || 'us');
+      
+      res.json(news);
+    } catch (error) {
+      console.error('Trending news error:', error);
+      res.status(500).json({ message: "Failed to fetch trending news", articles: [] });
+    }
+  });
+  
+  app.get("/api/news/fashion-week", async (req, res) => {
+    try {
+      const { newsApiService } = await import('./newsApiService');
+      
+      const { city } = req.query;
+      const news = await newsApiService.getFashionWeekNews(city as string);
+      
+      res.json(news);
+    } catch (error) {
+      console.error('Fashion week news error:', error);
+      res.status(500).json({ message: "Failed to fetch fashion week news", articles: [] });
+    }
+  });
+  
+  app.get("/api/news/brand/:brand", async (req, res) => {
+    try {
+      const { newsApiService } = await import('./newsApiService');
+      
+      const { brand } = req.params;
+      const { pageSize } = req.query;
+      
+      const news = await newsApiService.searchBrandNews(
+        brand,
+        pageSize ? parseInt(pageSize as string) : 10
+      );
+      
+      res.json(news);
+    } catch (error) {
+      console.error('Brand news error:', error);
+      res.status(500).json({ message: "Failed to fetch brand news", articles: [] });
+    }
+  });
+  
   // Get fashion videos (runway shows, documentaries, tutorials)
   app.get("/api/media/videos", async (req, res) => {
     try {

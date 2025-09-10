@@ -64,6 +64,7 @@ const CreatorRewardsPlatform = lazy(() => import("@/pages/creator-rewards-platfo
 const CreatorUpload = lazy(() => import("@/pages/creator-upload"));
 const FashionNewsEditorial = lazy(() => import("@/pages/fashion-news-editorial-white"));
 const FashionNews = lazy(() => import("@/pages/fashion-news"));
+const FashionNewsLive = lazy(() => import("@/pages/fashion-news-live"));
 const FashionEducation = lazy(() => import("@/pages/fashion-education"));
 const PlatformEntry = lazy(() => import("@/pages/platform-entry"));
 const FashionJobs = lazy(() => import("@/pages/fashion-jobs"));
@@ -215,6 +216,7 @@ function Router() {
           <Route path="/creator-upload" component={CreatorUpload} />
           <Route path="/fashion-news" component={FashionNews} />
           <Route path="/fashion-news-editorial" component={FashionNewsEditorial} />
+          <Route path="/fashion-news-live" component={FashionNewsLive} />
           <Route path="/fashion-education" component={FashionEducation} />
           <Route path="/fashion-jobs" component={FashionJobs} />
           <Route path="/talent-hub" component={TalentHub} />
