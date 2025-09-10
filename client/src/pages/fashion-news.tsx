@@ -735,7 +735,14 @@ const FashionNews = () => {
               {featuredArticles.slice(0, 2).map((article) => (
                 <Card key={article.id} className="bg-white border-black border-2 overflow-hidden group hover:shadow-lg transition-shadow">
                   <div className="relative">
-                    <div className="w-full h-64 bg-black"></div>
+                    <img 
+                      src={article.imageUrl} 
+                      alt={article.title}
+                      className="w-full h-64 object-cover"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = `https://source.unsplash.com/random/800x400/?fashion&sig=${article.id}`;
+                      }}
+                    />
                     {article.videoUrl && (
                       <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
                         <Play className="h-12 w-12 text-white" />
@@ -826,7 +833,14 @@ const FashionNews = () => {
                 <Card key={article.id} className="bg-white border border-gray-200 overflow-hidden group hover:shadow-md transition-shadow">
                   <div className="flex flex-col sm:flex-row">
                     <div className="relative sm:w-48 h-32 sm:h-auto">
-                      <div className="w-full h-full bg-black"></div>
+                      <img 
+                        src={article.imageUrl} 
+                        alt={article.title}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = `https://source.unsplash.com/random/400x300/?fashion&sig=${article.id}`;
+                        }}
+                      />
                       {article.videoUrl && (
                         <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
                           <Play className="h-6 w-6 text-white" />
@@ -1031,7 +1045,14 @@ const FashionNews = () => {
               </div>
 
               {/* Article Image */}
-              <div className="w-full h-64 bg-black rounded-lg mb-6"></div>
+              <img 
+                src={breakingNews[0].imageUrl} 
+                alt={breakingNews[0].title}
+                className="w-full h-64 object-cover rounded-lg mb-6"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = `https://source.unsplash.com/random/1200x400/?fashion,news&sig=${breakingNews[0].id}`;
+                }}
+              />
 
               {/* Article Content */}
               <div className="prose max-w-none">
@@ -1220,7 +1241,14 @@ const FashionNews = () => {
                     <Card key={article.id} className="border-2 border-gray-200 hover:border-black transition-colors">
                       <CardContent className="p-4">
                         <div className="flex gap-4">
-                          <div className="w-20 h-16 bg-black rounded"></div>
+                          <img 
+                            src={article.imageUrl} 
+                            alt={article.title}
+                            className="w-20 h-16 object-cover rounded"
+                            onError={(e) => {
+                              (e.target as HTMLImageElement).src = `https://source.unsplash.com/random/200x150/?fashion&sig=${article.id}`;
+                            }}
+                          />
                           <div className="flex-1">
                             <h4 className="font-semibold text-black mb-2">{article.title}</h4>
                             <p className="text-sm text-gray-600 mb-2">{article.excerpt}</p>
