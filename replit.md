@@ -1,7 +1,7 @@
 # FashionSense - Advanced Luxury Fashion Marketplace
 
 ## Overview
-FashionSense is a sophisticated full-stack fashion marketplace application that combines AI-powered product discovery, affiliate monetization, and luxury brand integration. The platform serves as a comprehensive fashion ecosystem featuring celebrity outfit scanning, trend prediction, social commerce, and wholesale purchasing capabilities. Its business vision includes generating revenue through affiliate marketing, premium AI features, a wholesale platform, celebrity outfit analysis, and an advertising dashboard.
+FashionSense is a sophisticated full-stack fashion marketplace application that combines AI-powered product discovery, affiliate monetization, and luxury brand integration. The platform serves as a comprehensive fashion ecosystem featuring celebrity outfit scanning, trend prediction, social commerce, and wholesale purchasing capabilities. Its business vision includes generating revenue through affiliate marketing, premium AI features, a wholesale platform, celebrity outfit analysis, and an advertising dashboard. Now enhanced with real-time fashion content including documentaries, runway shows, and editorial videos streamed directly from major fashion weeks and luxury brands.
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
@@ -67,6 +67,12 @@ Core entities include brands, products, categories, retailers, and users. Commer
 - **Fashion Authority LIVE**: Unified platform combining live fashion shows with expert authority analysis, featuring multi-camera streaming, backstage access, real-time shopping, and immersive VR experiences.
 - **Advanced Wishlist Platform**: Unified platform for collection management, item management, intelligent price tracking, AI-powered recommendations, and comprehensive analytics.
 - **Advanced Talent Hub**: Redesigned into a comprehensive professional platform with enhanced talent profiles, advanced search and filtering, portfolio management, and analytics dashboard.
+
+### Media Content Services
+- **Fashion Media API**: Provides fashion videos, documentaries, and fashion show content.
+- **Video Categories**: Documentaries, runway shows, tutorials, behind-the-scenes, editorial content.
+- **Fashion Shows**: Real-time fashion show data from Paris, Milan, New York, London Fashion Weeks.
+- **Content Integration**: 6+ fashion videos, 5+ fashion shows, editorial images integrated through `/api/media/*` endpoints.
 
 ## External Dependencies
 
