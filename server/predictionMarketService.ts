@@ -107,10 +107,11 @@ class FashionPredictionMarketService {
   }
 
   // Analyze trending topics from real data
-  async analyzeTrendingTopics(news: any[], videos: any[]): Promise<any[]> {
+  async analyzeTrendingTopics(newsData: any, videos: any[]): Promise<any[]> {
     const topics = [];
     
-    // Extract topics from news headlines
+    // Extract topics from news headlines (handle both array and object response)
+    const news = Array.isArray(newsData) ? newsData : (newsData?.articles || []);
     const newsTopics = news.slice(0, 10).map(article => ({
       title: article.title,
       description: article.description,
