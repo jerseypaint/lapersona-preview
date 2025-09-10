@@ -14,6 +14,7 @@ import { luxuryAffiliateService } from "./luxuryAffiliateService";
 import { fashionMediaService } from "./fashionMediaService";
 import { socialMediaService } from "./socialMediaService";
 import { luxuryMarketplaceService } from "./luxuryMarketplaceService";
+import { affiliateCommissionService } from "./affiliateCommissionService";
 import { db } from "./db";
 import { userInteractions } from "@shared/schema";
 import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
@@ -926,6 +927,251 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('API status error:', error);
       res.status(500).json({ message: "Failed to get API status" });
+    }
+  });
+
+  // Affiliate Commission System - ModeSens/Lyst Style
+  
+  // Generate affiliate link (like ModeSens LinkBuilder)
+  app.post("/api/affiliate/generate-link", async (req, res) => {
+    try {
+      const { affiliateId, productUrl, retailer, productId } = req.body;
+      
+      if (!affiliateId || !productUrl || !retailer) {
+        return res.status(400).json({ 
+          message: "Missing required fields: affiliateId, productUrl, retailer" 
+        });
+      }
+
+      const affiliateLink = affiliateCommissionService.generateAffiliateLink(
+        affiliateId,
+        productUrl,
+        retailer,
+        productId
+      );
+
+      res.json({
+        success: true,
+        affiliate_link: affiliateLink,
+        original_url: productUrl,
+        retailer,
+        affiliate_id: affiliateId,
+        commission_rate: affiliateCommissionService.getCommissionRates()[retailer] || 0.10
+      });
+    } catch (error) {
+      console.error('Affiliate link generation error:', error);
+      res.status(500).json({ message: "Failed to generate affiliate link" });
+    }
+  });
+
+  // Handle affiliate redirect and track clicks
+  app.get("/api/affiliate/redirect/:clickId", async (req, res) => {
+    try {
+      const { clickId } = req.params;
+      const { aid: affiliateId, retailer, url, pid: productId } = req.query;
+
+      if (!affiliateId || !retailer || !url) {
+        return res.status(400).json({ message: "Invalid redirect parameters" });
+      }
+
+      const destinationUrl = decodeURIComponent(url as string);
+
+      // Track the click
+      await affiliateCommissionService.trackClick(
+        clickId,
+        affiliateId as string,
+        destinationUrl,
+        retailer as string,
+        req,
+        productId as string
+      );
+
+      // Set attribution cookie
+      res.cookie(`affiliate_${clickId}`, JSON.stringify({
+        affiliateId,
+        retailer,
+        clickId,
+        timestamp: Date.now()
+      }), {
+        maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production'
+      });
+
+      // Redirect to actual product page
+      res.redirect(302, destinationUrl);
+    } catch (error) {
+      console.error('Affiliate redirect error:', error);
+      res.status(500).json({ message: "Redirect failed" });
+    }
+  });
+
+  // Record commission from sale (webhook endpoint)
+  app.post("/api/affiliate/record-commission", async (req, res) => {
+    try {
+      const { clickId, saleAmount, orderId } = req.body;
+
+      if (!clickId || !saleAmount) {
+        return res.status(400).json({ 
+          message: "Missing required fields: clickId, saleAmount" 
+        });
+      }
+
+      const commission = await affiliateCommissionService.recordCommission(
+        clickId,
+        parseFloat(saleAmount),
+        orderId
+      );
+
+      if (!commission) {
+        return res.status(404).json({ 
+          message: "Click not found or attribution window expired" 
+        });
+      }
+
+      res.json({
+        success: true,
+        commission,
+        message: `Commission of $${commission.commissionAmount.toFixed(2)} recorded`
+      });
+    } catch (error) {
+      console.error('Commission recording error:', error);
+      res.status(500).json({ message: "Failed to record commission" });
+    }
+  });
+
+  // Get affiliate dashboard stats (like ModeSens ambassador dashboard)
+  app.get("/api/affiliate/stats/:affiliateId", async (req, res) => {
+    try {
+      const { affiliateId } = req.params;
+      const stats = affiliateCommissionService.getAffiliateStats(affiliateId);
+
+      res.json({
+        affiliate_id: affiliateId,
+        performance: {
+          total_clicks: stats.totalClicks,
+          total_conversions: stats.totalConversions,
+          conversion_rate: `${stats.conversionRate.toFixed(2)}%`,
+          total_commissions: `$${stats.totalCommissions.toFixed(2)}`,
+          pending_commissions: `$${stats.pendingCommissions.toFixed(2)}`,
+          paid_commissions: `$${stats.paidCommissions.toFixed(2)}`
+        },
+        top_retailers: stats.topRetailers,
+        recent_activity: stats.recentActivity.slice(0, 5).map(click => ({
+          retailer: click.retailer,
+          clicked_at: click.clickedAt,
+          product_id: click.productId
+        })),
+        commission_rates: affiliateCommissionService.getCommissionRates()
+      });
+    } catch (error) {
+      console.error('Affiliate stats error:', error);
+      res.status(500).json({ message: "Failed to get affiliate stats" });
+    }
+  });
+
+  // Get global affiliate program stats (admin)
+  app.get("/api/affiliate/admin/global-stats", async (req, res) => {
+    try {
+      const globalStats = affiliateCommissionService.getGlobalStats();
+      
+      res.json({
+        program_overview: {
+          total_clicks: globalStats.totalClicks,
+          total_commissions: globalStats.totalCommissions,
+          total_revenue: `$${globalStats.totalRevenue.toFixed(2)}`,
+          conversion_rate: `${globalStats.conversionRate.toFixed(2)}%`,
+          active_retailers: globalStats.activeRetailers
+        },
+        top_affiliates: globalStats.topAffiliates.map(affiliate => ({
+          affiliate_id: affiliate.affiliateId,
+          total_clicks: affiliate.clicks,
+          total_commissions: `$${affiliate.commissions.toFixed(2)}`
+        })),
+        commission_rates: affiliateCommissionService.getCommissionRates()
+      });
+    } catch (error) {
+      console.error('Global stats error:', error);
+      res.status(500).json({ message: "Failed to get global stats" });
+    }
+  });
+
+  // Update commission status (admin)
+  app.patch("/api/affiliate/admin/commission/:commissionId/status", async (req, res) => {
+    try {
+      const { commissionId } = req.params;
+      const { status } = req.body;
+
+      if (!['pending', 'confirmed', 'paid', 'reversed'].includes(status)) {
+        return res.status(400).json({ 
+          message: "Invalid status. Must be: pending, confirmed, paid, or reversed" 
+        });
+      }
+
+      const updated = affiliateCommissionService.updateCommissionStatus(commissionId, status);
+      
+      if (!updated) {
+        return res.status(404).json({ message: "Commission not found" });
+      }
+
+      res.json({ 
+        success: true, 
+        message: `Commission ${commissionId} status updated to ${status}` 
+      });
+    } catch (error) {
+      console.error('Commission status update error:', error);
+      res.status(500).json({ message: "Failed to update commission status" });
+    }
+  });
+
+  // Get all affiliate clicks (admin)
+  app.get("/api/affiliate/admin/clicks", async (req, res) => {
+    try {
+      const limit = parseInt(req.query.limit as string || '50');
+      const clicks = affiliateCommissionService.getAllClicks().slice(0, limit);
+      
+      res.json({
+        total_clicks: clicks.length,
+        clicks: clicks.map(click => ({
+          id: click.id,
+          affiliate_id: click.affiliateId,
+          retailer: click.retailer,
+          product_id: click.productId,
+          clicked_at: click.clickedAt,
+          ip_address: click.ipAddress.substring(0, 8) + '***', // Privacy
+          user_agent: click.userAgent.substring(0, 50) + '...'
+        }))
+      });
+    } catch (error) {
+      console.error('Admin clicks error:', error);
+      res.status(500).json({ message: "Failed to get clicks data" });
+    }
+  });
+
+  // Get all commissions (admin)
+  app.get("/api/affiliate/admin/commissions", async (req, res) => {
+    try {
+      const limit = parseInt(req.query.limit as string || '50');
+      const commissions = affiliateCommissionService.getAllCommissions().slice(0, limit);
+      
+      res.json({
+        total_commissions: commissions.length,
+        commissions: commissions.map(comm => ({
+          id: comm.id,
+          affiliate_id: comm.affiliateId,
+          retailer: comm.retailer,
+          sale_amount: `$${comm.saleAmount.toFixed(2)}`,
+          commission_rate: `${(comm.commissionRate * 100).toFixed(1)}%`,
+          commission_amount: `$${comm.commissionAmount.toFixed(2)}`,
+          status: comm.status,
+          created_at: comm.createdAt,
+          confirmed_at: comm.confirmedAt,
+          paid_at: comm.paidAt
+        }))
+      });
+    } catch (error) {
+      console.error('Admin commissions error:', error);
+      res.status(500).json({ message: "Failed to get commissions data" });
     }
   });
 

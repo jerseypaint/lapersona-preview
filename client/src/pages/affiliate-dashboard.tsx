@@ -2,6 +2,10 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
 import { 
   TrendingUp, 
   DollarSign, 
@@ -11,7 +15,10 @@ import {
   BarChart3,
   Target,
   ArrowUpRight,
-  Calendar
+  Calendar,
+  Copy,
+  MousePointer,
+  Star
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -39,7 +46,26 @@ interface AffiliateMetrics {
 }
 
 export default function AffiliateDashboard() {
+  const { toast } = useToast();
   const [timeRange, setTimeRange] = useState("30d");
+  const [affiliateId] = useState("affiliate_demo_001");
+  const [linkForm, setLinkForm] = useState({
+    productUrl: "",
+    retailer: "",
+    productId: ""
+  });
+  const [generatedLink, setGeneratedLink] = useState("");
+
+  // Get real affiliate stats from our ModeSens/Lyst API
+  const { data: stats, isLoading: statsLoading } = useQuery({
+    queryKey: ['/api/affiliate/stats', affiliateId],
+    enabled: !!affiliateId
+  });
+
+  // Get commission rates
+  const { data: globalStats } = useQuery({
+    queryKey: ['/api/affiliate/admin/global-stats']
+  });
 
   const { data: metrics, isLoading } = useQuery<AffiliateMetrics>({
     queryKey: ["/api/affiliate/metrics", timeRange],
@@ -130,6 +156,69 @@ export default function AffiliateDashboard() {
   };
 
   const displayMetrics = metrics || mockMetrics;
+  
+  // Commission rates from our luxury marketplace APIs
+  const commissionRates = globalStats?.commission_rates || {
+    'ShopStyle Collective': 0.08,
+    'CJ Affiliate': 0.12,
+    'FARFETCH': 0.10,
+    'SSENSE': 0.15,
+    'MR PORTER': 0.18,
+    'NET-A-PORTER': 0.18,
+    'Vestiaire Collective': 0.22,
+    'The RealReal': 0.25,
+    'Rebag': 0.20
+  };
+
+  const retailers = Object.keys(commissionRates);
+
+  const handleGenerateLink = async () => {
+    if (!linkForm.productUrl || !linkForm.retailer) {
+      toast({
+        title: "Missing Information",
+        description: "Please provide product URL and select a retailer",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/affiliate/generate-link', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          affiliateId,
+          productUrl: linkForm.productUrl,
+          retailer: linkForm.retailer,
+          productId: linkForm.productId
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        setGeneratedLink(data.affiliate_link);
+        toast({
+          title: "Affiliate Link Generated!",
+          description: `Commission rate: ${(data.commission_rate * 100).toFixed(1)}%`,
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Generation Failed",
+        description: "Unable to generate affiliate link",
+        variant: "destructive"
+      });
+    }
+  };
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast({
+      title: "Copied!",
+      description: "Affiliate link copied to clipboard",
+    });
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 p-6">
@@ -200,6 +289,126 @@ export default function AffiliateDashboard() {
             <CardContent>
               <div className="text-2xl font-bold">{displayMetrics.conversionRate}%</div>
               <p className="text-xs text-green-600">Above industry average</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Affiliate Link Generator - ModeSens Style */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card className="border-0 bg-white/70 backdrop-blur-sm">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <ExternalLink className="h-5 w-5 text-purple-600" />
+                Generate Affiliate Link
+                <Badge className="bg-purple-100 text-purple-800">ModeSens Style</Badge>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <Label htmlFor="product-url" className="text-gray-700">Product URL</Label>
+                <Input
+                  id="product-url"
+                  data-testid="input-product-url"
+                  placeholder="https://www.farfetch.com/shopping/women/..."
+                  value={linkForm.productUrl}
+                  onChange={(e) => setLinkForm(prev => ({ ...prev, productUrl: e.target.value }))}
+                  className="mt-1"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="retailer" className="text-gray-700">Retailer</Label>
+                <Select 
+                  value={linkForm.retailer} 
+                  onValueChange={(value) => setLinkForm(prev => ({ ...prev, retailer: value }))}
+                >
+                  <SelectTrigger data-testid="select-retailer" className="mt-1">
+                    <SelectValue placeholder="Select retailer" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {retailers.map(retailer => (
+                      <SelectItem key={retailer} value={retailer}>
+                        {retailer} ({((commissionRates[retailer] || 0.10) * 100).toFixed(1)}%)
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <Label htmlFor="product-id" className="text-gray-700">Product ID (Optional)</Label>
+                <Input
+                  id="product-id"
+                  data-testid="input-product-id"
+                  placeholder="product_12345"
+                  value={linkForm.productId}
+                  onChange={(e) => setLinkForm(prev => ({ ...prev, productId: e.target.value }))}
+                  className="mt-1"
+                />
+              </div>
+
+              <Button 
+                onClick={handleGenerateLink} 
+                data-testid="button-generate-link"
+                className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+              >
+                Generate Affiliate Link
+              </Button>
+
+              {generatedLink && (
+                <div className="space-y-3 p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <Label className="text-purple-800 font-semibold">Generated Affiliate Link:</Label>
+                  <div className="flex gap-2">
+                    <Input
+                      value={generatedLink}
+                      readOnly
+                      className="bg-white border-purple-300 text-xs"
+                    />
+                    <Button
+                      size="sm"
+                      data-testid="button-copy-link"
+                      onClick={() => copyToClipboard(generatedLink)}
+                      className="bg-purple-600 hover:bg-purple-700"
+                    >
+                      <Copy className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Commission Rates Overview */}
+          <Card className="border-0 bg-white/70 backdrop-blur-sm">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <DollarSign className="h-5 w-5 text-green-600" />
+                Commission Rates
+                <Badge className="bg-green-100 text-green-800">Live Rates</Badge>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3 max-h-80 overflow-y-auto">
+                {retailers.map((retailer, index) => (
+                  <div key={retailer} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <div className="w-6 h-6 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white font-bold text-xs">
+                        {index + 1}
+                      </div>
+                      <span className="font-medium text-gray-800">{retailer}</span>
+                    </div>
+                    <Badge className={`${
+                      commissionRates[retailer] >= 0.20 
+                        ? 'bg-green-100 text-green-800' 
+                        : commissionRates[retailer] >= 0.15 
+                          ? 'bg-yellow-100 text-yellow-800'
+                          : 'bg-blue-100 text-blue-800'
+                    }`}>
+                      {((commissionRates[retailer] || 0.10) * 100).toFixed(1)}%
+                    </Badge>
+                  </div>
+                ))}
+              </div>
             </CardContent>
           </Card>
         </div>
