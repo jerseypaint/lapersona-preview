@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media API Key Collection</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #000;
+            color: #fff;
+        }
+        .api-section {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        .api-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+        .api-link {
+            display: inline-block;
+            background: #fff;
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        .api-link:hover {
+            background: #f0f0f0;
+        }
+        .input-group {
+            margin: 12px 0;
+        }
+        .input-label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+            color: #ccc;
+        }
+        .api-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            background: #222;
+            color: #fff;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .api-input:focus {
+            outline: none;
+            border-color: #fff;
+        }
+        .copy-btn {
+            background: #333;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        .copy-btn:hover {
+            background: #444;
+        }
+        .section-header {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="section-header">🔗 Social Media API Key Collection</div>
+
+    <div class="api-section">
+        <div class="api-title">1. Instagram Basic Display API</div>
+        <a href="https://developers.facebook.com/docs/instagram-basic-display-api/getting-started" target="_blank" class="api-link">
+            Get Instagram API Key →
+        </a>
+        <div class="input-group">
+            <label class="input-label">INSTAGRAM_ACCESS_TOKEN:</label>
+            <input type="text" class="api-input" id="instagram" placeholder="Enter your Instagram Access Token here...">
+            <button class="copy-btn" onclick="copyToClipboard('instagram')">Copy</button>
+        </div>
+    </div>
+
+    <div class="api-section">
+        <div class="api-title">2. TikTok for Developers</div>
+        <a href="https://developers.tiktok.com/" target="_blank" class="api-link">
+            Get TikTok API Keys →
+        </a>
+        <div class="input-group">
+            <label class="input-label">TIKTOK_CLIENT_KEY:</label>
+            <input type="text" class="api-input" id="tiktok_key" placeholder="Enter your TikTok Client Key here...">
+            <button class="copy-btn" onclick="copyToClipboard('tiktok_key')">Copy</button>
+        </div>
+        <div class="input-group">
+            <label class="input-label">TIKTOK_CLIENT_SECRET:</label>
+            <input type="text" class="api-input" id="tiktok_secret" placeholder="Enter your TikTok Client Secret here...">
+            <button class="copy-btn" onclick="copyToClipboard('tiktok_secret')">Copy</button>
+        </div>
+    </div>
+
+    <div class="api-section">
+        <div class="api-title">3. Twitter API v2 (X API)</div>
+        <a href="https://developer.twitter.com/en/portal/dashboard" target="_blank" class="api-link">
+            Get Twitter API Key →
+        </a>
+        <div class="input-group">
+            <label class="input-label">TWITTER_BEARER_TOKEN:</label>
+            <input type="text" class="api-input" id="twitter" placeholder="Enter your Twitter Bearer Token here...">
+            <button class="copy-btn" onclick="copyToClipboard('twitter')">Copy</button>
+        </div>
+    </div>
+
+    <div class="api-section">
+        <div class="api-title">4. Brand24 API (Social Monitoring)</div>
+        <a href="https://brand24.com/api/" target="_blank" class="api-link">
+            Get Brand24 API Key →
+        </a>
+        <div class="input-group">
+            <label class="input-label">BRAND24_API_KEY:</label>
+            <input type="text" class="api-input" id="brand24" placeholder="Enter your Brand24 API Key here...">
+            <button class="copy-btn" onclick="copyToClipboard('brand24')">Copy</button>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(inputId) {
+            const input = document.getElementById(inputId);
+            input.select();
+            document.execCommand('copy');
+            
+            const btn = event.target;
+            btn.textContent = 'Copied!';
+            setTimeout(() => {
+                btn.textContent = 'Copy';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
