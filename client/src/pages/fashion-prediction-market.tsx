@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useQuery, useMutation } from '@tanstack/react-query';
+import { queryClient, apiRequest } from '@/lib/queryClient';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -412,6 +414,58 @@ export default function FashionPredictionMarket() {
   const [filter, setFilter] = useState('all');
   const [quickFilter, setQuickFilter] = useState('all');
   const [activeTab, setActiveTab] = useState('market');
+  const [userId] = useState('user_' + Math.random().toString(36).substr(2, 9));
+  const [userBalance, setUserBalance] = useState(10000);
+
+  // Fetch real predictions from API
+  const { data: predictionsData, isLoading: predictionsLoading } = useQuery({
+    queryKey: ['/api/prediction-market/predictions'],
+    refetchInterval: 30000 // Refresh every 30 seconds
+  });
+
+  // Fetch leaderboard from API
+  const { data: leaderboardData } = useQuery({
+    queryKey: ['/api/prediction-market/leaderboard'],
+    refetchInterval: 60000 // Refresh every minute
+  });
+
+  // Fetch user positions
+  const { data: positionsData } = useQuery({
+    queryKey: [`/api/prediction-market/positions/${userId}`],
+    refetchInterval: 30000
+  });
+
+  // Place bet mutation
+  const placeBetMutation = useMutation({
+    mutationFn: async ({ predictionId, position, amount }: any) => {
+      return apiRequest('/api/prediction-market/bet', {
+        method: 'POST',
+        body: JSON.stringify({
+          userId,
+          predictionId,
+          position,
+          amount: parseFloat(amount)
+        })
+      });
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['/api/prediction-market/predictions'] });
+      queryClient.invalidateQueries({ queryKey: [`/api/prediction-market/positions/${userId}`] });
+      setSelectedPrediction(null);
+      setBetAmount('');
+      if (data.position) {
+        setUserBalance(prev => prev - data.position.amount);
+      }
+    },
+    onError: (error: any) => {
+      alert(error.message || 'Failed to place bet');
+    }
+  });
+
+  // Use real predictions if available, otherwise use mock data
+  const predictions = predictionsData?.predictions || mockPredictions;
+  const leaderboard = leaderboardData?.leaderboard || mockLeaderboard;
+  const portfolio = positionsData?.positions || mockPortfolio;
   
   // Create prediction form state
   const [createForm, setCreateForm] = useState({

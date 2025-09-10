@@ -21,6 +21,7 @@ import { revenueTracker } from "./revenueTracking";
 import { trendPredictionService } from "./trendPredictionService";
 import { celebrityOutfitScanner } from "./celebrityOutfitScanner";
 import { getFromCache, setCache, clearCache, getCachedWholesaleData, setCachedWholesaleData } from "./cache";
+import { predictionMarketService } from "./predictionMarketService";
 import { registerLuxuryRoutes } from "./routes/luxuryRoutes";
 import creatorRoutes from "./routes/creators";
 import fs from "fs";
@@ -1216,6 +1217,49 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error fetching trending hashtags:', error);
       res.status(500).json({ error: 'Failed to fetch trending hashtags' });
+    }
+  });
+
+  // Fashion Prediction Market Routes
+  app.get('/api/prediction-market/predictions', async (req, res) => {
+    try {
+      const predictions = await predictionMarketService.getActivePredictions();
+      res.json({ predictions });
+    } catch (error) {
+      console.error('Error fetching predictions:', error);
+      res.status(500).json({ error: 'Failed to fetch predictions' });
+    }
+  });
+
+  app.post('/api/prediction-market/bet', async (req, res) => {
+    try {
+      const { userId, predictionId, position, amount } = req.body;
+      const result = await predictionMarketService.placeBet(userId, predictionId, position, amount);
+      res.json(result);
+    } catch (error: any) {
+      console.error('Error placing bet:', error);
+      res.status(400).json({ error: error.message || 'Failed to place bet' });
+    }
+  });
+
+  app.get('/api/prediction-market/leaderboard', async (req, res) => {
+    try {
+      const leaderboard = await predictionMarketService.getLeaderboard();
+      res.json({ leaderboard });
+    } catch (error) {
+      console.error('Error fetching leaderboard:', error);
+      res.status(500).json({ error: 'Failed to fetch leaderboard' });
+    }
+  });
+
+  app.get('/api/prediction-market/positions/:userId', async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const positions = await predictionMarketService.getUserPositions(userId);
+      res.json({ positions });
+    } catch (error) {
+      console.error('Error fetching user positions:', error);
+      res.status(500).json({ error: 'Failed to fetch positions' });
     }
   });
 
