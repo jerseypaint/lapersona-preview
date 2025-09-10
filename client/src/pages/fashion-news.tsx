@@ -9,6 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
+import { useQuery } from "@tanstack/react-query";
 import { 
   Search, Filter, Clock, Calendar, TrendingUp, Eye, Heart, Share2, 
   Bookmark, MessageCircle, ChevronRight, Globe, Star, Award, Crown,
@@ -50,7 +51,7 @@ const FashionNews = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortBy, setSortBy] = useState('latest');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState<NewsArticle | null>(null);
   const [uploadedCover, setUploadedCover] = useState<string | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -62,6 +63,38 @@ const FashionNews = () => {
   const [isNewsletterModalOpen, setIsNewsletterModalOpen] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
   const { toast } = useToast();
+
+  // Fetch real fashion news from News API
+  const { data: newsData, isLoading: newsLoading } = useQuery({
+    queryKey: ['/api/news/fashion', searchQuery, selectedCategory],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      if (searchQuery) params.append('q', searchQuery);
+      if (selectedCategory !== 'all') params.append('q', `fashion ${selectedCategory}`);
+      params.append('pageSize', '20');
+      
+      const response = await fetch(`/api/news/fashion?${params}`);
+      return response.json();
+    }
+  });
+
+  // Fetch trending fashion headlines
+  const { data: trendingData } = useQuery({
+    queryKey: ['/api/news/trending'],
+    queryFn: async () => {
+      const response = await fetch('/api/news/trending');
+      return response.json();
+    }
+  });
+
+  // Fetch fashion week news
+  const { data: fashionWeekData } = useQuery({
+    queryKey: ['/api/news/fashion-week'],
+    queryFn: async () => {
+      const response = await fetch('/api/news/fashion-week');
+      return response.json();
+    }
+  });
 
   // Load cover from localStorage when component mounts
   useEffect(() => {
@@ -119,8 +152,38 @@ const FashionNews = () => {
     });
   };
 
-  // Mock fashion news data
-  const mockArticles: NewsArticle[] = [
+  // Transform API data to match NewsArticle format
+  const transformApiData = (apiArticles: any[]): NewsArticle[] => {
+    if (!apiArticles) return [];
+    return apiArticles.map((article: any, index: number) => ({
+      id: `article-${index}`,
+      title: article.title || 'Untitled',
+      excerpt: article.description || article.content?.substring(0, 150) || '',
+      content: article.content || article.description || '',
+      category: article.category || 'Fashion',
+      tags: article.tags || ['fashion', 'news'],
+      author: {
+        name: article.author || article.source?.name || 'Fashion Editor',
+        avatar: '/api/placeholder/40/40',
+        title: 'Fashion Journalist',
+        verified: true
+      },
+      publishedAt: article.publishedAt || new Date().toISOString(),
+      readTime: Math.ceil((article.content?.length || 500) / 200),
+      views: Math.floor(Math.random() * 50000) + 1000,
+      likes: Math.floor(Math.random() * 2000) + 100,
+      comments: Math.floor(Math.random() * 500) + 10,
+      featured: index < 2,
+      trending: index < 5,
+      breaking: index === 0 && article.title?.toLowerCase().includes('breaking'),
+      imageUrl: article.urlToImage || `https://source.unsplash.com/random/800x400/?fashion&sig=${index}`,
+      source: article.source?.name || 'PERSONA Fashion',
+      location: 'Global'
+    }));
+  };
+
+  // Fallback articles for when API is unavailable
+  const fallbackArticles: NewsArticle[] = [
     {
       id: '1',
       title: 'Paris Fashion Week 2024: Sustainability Takes Center Stage',
@@ -274,8 +337,13 @@ const FashionNews = () => {
     }
   ];
 
+  // Combine real data with fallback if needed
+  const realArticles = newsData?.articles ? transformApiData(newsData.articles) : [];
+  const trendingNewsArticles = trendingData?.articles ? transformApiData(trendingData.articles) : [];
+  const fashionWeekArticles = fashionWeekData?.articles ? transformApiData(fashionWeekData.articles) : [];
+  
   const categories = [
-    { value: 'all', label: 'All News', count: mockArticles.length },
+    { value: 'all', label: 'All News', count: realArticles.length || fallbackArticles.length },
     { value: 'Fashion Week', label: 'Fashion Week', count: 1 },
     { value: 'Business', label: 'Business', count: 1 },
     { value: 'Trends', label: 'Trends', count: 1 },
@@ -285,12 +353,13 @@ const FashionNews = () => {
   ];
 
   useEffect(() => {
-    // Simulate loading
-    setTimeout(() => {
-      setArticles(mockArticles);
-      setLoading(false);
-    }, 1000);
-  }, []);
+    // Use real data if available, otherwise use fallback
+    if (realArticles.length > 0) {
+      setArticles(realArticles);
+    } else if (!newsLoading) {
+      setArticles(fallbackArticles);
+    }
+  }, [newsData, newsLoading]);
 
   const filteredArticles = articles.filter(article => {
     const matchesSearch = article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -375,7 +444,7 @@ const FashionNews = () => {
     reader.readAsDataURL(file);
   };
 
-  if (loading) {
+  if (newsLoading && articles.length === 0) {
     return (
       <div className="min-h-screen bg-white text-black">
         <div className="max-w-7xl mx-auto px-6 py-12">
@@ -896,7 +965,7 @@ const FashionNews = () => {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {mockArticles.slice(0, 3).map((article) => (
+                  {articles.slice(0, 3).map((article) => (
                     <div key={article.author.name} className="flex items-center gap-3">
                       <Avatar 
                         className="h-10 w-10 cursor-pointer hover:ring-2 hover:ring-black transition-all"
@@ -1202,7 +1271,7 @@ const FashionNews = () => {
               <div>
                 <h3 className="text-xl font-bold text-black mb-4">Recent Articles by {selectedAuthor.name}</h3>
                 <div className="space-y-4">
-                  {mockArticles.filter(article => article.author.name === selectedAuthor.name).slice(0, 3).map((article) => (
+                  {articles.filter((article: NewsArticle) => article.author.name === selectedAuthor?.name).slice(0, 3).map((article: NewsArticle) => (
                     <Card key={article.id} className="border-2 border-gray-200 hover:border-black transition-colors">
                       <CardContent className="p-4">
                         <div className="flex gap-4">
