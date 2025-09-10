@@ -14,6 +14,8 @@ import { performanceMonitor } from "./performanceMonitor";
 import { generalRateLimit } from "./rateLimiter";
 import { timeoutManager } from "./resilience";
 import { initializeAsosProducts } from "./asosProductService";
+import { initializeLuxuryProducts } from "./luxuryAffiliateService";
+import { initializeFashionMedia } from "./fashionMediaService";
 import path from "path";
 
 const app = express();
@@ -167,6 +169,16 @@ app.use((req, res, next) => {
   } else {
     log("ASOS API key not configured - using demo products only");
   }
+
+  // Initialize luxury affiliate products
+  initializeLuxuryProducts().catch(error => {
+    log("Luxury products initialization failed:", error);
+  });
+
+  // Initialize fashion media content (videos, shows, images)
+  initializeFashionMedia().catch(error => {
+    log("Fashion media initialization failed:", error);
+  });
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;

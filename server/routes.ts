@@ -10,6 +10,8 @@ import { advancedMonetization } from "./advancedMonetization";
 import { aiRevenueOptimizer } from "./aiRevenueOptimization";
 import { seedFashionData } from "./seedFashionData";
 import { asosProductService } from "./asosProductService";
+import { luxuryAffiliateService } from "./luxuryAffiliateService";
+import { fashionMediaService } from "./fashionMediaService";
 import { db } from "./db";
 import { userInteractions } from "@shared/schema";
 import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
@@ -599,6 +601,156 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('ASOS refresh error:', error);
       res.status(500).json({ message: "Failed to refresh ASOS products" });
+    }
+  });
+
+  // Luxury products endpoints
+  app.get("/api/products/luxury", async (req, res) => {
+    try {
+      const userId = (req as any).user?.claims?.sub;
+      const filters: SearchFilters = {
+        minPrice: 500,
+        sortBy: 'price-desc',
+        limit: 48
+      };
+      
+      // Get luxury brands
+      const luxuryBrands = await db.query.brands.findMany({
+        where: eq(brands.isLuxury, true)
+      });
+      
+      if (luxuryBrands.length > 0) {
+        filters.brandIds = luxuryBrands.map(b => b.id);
+      }
+      
+      const products = await storage.getProducts(filters, userId);
+      res.json(products);
+    } catch (error) {
+      console.error('Luxury products error:', error);
+      res.status(500).json({ message: "Failed to fetch luxury products" });
+    }
+  });
+
+  // Refresh luxury affiliate products
+  app.post("/api/products/luxury/refresh", async (req, res) => {
+    try {
+      const products = await luxuryAffiliateService.fetchAllLuxuryProducts();
+      const synced = await luxuryAffiliateService.syncLuxuryProducts(products);
+      
+      res.json({
+        message: "Luxury products refreshed",
+        count: synced.length,
+        brands: [...new Set(synced.map(p => p.brand))]
+      });
+    } catch (error) {
+      console.error('Luxury refresh error:', error);
+      res.status(500).json({ message: "Failed to refresh luxury products" });
+    }
+  });
+
+  // Get luxury brands
+  app.get("/api/brands/luxury", async (req, res) => {
+    try {
+      const luxuryBrands = await db.query.brands.findMany({
+        where: eq(brands.isLuxury, true)
+      });
+      
+      res.json(luxuryBrands);
+    } catch (error) {
+      console.error('Luxury brands error:', error);
+      res.status(500).json({ message: "Failed to fetch luxury brands" });
+    }
+  });
+
+  // Fashion Media Endpoints
+  
+  // Get fashion videos (runway shows, documentaries, tutorials)
+  app.get("/api/media/videos", async (req, res) => {
+    try {
+      const query = req.query.q as string || 'fashion show 2024';
+      const category = req.query.category as 'runway' | 'documentary' | 'tutorial';
+      const channelId = req.query.channelId as string;
+      const maxResults = parseInt(req.query.limit as string || '20');
+      
+      const videos = await fashionMediaService.fetchYouTubeVideos(query, {
+        category,
+        channelId,
+        maxResults
+      });
+      
+      res.json({
+        videos,
+        total: videos.length,
+        channels: [
+          'Vogue', 'Dior', 'Chanel', 'Gucci', 
+          'Fashion Channel', 'GQ', 'Harper\'s Bazaar'
+        ]
+      });
+    } catch (error) {
+      console.error('Fashion videos error:', error);
+      res.status(500).json({ message: "Failed to fetch fashion videos" });
+    }
+  });
+
+  // Get fashion images (editorial, runway, street style)
+  app.get("/api/media/images", async (req, res) => {
+    try {
+      const query = req.query.q as string || 'luxury fashion editorial';
+      const perPage = parseInt(req.query.limit as string || '30');
+      const orientation = req.query.orientation as 'landscape' | 'portrait' | 'squarish';
+      
+      const images = await fashionMediaService.fetchUnsplashImages(query, {
+        perPage,
+        orientation
+      });
+      
+      res.json({
+        images,
+        total: images.length
+      });
+    } catch (error) {
+      console.error('Fashion images error:', error);
+      res.status(500).json({ message: "Failed to fetch fashion images" });
+    }
+  });
+
+  // Get fashion shows (Paris, Milan, NY, London)
+  app.get("/api/media/fashion-shows", async (req, res) => {
+    try {
+      const season = req.query.season as string || 'SS24';
+      
+      const shows = await fashionMediaService.fetchFashionShows(season);
+      
+      res.json({
+        shows,
+        total: shows.length,
+        seasons: ['SS24', 'FW24', 'SS23', 'FW23'],
+        locations: ['Paris', 'Milan', 'New York', 'London']
+      });
+    } catch (error) {
+      console.error('Fashion shows error:', error);
+      res.status(500).json({ message: "Failed to fetch fashion shows" });
+    }
+  });
+
+  // Get all fashion media (videos + images + shows)
+  app.get("/api/media/all", async (req, res) => {
+    try {
+      const media = await fashionMediaService.getAllFashionMedia();
+      
+      res.json({
+        ...media,
+        message: "Fashion media content loaded",
+        sources: [
+          'YouTube (Fashion Videos)',
+          'Vimeo (Fashion Films)',
+          'Unsplash (Editorial Images)',
+          'Fashion Week Official Feeds'
+        ]
+      });
+    } catch (error) {
+      console.error('All media error:', error);
+      res.status(500).json({ message: "Failed to fetch fashion media" });
     }
   });
 
