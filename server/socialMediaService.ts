@@ -547,6 +547,171 @@ class SocialMediaService {
     ];
   }
 
+  // Get celebrity auctions
+  async getCelebrityAuctions() {
+    return [
+      {
+        id: 'auction_1',
+        title: 'Zendaya\'s Emmy Gown Collection',
+        celebrity: 'Zendaya',
+        description: 'Stunning red carpet looks from major award shows',
+        currentBid: 25000,
+        timeLeft: '2 days 14 hours',
+        bidders: 47,
+        image: 'https://images.unsplash.com/photo-1566479179817-48ac2b5e2bdf?w=400',
+        category: 'Red Carpet',
+        authenticity: 'Verified'
+      },
+      {
+        id: 'auction_2',
+        title: 'Rihanna\'s Fenty Archive Pieces',
+        celebrity: 'Rihanna',
+        description: 'Exclusive Fenty designs never worn in public',
+        currentBid: 18500,
+        timeLeft: '1 day 8 hours',
+        bidders: 32,
+        image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400',
+        category: 'Designer',
+        authenticity: 'Verified'
+      }
+    ];
+  }
+
+  // Get virtual events
+  async getVirtualEvents() {
+    return [
+      {
+        id: 'event_1',
+        title: 'Paris Fashion Week Virtual Experience',
+        description: 'Immersive virtual runway shows and behind-the-scenes access',
+        date: '2024-02-15',
+        time: '15:00 EST',
+        duration: '3 hours',
+        attendees: 2847,
+        maxCapacity: 5000,
+        price: 'Free',
+        category: 'Fashion Week',
+        host: 'Vogue International',
+        image: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400'
+      },
+      {
+        id: 'event_2',
+        title: 'Sustainable Fashion Summit',
+        description: 'Industry leaders discuss the future of eco-conscious fashion',
+        date: '2024-02-20',
+        time: '12:00 EST',
+        duration: '2 hours',
+        attendees: 1234,
+        maxCapacity: 2000,
+        price: '$29',
+        category: 'Sustainability',
+        host: 'Fashion Revolution',
+        image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400'
+      }
+    ];
+  }
+
+  // Get fashion challenges
+  async getFashionChallenges() {
+    return [
+      {
+        id: 'challenge_1',
+        title: '30-Day Capsule Wardrobe Challenge',
+        description: 'Create amazing outfits using only 30 pieces for 30 days',
+        participants: 5672,
+        prize: '$5,000 shopping spree',
+        endDate: '2024-03-01',
+        difficulty: 'Intermediate',
+        category: 'Styling',
+        hashtag: '#CapsuleWardrobe30',
+        image: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400'
+      },
+      {
+        id: 'challenge_2',
+        title: 'Thrift Flip Thursday',
+        description: 'Transform thrifted finds into high-fashion looks',
+        participants: 8945,
+        prize: '$1,000 + feature',
+        endDate: 'Weekly',
+        difficulty: 'Beginner',
+        category: 'Upcycling',
+        hashtag: '#ThriftFlipThursday',
+        image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400'
+      }
+    ];
+  }
+
+  // Get style collaborations
+  async getStyleCollaborations() {
+    return [
+      {
+        id: 'collab_1',
+        title: 'Influencer x Designer Collaboration',
+        description: 'Work with top fashion influencers on exclusive designs',
+        partners: ['@stylegurunyc', '@fashionlover', '@trendsetterla'],
+        status: 'Open Applications',
+        compensation: '$2,000 - $10,000',
+        requirements: ['10K+ followers', 'Fashion portfolio', 'Brand alignment'],
+        category: 'Influencer Partnership',
+        deadline: '2024-02-28'
+      },
+      {
+        id: 'collab_2',
+        title: 'Sustainable Brand Partnership',
+        description: 'Promote eco-conscious fashion brands and earn commissions',
+        partners: ['Reformation', 'Everlane', 'Patagonia'],
+        status: 'Active',
+        compensation: '15-25% commission',
+        requirements: ['Sustainability focus', 'Engaged audience', 'Content creation'],
+        category: 'Brand Ambassador',
+        deadline: 'Ongoing'
+      }
+    ];
+  }
+
+  // Get user notifications
+  async getNotifications(userId: string) {
+    return [
+      {
+        id: 'notif_1',
+        type: 'like',
+        title: 'New Like',
+        message: '@fashionlover liked your post',
+        timestamp: new Date(Date.now() - 5 * 60 * 1000),
+        isRead: false,
+        avatar: 'https://images.unsplash.com/photo-1494790108755-2616b24ad7e1?w=50',
+        actionUrl: '/social-feed'
+      },
+      {
+        id: 'notif_2',
+        type: 'follow',
+        title: 'New Follower',
+        message: '@styleguru started following you',
+        timestamp: new Date(Date.now() - 15 * 60 * 1000),
+        isRead: false,
+        avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=50',
+        actionUrl: '/profile/styleguru'
+      },
+      {
+        id: 'notif_3',
+        type: 'comment',
+        title: 'New Comment',
+        message: '@trendsetterla commented on your outfit',
+        timestamp: new Date(Date.now() - 30 * 60 * 1000),
+        isRead: true,
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50',
+        actionUrl: '/social-feed'
+      }
+    ];
+  }
+
+  // Mark notifications as read
+  async markNotificationsAsRead(userId: string, notificationIds: string[]) {
+    // In a real implementation, this would update the database
+    console.log(`Marking notifications as read for user ${userId}:`, notificationIds);
+    return { success: true, markedCount: notificationIds.length };
+  }
+
   // Aggregate all social media content
   async getAllSocialContent(userId?: string) {
     try {

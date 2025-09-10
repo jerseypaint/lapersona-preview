@@ -939,6 +939,112 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Legacy API endpoints for social features (used by existing components)
+  app.get('/api/social-feed', async (req, res) => {
+    try {
+      const { userId, filter, page, limit } = req.query;
+      const feed = await socialMediaService.getSocialFeed(userId as string, {
+        filter: filter as any,
+        page: parseInt(page as string) || 1,
+        limit: parseInt(limit as string) || 20
+      });
+      res.json(feed);
+    } catch (error) {
+      console.error('Error fetching social feed:', error);
+      res.status(500).json({ error: 'Failed to fetch social feed' });
+    }
+  });
+
+  app.post('/api/social-feed', async (req, res) => {
+    try {
+      const { userId, content, images, videoUrl, hashtags, location } = req.body;
+      const result = await socialMediaService.createPost(userId, {
+        content,
+        images,
+        videoUrl,
+        hashtags,
+        location
+      });
+      res.json(result);
+    } catch (error) {
+      console.error('Error creating post:', error);
+      res.status(500).json({ error: 'Failed to create post' });
+    }
+  });
+
+  app.get('/api/trending-influencers', async (req, res) => {
+    try {
+      const influencers = await socialMediaService.getFashionInfluencers();
+      res.json(influencers);
+    } catch (error) {
+      console.error('Error fetching trending influencers:', error);
+      res.status(500).json({ error: 'Failed to fetch trending influencers' });
+    }
+  });
+
+  // Additional social APIs that may be needed
+  app.get('/api/celebrity-auctions', async (req, res) => {
+    try {
+      const auctions = await socialMediaService.getCelebrityAuctions();
+      res.json({ auctions });
+    } catch (error) {
+      console.error('Error fetching celebrity auctions:', error);
+      res.status(500).json({ error: 'Failed to fetch celebrity auctions' });
+    }
+  });
+
+  app.get('/api/virtual-events', async (req, res) => {
+    try {
+      const events = await socialMediaService.getVirtualEvents();
+      res.json({ events });
+    } catch (error) {
+      console.error('Error fetching virtual events:', error);
+      res.status(500).json({ error: 'Failed to fetch virtual events' });
+    }
+  });
+
+  app.get('/api/fashion-challenges', async (req, res) => {
+    try {
+      const challenges = await socialMediaService.getFashionChallenges();
+      res.json({ challenges });
+    } catch (error) {
+      console.error('Error fetching fashion challenges:', error);
+      res.status(500).json({ error: 'Failed to fetch fashion challenges' });
+    }
+  });
+
+  app.get('/api/style-collaborations', async (req, res) => {
+    try {
+      const collaborations = await socialMediaService.getStyleCollaborations();
+      res.json({ collaborations });
+    } catch (error) {
+      console.error('Error fetching style collaborations:', error);
+      res.status(500).json({ error: 'Failed to fetch style collaborations' });
+    }
+  });
+
+  app.get('/api/notifications', async (req, res) => {
+    try {
+      const { userId } = req.query;
+      const notifications = await socialMediaService.getNotifications(userId as string);
+      res.json({ notifications });
+    } catch (error) {
+      console.error('Error fetching notifications:', error);
+      res.status(500).json({ error: 'Failed to fetch notifications' });
+    }
+  });
+
+  app.post('/api/notifications/mark-read', async (req, res) => {
+    try {
+      const { userId, notificationIds } = req.body;
+      const result = await socialMediaService.markNotificationsAsRead(userId, notificationIds);
+      res.json(result);
+    } catch (error) {
+      console.error('Error marking notifications as read:', error);
+      res.status(500).json({ error: 'Failed to mark notifications as read' });
+    }
+  });
+
   app.get("/api/products/new", async (req, res) => {
     try {
       const userId = (req as any).user?.claims?.sub;
