@@ -1045,6 +1045,173 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Advanced Creator Intelligence APIs
+  app.get('/api/creator-intelligence', async (req, res) => {
+    try {
+      const filters = req.query;
+      const intelligence = await socialMediaService.getCreatorIntelligence(filters);
+      res.json(intelligence);
+    } catch (error) {
+      console.error('Error fetching creator intelligence:', error);
+      res.status(500).json({ error: 'Failed to fetch creator intelligence' });
+    }
+  });
+
+  // TikTok Shop Affiliate APIs
+  app.get('/api/tiktok-affiliates', async (req, res) => {
+    try {
+      const affiliateData = await socialMediaService.getTikTokAffiliateData();
+      res.json(affiliateData);
+    } catch (error) {
+      console.error('Error fetching TikTok affiliate data:', error);
+      res.status(500).json({ error: 'Failed to fetch TikTok affiliate data' });
+    }
+  });
+
+  // Real-time Engagement Monitoring
+  app.get('/api/real-time-engagement', async (req, res) => {
+    try {
+      const engagement = await socialMediaService.getRealTimeEngagement();
+      res.json(engagement);
+    } catch (error) {
+      console.error('Error fetching real-time engagement:', error);
+      res.status(500).json({ error: 'Failed to fetch real-time engagement' });
+    }
+  });
+
+  // Advanced Analytics & ROI Tracking
+  app.get('/api/advanced-analytics', async (req, res) => {
+    try {
+      const { timeframe } = req.query;
+      const analytics = await socialMediaService.getAdvancedAnalytics(timeframe as string);
+      res.json(analytics);
+    } catch (error) {
+      console.error('Error fetching advanced analytics:', error);
+      res.status(500).json({ error: 'Failed to fetch advanced analytics' });
+    }
+  });
+
+  // Fashion Trend Intelligence
+  app.get('/api/fashion-trend-intelligence', async (req, res) => {
+    try {
+      const trendIntelligence = await socialMediaService.getFashionTrendIntelligence();
+      res.json(trendIntelligence);
+    } catch (error) {
+      console.error('Error fetching fashion trend intelligence:', error);
+      res.status(500).json({ error: 'Failed to fetch fashion trend intelligence' });
+    }
+  });
+
+  // Creator Verification & Fraud Detection
+  app.get('/api/creator-verification/:creatorId', async (req, res) => {
+    try {
+      const { creatorId } = req.params;
+      const verification = await socialMediaService.getCreatorVerification(creatorId);
+      res.json(verification);
+    } catch (error) {
+      console.error('Error fetching creator verification:', error);
+      res.status(500).json({ error: 'Failed to fetch creator verification' });
+    }
+  });
+
+  // Comprehensive Creator Dashboard API
+  app.get('/api/creator-dashboard/:creatorId', async (req, res) => {
+    try {
+      const { creatorId } = req.params;
+      const [
+        intelligence,
+        verification,
+        analytics,
+        engagement,
+        trendData
+      ] = await Promise.all([
+        socialMediaService.getCreatorIntelligence({ creator_id: creatorId }),
+        socialMediaService.getCreatorVerification(creatorId),
+        socialMediaService.getAdvancedAnalytics(),
+        socialMediaService.getRealTimeEngagement(),
+        socialMediaService.getFashionTrendIntelligence()
+      ]);
+
+      res.json({
+        creator_id: creatorId,
+        intelligence,
+        verification,
+        analytics,
+        engagement,
+        trend_data: trendData,
+        dashboard_generated: new Date()
+      });
+    } catch (error) {
+      console.error('Error fetching creator dashboard:', error);
+      res.status(500).json({ error: 'Failed to fetch creator dashboard' });
+    }
+  });
+
+  // Brand Intelligence APIs
+  app.get('/api/brand-intelligence', async (req, res) => {
+    try {
+      const { brand } = req.query;
+      const [engagement, trends, affiliates] = await Promise.all([
+        socialMediaService.getRealTimeEngagement(),
+        socialMediaService.getFashionTrendIntelligence(),
+        socialMediaService.getTikTokAffiliateData()
+      ]);
+
+      res.json({
+        brand_name: brand,
+        brand_mentions: engagement.brand_mentions[brand as string],
+        trend_alignment: trends.brand_trend_adoption.find(b => 
+          b.brand.toLowerCase().includes((brand as string)?.toLowerCase())
+        ),
+        affiliate_performance: affiliates.affiliate_programs.find(af => 
+          af.brand.toLowerCase().includes((brand as string)?.toLowerCase())
+        ),
+        analysis_timestamp: new Date()
+      });
+    } catch (error) {
+      console.error('Error fetching brand intelligence:', error);
+      res.status(500).json({ error: 'Failed to fetch brand intelligence' });
+    }
+  });
+
+  // Market Intelligence APIs
+  app.get('/api/market-intelligence', async (req, res) => {
+    try {
+      const [engagement, trends, affiliates, analytics] = await Promise.all([
+        socialMediaService.getRealTimeEngagement(),
+        socialMediaService.getFashionTrendIntelligence(),
+        socialMediaService.getTikTokAffiliateData(),
+        socialMediaService.getAdvancedAnalytics()
+      ]);
+
+      res.json({
+        market_overview: {
+          total_engagement: engagement.live_metrics.total_mentions,
+          trending_hashtags: engagement.live_metrics.trending_hashtags,
+          viral_content: engagement.live_metrics.viral_content,
+          emerging_trends: trends.emerging_trends,
+          seasonal_forecasts: trends.seasonal_forecasts,
+          affiliate_insights: affiliates.market_insights,
+          performance_benchmarks: analytics.performance_metrics
+        },
+        competitive_landscape: {
+          brand_mentions: engagement.brand_mentions,
+          trend_leaders: trends.brand_trend_adoption,
+          top_affiliates: affiliates.affiliate_programs
+        },
+        opportunities: {
+          viral_content_types: analytics.trending_content_types,
+          optimal_posting_times: analytics.predictive_insights.optimal_posting_times,
+          recommended_collaborations: analytics.predictive_insights.recommended_collaborations
+        },
+        timestamp: new Date()
+      });
+    } catch (error) {
+      console.error('Error fetching market intelligence:', error);
+      res.status(500).json({ error: 'Failed to fetch market intelligence' });
+    }
+  });
+
   app.get("/api/products/new", async (req, res) => {
     try {
       const userId = (req as any).user?.claims?.sub;

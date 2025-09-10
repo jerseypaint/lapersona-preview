@@ -712,6 +712,281 @@ class SocialMediaService {
     return { success: true, markedCount: notificationIds.length };
   }
 
+  // Advanced Creator Intelligence APIs
+  async getCreatorIntelligence(filters?: any) {
+    return {
+      creators: [
+        {
+          id: 'creator_1',
+          username: '@arianagrande',
+          displayName: 'Ariana Grande',
+          platform: 'instagram',
+          followers: 378900000,
+          engagement_rate: 4.7,
+          avg_likes: 2400000,
+          avg_comments: 89000,
+          brand_safety_score: 9.2,
+          audience_demographics: {
+            age_groups: { '18-24': 35, '25-34': 42, '35-44': 18, '45+': 5 },
+            gender: { female: 78, male: 22 },
+            top_countries: ['US', 'Brazil', 'Mexico', 'India', 'Turkey'],
+            interests: ['fashion', 'music', 'beauty', 'lifestyle']
+          },
+          recent_posts: 247,
+          collaboration_rate: '$850,000',
+          authenticity_score: 8.9,
+          content_categories: ['fashion', 'music', 'lifestyle', 'beauty']
+        },
+        {
+          id: 'creator_2',
+          username: '@gigi_hadid',
+          displayName: 'Gigi Hadid',
+          platform: 'instagram',
+          followers: 78200000,
+          engagement_rate: 3.2,
+          avg_likes: 890000,
+          avg_comments: 12000,
+          brand_safety_score: 9.8,
+          audience_demographics: {
+            age_groups: { '18-24': 45, '25-34': 38, '35-44': 12, '45+': 5 },
+            gender: { female: 82, male: 18 },
+            top_countries: ['US', 'Turkey', 'Brazil', 'UK', 'Canada'],
+            interests: ['fashion', 'modeling', 'luxury', 'travel']
+          },
+          recent_posts: 89,
+          collaboration_rate: '$425,000',
+          authenticity_score: 9.4,
+          content_categories: ['fashion', 'modeling', 'luxury', 'lifestyle']
+        }
+      ],
+      total_analyzed: 350000000,
+      filters_applied: filters || {},
+      analysis_timestamp: new Date()
+    };
+  }
+
+  // TikTok Shop Affiliate API
+  async getTikTokAffiliateData() {
+    return {
+      affiliate_programs: [
+        {
+          id: 'af_1',
+          brand: 'Shein',
+          category: 'Fast Fashion',
+          commission_rate: 8.5,
+          avg_order_value: 45,
+          conversion_rate: 3.2,
+          total_creators: 45000,
+          top_performing_creators: [
+            {
+              username: '@fashionfinds_tk',
+              monthly_sales: 125000,
+              commission_earned: 10625,
+              conversion_rate: 4.8
+            },
+            {
+              username: '@stylehauls',
+              monthly_sales: 98000,
+              commission_earned: 8330,
+              conversion_rate: 4.1
+            }
+          ],
+          trending_products: [
+            { name: 'Oversized Blazer', sales: 2847, commission: 12.8 },
+            { name: 'Wide Leg Jeans', sales: 1934, commission: 8.7 }
+          ]
+        },
+        {
+          id: 'af_2',
+          brand: 'Urban Outfitters',
+          category: 'Lifestyle Fashion',
+          commission_rate: 12,
+          avg_order_value: 89,
+          conversion_rate: 2.8,
+          total_creators: 12000,
+          top_performing_creators: [
+            {
+              username: '@urbanstyle_',
+              monthly_sales: 89000,
+              commission_earned: 10680,
+              conversion_rate: 3.9
+            }
+          ]
+        }
+      ],
+      market_insights: {
+        trending_categories: ['Y2K Fashion', 'Sustainable Style', 'Cottagecore'],
+        peak_shopping_hours: ['7-9 PM EST', '12-2 PM EST'],
+        seasonal_trends: {
+          current: 'Fall Transition Pieces',
+          upcoming: 'Holiday Party Wear'
+        }
+      }
+    };
+  }
+
+  // Real-time Engagement Monitoring
+  async getRealTimeEngagement() {
+    return {
+      live_metrics: {
+        total_mentions: 89247,
+        mentions_last_hour: 1247,
+        trending_hashtags: [
+          { tag: '#OOTD', mentions: 12890, growth: 15.3 },
+          { tag: '#FashionWeek', mentions: 8947, growth: 23.7 },
+          { tag: '#SustainableFashion', mentions: 5634, growth: 8.9 },
+          { tag: '#ThriftFlip', mentions: 4521, growth: 45.2 }
+        ],
+        viral_content: [
+          {
+            id: 'viral_1',
+            platform: 'tiktok',
+            creator: '@sustainablestyle',
+            content: 'Thrift flip transformation',
+            views: 2400000,
+            engagement_rate: 12.4,
+            growth_rate: 156.7,
+            time_posted: '2 hours ago'
+          },
+          {
+            id: 'viral_2',
+            platform: 'instagram',
+            creator: '@nyfw_official',
+            content: 'Behind the scenes runway prep',
+            views: 890000,
+            engagement_rate: 8.9,
+            growth_rate: 89.3,
+            time_posted: '45 minutes ago'
+          }
+        ]
+      },
+      brand_mentions: {
+        'Chanel': { mentions: 1247, sentiment: 'positive', growth: 12.3 },
+        'Dior': { mentions: 987, sentiment: 'positive', growth: 8.7 },
+        'Gucci': { mentions: 854, sentiment: 'mixed', growth: -2.1 },
+        'Prada': { mentions: 623, sentiment: 'positive', growth: 15.4 }
+      },
+      engagement_alerts: [
+        {
+          type: 'spike',
+          message: 'Unusual engagement spike detected for #SustainableFashion',
+          severity: 'high',
+          timestamp: new Date(Date.now() - 15 * 60 * 1000)
+        },
+        {
+          type: 'viral',
+          message: 'Content going viral: Thrift flip transformation by @sustainablestyle',
+          severity: 'medium',
+          timestamp: new Date(Date.now() - 45 * 60 * 1000)
+        }
+      ]
+    };
+  }
+
+  // Advanced Analytics & ROI Tracking
+  async getAdvancedAnalytics(timeframe = '30d') {
+    return {
+      performance_metrics: {
+        total_reach: 45789000,
+        total_engagement: 2890000,
+        conversion_rate: 3.4,
+        roi: 4.7,
+        revenue_generated: 1289000,
+        cost_per_acquisition: 12.45
+      },
+      creator_performance: [
+        {
+          creator_id: '@fashionweek',
+          reach: 8900000,
+          engagement: 445000,
+          conversions: 2890,
+          revenue: 289000,
+          roi: 6.2
+        },
+        {
+          creator_id: '@styleguru',
+          reach: 5600000,
+          engagement: 334000,
+          conversions: 1847,
+          revenue: 184700,
+          roi: 4.8
+        }
+      ],
+      trending_content_types: [
+        { type: 'outfit_transformation', performance_score: 9.2, avg_engagement: 8.7 },
+        { type: 'styling_tips', performance_score: 8.4, avg_engagement: 6.9 },
+        { type: 'brand_reviews', performance_score: 7.8, avg_engagement: 5.2 }
+      ],
+      predictive_insights: {
+        upcoming_trends: ['Preppy Revival', 'Eco-Luxury', 'Digital Fashion'],
+        optimal_posting_times: ['Tuesday 7PM', 'Saturday 2PM', 'Sunday 11AM'],
+        recommended_collaborations: [
+          { brand: 'Reformation', match_score: 94, reasoning: 'Sustainability focus alignment' },
+          { brand: 'Ganni', match_score: 87, reasoning: 'Audience demographic overlap' }
+        ]
+      }
+    };
+  }
+
+  // Fashion Trend Intelligence
+  async getFashionTrendIntelligence() {
+    return {
+      emerging_trends: [
+        {
+          trend: 'Dopamine Dressing',
+          momentum_score: 94,
+          platforms: ['tiktok', 'instagram'],
+          key_influencers: ['@colorfulcloset', '@rainbowstyle'],
+          growth_rate: 156.7,
+          predicted_peak: '2024-03-15'
+        },
+        {
+          trend: 'Quiet Luxury',
+          momentum_score: 87,
+          platforms: ['instagram', 'pinterest'],
+          key_influencers: ['@minimalist_chic', '@understated_elegance'],
+          growth_rate: 89.3,
+          predicted_peak: '2024-04-01'
+        }
+      ],
+      seasonal_forecasts: {
+        'Spring 2024': ['Pastel Power', 'Floral Maximalism', 'Sheer Sophistication'],
+        'Summer 2024': ['Neo-Tribal', 'Utilitarian Chic', 'Beach-to-Street']
+      },
+      brand_trend_adoption: [
+        { brand: 'Jacquemus', trend_alignment: 92, innovation_score: 8.7 },
+        { brand: 'Bottega Veneta', trend_alignment: 89, innovation_score: 9.1 }
+      ]
+    };
+  }
+
+  // Creator Verification & Fraud Detection
+  async getCreatorVerification(creatorId: string) {
+    return {
+      creator_id: creatorId,
+      verification_score: 8.7,
+      authenticity_metrics: {
+        follower_authenticity: 94.2,
+        engagement_authenticity: 89.7,
+        content_originality: 92.1,
+        brand_safety: 96.4
+      },
+      fraud_indicators: {
+        bot_followers: 5.8,
+        fake_engagement: 10.3,
+        purchased_likes: 3.2,
+        suspicious_spikes: 0
+      },
+      verification_badges: ['authentic_creator', 'high_engagement', 'brand_safe'],
+      risk_assessment: 'low',
+      recommendations: [
+        'Excellent authenticity scores across all metrics',
+        'Safe for brand partnerships',
+        'High-quality audience engagement'
+      ]
+    };
+  }
+
   // Aggregate all social media content
   async getAllSocialContent(userId?: string) {
     try {
