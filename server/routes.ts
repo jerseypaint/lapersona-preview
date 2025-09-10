@@ -4632,6 +4632,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Shop products endpoint for luxury marketplace
   app.get("/api/shop/products", async (req, res) => {
     try {
+      console.log('🔍 Shop products API called with query:', req.query);
+      
       // PERSONA clothing items including the missing ones user requested
       const personaProducts = [
         {
@@ -4726,19 +4728,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let additionalProducts = [];
       try {
         const userId = (req as any).user?.claims?.sub;
-        const filters: SearchFilters = {};
+        const filters = {};
         
         if (req.query.searchQuery) filters.query = req.query.searchQuery as string;
-        if (req.query.onSale === 'true') {
-          // Add sale filter logic
-        }
         
         additionalProducts = await storage.getProducts(filters, userId) || [];
       } catch (error) {
-        console.log('Database products unavailable, serving PERSONA collection only');
+        console.log('Database products unavailable, serving PERSONA collection only:', error.message);
       }
 
-      // Combine PERSONA products with any additional products
+      // Combine PERSONA products with any additional products, PERSONA first
       const allProducts = [...personaProducts, ...additionalProducts];
       
       res.json(allProducts);
