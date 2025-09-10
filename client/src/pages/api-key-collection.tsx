@@ -63,13 +63,13 @@ export default function ApiKeyCollection() {
     {
       title: "1. ShopStyle Collective API",
       description: "Access to 14M+ products from 1,400+ luxury retailers",
-      link: "https://www.shopstyle.com/action/apiSignupPage",
+      link: "https://help.shopstylecollective.com/hc/en-us/categories/115000180326-ShopStyle-API",
       guidelines: [
-        "1. Visit ShopStyle API signup page",
-        "2. Fill out the partner application form",
-        "3. Describe your fashion platform and expected traffic",
-        "4. Wait for approval (usually 2-3 business days)",
-        "5. Access your API key in the developer dashboard",
+        "1. Visit ShopStyle Collective API help center",
+        "2. Review API documentation and requirements",
+        "3. Contact ShopStyle for API registration",
+        "4. Submit your fashion platform details for review",
+        "5. Wait for approval and receive API key",
         "6. Copy the API key and paste it below"
       ],
       requirements: "Business description, website URL, expected monthly API calls",
@@ -99,14 +99,14 @@ export default function ApiKeyCollection() {
     {
       title: "3. FARFETCH API",
       description: "3,500+ luxury brands and boutiques worldwide",
-      link: "https://www.farfetch.com/affiliate-programme",
+      link: "https://www.farfetch.com/pag1987.aspx",
       guidelines: [
-        "1. Apply for FARFETCH Affiliate Programme",
-        "2. Submit business application with website details",
-        "3. Wait for partnership approval (3-7 business days)",
-        "4. Access partner dashboard after approval",
-        "5. Navigate to API section and generate API key",
-        "6. Copy the API key and paste it below"
+        "1. Visit FARFETCH official affiliate programme page",
+        "2. Email FARFETCH with your website name and URL",
+        "3. Wait for review response within 7 days",
+        "4. Join through approved affiliate network (Partnerize/CJ)",
+        "5. Access affiliate dashboard and get tracking links",
+        "6. Copy the affiliate ID/key and paste it below"
       ],
       requirements: "Established fashion website, minimum traffic requirements",
       cost: "Free to join, commission rates: 2-8% depending on category",
@@ -225,14 +225,14 @@ export default function ApiKeyCollection() {
     {
       title: "10. Entrupy Authentication API",
       description: "AI-powered luxury goods authentication service",
-      link: "https://www.entrupy.com/business",
+      link: "https://www.entrupy.com/",
       guidelines: [
-        "1. Visit entrupy.com/business and click 'Get Started'",
-        "2. Fill out business application form",
-        "3. Provide company details and authentication needs",
-        "4. Schedule demo call with Entrupy team",
-        "5. Choose pricing plan and complete setup",
-        "6. Receive API key via secure business portal"
+        "1. Visit entrupy.com and click contact or call (888) 368-7879",
+        "2. Book a free demo to experience authentication",
+        "3. Complete business verification process",
+        "4. Choose subscription plan based on volume needs",
+        "5. Access API documentation at developer.entrupy.com",
+        "6. Receive API token and start integration"
       ],
       requirements: "Business verification, luxury goods authentication needs",
       cost: "Enterprise pricing: $299/month for API access",
