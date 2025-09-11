@@ -236,16 +236,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       // Normal authentication flow for production
-      if (!req.isAuthenticated()) {
-        return res.status(401).json({ message: "Unauthorized" });
+      if (!req.user || !req.isAuthenticated()) {
+        return res.status(401).json({ message: "Not authenticated" });
       }
       
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
+      try {
+        const userId = req.user.claims?.sub;
+        if (!userId) {
+          return res.status(401).json({ message: "User ID not found in session" });
+        }
+        
+        // Get the user from database
+        let user = await storage.getUser(userId);
+        
+        if (!user) {
+          // If user doesn't exist in DB, create it from session claims
+          const claims = req.user.claims;
+          user = await storage.upsertUser({
+            id: claims.sub,
+            email: claims.email || null,
+            firstName: claims.first_name || claims.given_name || null,
+            lastName: claims.last_name || claims.family_name || null,
+            profileImageUrl: claims.profile_image_url || claims.picture || null,
+          });
+        }
+        
+        res.json(user);
+      } catch (error) {
+        console.error("Error fetching/creating user:", error);
+        res.status(500).json({ message: "Failed to fetch user information" });
+      }
     } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
+      console.error("Error in auth user endpoint:", error);
+      res.status(500).json({ message: "Internal server error" });
     }
   });
 
@@ -366,6 +389,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: 'Failed to fetch affiliate metrics' });
     }
   });
+
 
   // User profile route
   app.get('/api/user/profile', isAuthenticated, async (req: any, res) => {
