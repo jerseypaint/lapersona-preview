@@ -26,26 +26,66 @@ import {
   PostInteraction, InsertPostInteraction,
   CharityDonation, InsertCharityDonation
 } from "@shared/schema";
-import { db } from "./db";
+import { db, checkDatabaseHealth, getPoolStats } from "./db";
+import { CircuitBreaker, RetryManager, TimeoutManager } from "./resilience";
 
-// Database operation wrapper with retry logic
-async function withRetry<T>(operation: () => Promise<T>, maxRetries = 3): Promise<T> {
-  for (let attempt = 1; attempt <= maxRetries; attempt++) {
-    try {
-      return await operation();
-    } catch (error: any) {
-      if (attempt === maxRetries) throw error;
-      
-      if (error.message && error.message.includes('terminating connection')) {
-        console.warn(`Database operation failed (attempt ${attempt}/${maxRetries}), retrying...`);
-        await new Promise(resolve => setTimeout(resolve, 1000 * attempt));
-        continue;
+// Circuit breaker for database operations
+const dbCircuitBreaker = new CircuitBreaker('database', {
+  failureThreshold: 5,
+  resetTimeout: 60000,
+  halfOpenRequests: 3
+});
+
+// Enhanced database operation wrapper with retry logic and circuit breaker
+async function withRetry<T>(operation: () => Promise<T>, maxRetries = 5): Promise<T> {
+  // First check circuit breaker
+  return dbCircuitBreaker.execute(async () => {
+    // Use RetryManager with exponential backoff
+    return RetryManager.withRetry(
+      async () => {
+        // Add timeout protection (30 seconds max)
+        return TimeoutManager.withTimeout(
+          operation,
+          30000,
+          'Database operation timed out after 30 seconds'
+        );
+      },
+      {
+        maxAttempts: maxRetries,
+        delay: 100,
+        backoffMultiplier: 2,
+        maxDelay: 10000,
+        shouldRetry: (error: any) => {
+          // Retry on specific Neon errors
+          if (error.message) {
+            const message = error.message.toLowerCase();
+            return (
+              message.includes('timeout') ||
+              message.includes('terminating connection') ||
+              message.includes('connection lost') ||
+              message.includes('econnreset') ||
+              message.includes('cannot read properties') ||
+              message.includes('pool is closed') ||
+              message.includes('too many clients')
+            );
+          }
+          return false;
+        }
       }
-      throw error;
-    }
-  }
-  throw new Error('Max retries exceeded');
+    );
+  });
 }
+
+// Connection pool monitoring
+setInterval(async () => {
+  const stats = getPoolStats();
+  if (stats.waitingCount > 10) {
+    console.warn(`Database pool pressure detected: ${stats.waitingCount} connections waiting`);
+  }
+  if (stats.idleCount === 0 && stats.totalCount >= 100) {
+    console.error('Database pool exhausted! All connections in use.');
+  }
+}, 5000);
 import { eq, and, desc, asc, sql, inArray, gt, lt, like, or } from "drizzle-orm";
 import { 
   brands, retailers, categories, products, productRetailers, 
