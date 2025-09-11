@@ -1,3 +1,5 @@
+import { z } from 'zod';
+import { makeAPIRequest } from './utils/apiUtils';
 import { db } from "./db";
 
 // Fashion Media APIs Configuration
@@ -55,6 +57,84 @@ const MEDIA_APIS = {
   }
 };
 
+// Zod Schemas for validation
+const YouTubeVideoItemSchema = z.object({
+  id: z.object({
+    videoId: z.string()
+  }),
+  snippet: z.object({
+    title: z.string(),
+    description: z.string(),
+    thumbnails: z.object({
+      default: z.object({ url: z.string() }).optional(),
+      medium: z.object({ url: z.string() }).optional(),
+      high: z.object({ url: z.string() }).optional()
+    }),
+    channelId: z.string(),
+    channelTitle: z.string(),
+    publishedAt: z.string(),
+    tags: z.array(z.string()).optional()
+  })
+});
+
+const YouTubeSearchResponseSchema = z.object({
+  items: z.array(YouTubeVideoItemSchema).optional()
+});
+
+const YouTubeVideoDetailsSchema = z.object({
+  items: z.array(z.object({
+    id: z.string(),
+    contentDetails: z.object({
+      duration: z.string()
+    }).optional(),
+    statistics: z.object({
+      viewCount: z.string().optional(),
+      likeCount: z.string().optional()
+    }).optional(),
+    snippet: z.object({
+      tags: z.array(z.string()).optional()
+    }).optional()
+  })).optional()
+});
+
+const YouTubeChannelSchema = z.object({
+  items: z.array(z.object({
+    id: z.string(),
+    snippet: z.object({
+      thumbnails: z.object({
+        default: z.object({ url: z.string() }).optional(),
+        medium: z.object({ url: z.string() }).optional(),
+        high: z.object({ url: z.string() }).optional()
+      })
+    })
+  })).optional()
+});
+
+const UnsplashPhotoSchema = z.object({
+  id: z.string(),
+  urls: z.object({
+    regular: z.string(),
+    thumb: z.string()
+  }),
+  user: z.object({
+    name: z.string()
+  }),
+  description: z.string().nullable(),
+  alt_description: z.string().nullable(),
+  tags: z.array(z.object({
+    title: z.string()
+  })).optional(),
+  links: z.object({
+    download: z.string()
+  }),
+  width: z.number(),
+  height: z.number()
+});
+
+const UnsplashSearchResponseSchema = z.object({
+  results: z.array(UnsplashPhotoSchema).optional()
+});
+
 interface FashionVideo {
   id: string;
   title: string;
@@ -66,6 +146,7 @@ interface FashionVideo {
   views: number;
   likes?: number;
   channel: string;
+  channelThumbnail?: string;
   publishedAt: Date;
   category: 'runway' | 'documentary' | 'tutorial' | 'editorial' | 'behind-scenes';
   tags: string[];
@@ -128,49 +209,76 @@ class FashionMediaService {
 
       const params = new URLSearchParams(searchParams);
 
-      const response = await fetch(`${MEDIA_APIS.YOUTUBE.baseUrl}/search?${params}`);
+      const searchResponse = await makeAPIRequest<any>(
+        'YouTube',
+        `${MEDIA_APIS.YOUTUBE.baseUrl}/search?${params}`,
+        {
+          method: 'GET',
+          timeout: 10000,
+          retries: 2,
+          cache: true,
+          cacheTTL: 600, // 10 minutes
+          rateLimit: 100, // YouTube has quota limits
+          validateResponse: YouTubeSearchResponseSchema
+        }
+      );
       
-      if (!response.ok) {
-        const errorData = await response.text();
-        console.error('YouTube API error:', response.status, response.statusText, errorData);
-        return this.getDemoVideos();
-      }
-
-      const data = await response.json();
-      
-      if (!data.items || data.items.length === 0) {
+      if (!searchResponse.items || searchResponse.items.length === 0) {
         console.log('📺 No videos found, returning demo videos');
         return this.getDemoVideos();
       }
       
       // Get video details for duration and statistics
-      const videoIds = data.items.map((item: any) => item.id.videoId).join(',');
+      const videoIds = searchResponse.items.map((item: any) => item.id.videoId).join(',');
       const detailsParams = new URLSearchParams({
         part: 'contentDetails,statistics,snippet',
         id: videoIds,
         key: apiKey
       });
       
-      const detailsResponse = await fetch(`${MEDIA_APIS.YOUTUBE.baseUrl}/videos?${detailsParams}`);
-      const detailsData = await detailsResponse.json();
+      const detailsResponse = await makeAPIRequest<any>(
+        'YouTube',
+        `${MEDIA_APIS.YOUTUBE.baseUrl}/videos?${detailsParams}`,
+        {
+          method: 'GET',
+          timeout: 10000,
+          retries: 2,
+          cache: true,
+          cacheTTL: 600,
+          rateLimit: 100,
+          validateResponse: YouTubeVideoDetailsSchema
+        }
+      );
       
-      const videoDetails = new Map(detailsData.items?.map((item: any) => [item.id, item]) || []);
+      const videoDetails = new Map(detailsResponse.items?.map((item: any) => [item.id, item]) || []);
       
       // Get unique channel IDs to fetch channel thumbnails
-      const channelIds = Array.from(new Set(data.items.map((item: any) => item.snippet.channelId))).join(',');
+      const channelIds = Array.from(new Set(searchResponse.items.map((item: any) => item.snippet.channelId))).join(',');
       const channelParams = new URLSearchParams({
         part: 'snippet',
         id: channelIds,
         key: apiKey
       });
       
-      const channelResponse = await fetch(`${MEDIA_APIS.YOUTUBE.baseUrl}/channels?${channelParams}`);
-      const channelData = await channelResponse.json();
-      const channelInfo = new Map(channelData.items?.map((item: any) => [item.id, item.snippet]) || []);
+      const channelResponse = await makeAPIRequest<any>(
+        'YouTube',
+        `${MEDIA_APIS.YOUTUBE.baseUrl}/channels?${channelParams}`,
+        {
+          method: 'GET',
+          timeout: 10000,
+          retries: 2,
+          cache: true,
+          cacheTTL: 600,
+          rateLimit: 100,
+          validateResponse: YouTubeChannelSchema
+        }
+      );
       
-      console.log(`📺 Fetched ${data.items.length} real YouTube fashion videos`);
+      const channelInfo = new Map(channelResponse.items?.map((item: any) => [item.id, item.snippet]) || []);
       
-      return data.items?.map((item: any) => {
+      console.log(`📺 Fetched ${searchResponse.items.length} real YouTube fashion videos`);
+      
+      return searchResponse.items?.map((item: any) => {
         const details = videoDetails.get(item.id.videoId);
         const duration = this.formatDuration(details?.contentDetails?.duration || 'PT0M');
         const channelSnippet = channelInfo.get(item.snippet.channelId);
@@ -192,8 +300,8 @@ class FashionMediaService {
           tags: details?.snippet?.tags || item.snippet.tags || []
         };
       }) || this.getDemoVideos();
-    } catch (error) {
-      console.error('YouTube fetch error:', error);
+    } catch (error: any) {
+      console.error('YouTube fetch error:', error.message);
       return this.getDemoVideos();
     }
   }
@@ -220,6 +328,10 @@ class FashionMediaService {
   } = {}) {
     const apiKey = MEDIA_APIS.UNSPLASH.apiKey;
     
+    if (apiKey === 'demo') {
+      return this.getDemoImages();
+    }
+    
     try {
       const params = new URLSearchParams({
         query,
@@ -228,16 +340,21 @@ class FashionMediaService {
         client_id: apiKey
       });
 
-      const response = await fetch(`${MEDIA_APIS.UNSPLASH.baseUrl}/search/photos?${params}`);
+      const response = await makeAPIRequest<any>(
+        'Unsplash',
+        `${MEDIA_APIS.UNSPLASH.baseUrl}/search/photos?${params}`,
+        {
+          method: 'GET',
+          timeout: 10000,
+          retries: 2,
+          cache: true,
+          cacheTTL: 900, // 15 minutes
+          rateLimit: 50, // Unsplash has rate limits
+          validateResponse: UnsplashSearchResponseSchema
+        }
+      );
       
-      if (!response.ok) {
-        console.error('Unsplash API error:', response.statusText);
-        return this.getDemoImages();
-      }
-
-      const data = await response.json();
-      
-      return data.results?.map((photo: any) => ({
+      return response.results?.map((photo: any) => ({
         id: photo.id,
         url: photo.urls.regular,
         thumbnailUrl: photo.urls.thumb,
@@ -249,8 +366,8 @@ class FashionMediaService {
         width: photo.width,
         height: photo.height
       })) || this.getDemoImages();
-    } catch (error) {
-      console.error('Unsplash fetch error:', error);
+    } catch (error: any) {
+      console.error('Unsplash fetch error:', error.message);
       return this.getDemoImages();
     }
   }
@@ -373,8 +490,8 @@ class FashionMediaService {
     return [
       {
         id: 'img-1',
-        url: 'https://images.unsplash.com/photo-fashion-editorial-1',
-        thumbnailUrl: 'https://images.unsplash.com/photo-fashion-editorial-1?w=200',
+        url: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800',
+        thumbnailUrl: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=200',
         photographer: 'Mario Testino',
         description: 'High fashion editorial shot in Paris',
         tags: ['editorial', 'haute couture', 'Paris'],
@@ -384,8 +501,8 @@ class FashionMediaService {
       },
       {
         id: 'img-2',
-        url: 'https://images.unsplash.com/photo-runway-model',
-        thumbnailUrl: 'https://images.unsplash.com/photo-runway-model?w=200',
+        url: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800',
+        thumbnailUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200',
         photographer: 'Patrick Demarchelier',
         description: 'Runway model at Paris Fashion Week',
         tags: ['runway', 'model', 'fashion week'],
@@ -395,8 +512,8 @@ class FashionMediaService {
       },
       {
         id: 'img-3',
-        url: 'https://images.unsplash.com/photo-street-style',
-        thumbnailUrl: 'https://images.unsplash.com/photo-street-style?w=200',
+        url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800',
+        thumbnailUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200',
         photographer: 'Tommy Ton',
         description: 'Street style during Milan Fashion Week',
         tags: ['street style', 'Milan', 'fashion week'],
@@ -419,9 +536,9 @@ class FashionMediaService {
         location: 'Grand Palais, Paris',
         videoUrl: 'https://www.chanel.com/show-ss24',
         images: [
-          'https://chanel.com/show/look1.jpg',
-          'https://chanel.com/show/look2.jpg',
-          'https://chanel.com/show/look3.jpg'
+          'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400',
+          'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400',
+          'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400'
         ],
         looks: 65,
         date: new Date('2024-01-23')
@@ -435,8 +552,8 @@ class FashionMediaService {
         location: 'Tuileries Garden, Paris',
         videoUrl: 'https://www.dior.com/show-fw24',
         images: [
-          'https://dior.com/show/look1.jpg',
-          'https://dior.com/show/look2.jpg'
+          'https://images.unsplash.com/photo-1566479179817-48ac2b5e2bdf?w=400',
+          'https://images.unsplash.com/photo-1445205170230-053b83016050?w=400'
         ],
         looks: 72,
         date: new Date('2024-02-27')
@@ -450,8 +567,8 @@ class FashionMediaService {
         location: 'Milan',
         videoUrl: 'https://www.gucci.com/show-ss24',
         images: [
-          'https://gucci.com/show/look1.jpg',
-          'https://gucci.com/show/look2.jpg'
+          'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400',
+          'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400'
         ],
         looks: 58,
         date: new Date('2023-09-22')
@@ -465,8 +582,8 @@ class FashionMediaService {
         location: 'Trocadéro, Paris',
         videoUrl: 'https://www.ysl.com/show-fw24',
         images: [
-          'https://ysl.com/show/look1.jpg',
-          'https://ysl.com/show/look2.jpg'
+          'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400',
+          'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400'
         ],
         looks: 49,
         date: new Date('2024-02-27')
@@ -480,7 +597,7 @@ class FashionMediaService {
         location: 'Milan',
         videoUrl: 'https://www.versace.com/show-ss24',
         images: [
-          'https://versace.com/show/look1.jpg'
+          'https://images.unsplash.com/photo-1494790108755-2616b24ad7e1?w=400'
         ],
         looks: 62,
         date: new Date('2023-09-21')
@@ -527,7 +644,7 @@ export async function initializeFashionMedia() {
     
     return media;
   } catch (error) {
-    console.error('Failed to initialize fashion media:', error);
+    console.error('Error initializing fashion media:', error);
     return null;
   }
 }

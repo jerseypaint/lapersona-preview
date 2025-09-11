@@ -1,3 +1,5 @@
+import { z } from 'zod';
+import { makeAPIRequest } from './utils/apiUtils';
 import { db } from './db';
 import { newsApiService } from './newsApiService';
 import { fashionMediaService } from './fashionMediaService';
@@ -13,50 +15,58 @@ const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY
 });
 
-// Market prediction interfaces
-interface MarketPrediction {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-  currentOdds: { yes: number; no: number };
-  totalPool: number;
-  volume24h: number;
-  participants: number;
-  creator: string;
-  status: 'active' | 'resolved' | 'cancelled';
-  timeLeft: string;
-  endDate: Date;
-  tags: string[];
-  aiPrediction?: string;
-  expertRating?: number;
-  socialMentions?: number;
-  trendData?: TrendData;
-  createdAt: Date;
-  updatedAt: Date;
-}
+// Zod Schemas for validation
+const TrendDataSchema = z.object({
+  sentiment: z.enum(['bullish', 'bearish', 'neutral']),
+  momentum: z.number().min(0).max(100),
+  newsCount: z.number(),
+  videoCount: z.number(),
+  socialVolume: z.number(),
+  brandMentions: z.array(z.string()),
+  influencerMentions: z.array(z.string()),
+  confidenceScore: z.number()
+});
 
-interface TrendData {
-  sentiment: 'bullish' | 'bearish' | 'neutral';
-  momentum: number; // 0-100
-  newsCount: number;
-  videoCount: number;
-  socialVolume: number;
-  brandMentions: string[];
-  influencerMentions: string[];
-  confidenceScore: number;
-}
+const MarketPredictionSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  category: z.string(),
+  description: z.string(),
+  currentOdds: z.object({
+    yes: z.number(),
+    no: z.number()
+  }),
+  totalPool: z.number(),
+  volume24h: z.number(),
+  participants: z.number(),
+  creator: z.string(),
+  status: z.enum(['active', 'resolved', 'cancelled']),
+  timeLeft: z.string(),
+  endDate: z.date(),
+  tags: z.array(z.string()),
+  aiPrediction: z.string().optional(),
+  expertRating: z.number().optional(),
+  socialMentions: z.number().optional(),
+  trendData: TrendDataSchema.optional(),
+  createdAt: z.date(),
+  updatedAt: z.date()
+});
 
-interface UserPosition {
-  userId: string;
-  predictionId: string;
-  position: 'yes' | 'no';
-  amount: number;
-  entryOdds: number;
-  currentValue: number;
-  profitLoss: number;
-  timestamp: Date;
-}
+const UserPositionSchema = z.object({
+  userId: z.string(),
+  predictionId: z.string(),
+  position: z.enum(['yes', 'no']),
+  amount: z.number(),
+  entryOdds: z.number(),
+  currentValue: z.number(),
+  profitLoss: z.number(),
+  timestamp: z.date()
+});
+
+// Type definitions
+type MarketPrediction = z.infer<typeof MarketPredictionSchema>;
+type TrendData = z.infer<typeof TrendDataSchema>;
+type UserPosition = z.infer<typeof UserPositionSchema>;
 
 interface UserWallet {
   userId: string;
@@ -73,6 +83,8 @@ class FashionPredictionMarketService {
   private userPositions: Map<string, UserPosition[]> = new Map();
   private userWallets: Map<string, UserWallet> = new Map();
   private marketMakers: Map<string, any> = new Map();
+  private aiRetryCount = 0;
+  private maxAiRetries = 3;
 
   constructor() {
     this.initializeMarkets();
@@ -98,10 +110,10 @@ class FashionPredictionMarketService {
       // Enhance predictions with AI analysis
       await this.enhancePredictionsWithAI();
       
-      console.log(`📊 Initialized ${this.predictions.size} prediction markets with AI analysis`);
+      console.log(`📊 Initialized ${this.predictions.size} prediction markets`);
     } catch (error) {
       console.error('Error initializing markets:', error);
-      // Fall back to some default markets
+      // Fall back to default markets
       this.createDefaultMarkets();
     }
   }
@@ -142,35 +154,128 @@ class FashionPredictionMarketService {
     }
   }
 
-  // Analyze trends with AI
+  // Analyze trends with AI - with proper error handling and retries
   async analyzeWithAI(topics: any[]): Promise<any[]> {
-    try {
-      const prompt = `Analyze these fashion topics and identify 5 prediction-worthy trends. For each, provide:
-      1. A predictive statement that can be bet on (yes/no)
-      2. Category (Aesthetic Trends, Materials, Technology, Brands, etc.)
-      3. Time horizon (days until resolution)
-      4. Initial confidence score (0-100)
-      
-      Topics: ${JSON.stringify(topics.slice(0, 10))}`;
+    const prompt = `Analyze these fashion topics and identify 5 prediction-worthy trends. For each, provide:
+    1. A predictive statement that can be bet on (yes/no)
+    2. Category (Aesthetic Trends, Materials, Technology, Brands, etc.)
+    3. Time horizon (days until resolution)
+    4. Initial confidence score (0-100)
+    
+    Topics: ${JSON.stringify(topics.slice(0, 10))}`;
 
-      const response = await openai.chat.completions.create({
-        model: 'gpt-4-turbo-preview',
-        messages: [{ role: 'user', content: prompt }],
-        temperature: 0.7,
-        max_tokens: 1000
-      });
-
-      const content = response.choices[0].message.content || '';
-      return this.parseAIResponse(content, topics);
-    } catch (error) {
-      console.error('OpenAI error:', error);
-      // Fallback to simpler extraction
-      return topics.slice(0, 5).map(topic => ({
-        ...topic,
-        category: 'Fashion Trends',
-        confidence: 70 + Math.random() * 30
-      }));
+    // Try OpenAI first
+    if (process.env.OPENAI_API_KEY && this.aiRetryCount < this.maxAiRetries) {
+      try {
+        const response = await this.callOpenAIWithRetry(prompt);
+        if (response) {
+          return this.parseAIResponse(response, topics);
+        }
+      } catch (error: any) {
+        console.error('OpenAI error:', error.message);
+        this.aiRetryCount++;
+      }
     }
+
+    // Try Anthropic as fallback
+    if (process.env.ANTHROPIC_API_KEY && this.aiRetryCount < this.maxAiRetries) {
+      try {
+        const response = await this.callAnthropicWithRetry(prompt);
+        if (response) {
+          return this.parseAIResponse(response, topics);
+        }
+      } catch (error: any) {
+        console.error('Anthropic error:', error.message);
+        this.aiRetryCount++;
+      }
+    }
+
+    // Final fallback - use heuristic analysis
+    return this.heuristicAnalysis(topics);
+  }
+
+  // Call OpenAI with retry logic
+  private async callOpenAIWithRetry(prompt: string): Promise<string | null> {
+    try {
+      const response = await Promise.race([
+        openai.chat.completions.create({
+          model: 'gpt-3.5-turbo', // Use cheaper model to avoid quota issues
+          messages: [{ role: 'user', content: prompt }],
+          temperature: 0.7,
+          max_tokens: 500
+        }),
+        new Promise<never>((_, reject) => 
+          setTimeout(() => reject(new Error('OpenAI timeout')), 10000)
+        )
+      ]);
+
+      return response.choices[0].message.content || null;
+    } catch (error: any) {
+      if (error.message?.includes('quota') || error.message?.includes('rate')) {
+        console.log('OpenAI quota exceeded, using fallback');
+        return null;
+      }
+      throw error;
+    }
+  }
+
+  // Call Anthropic with retry logic
+  private async callAnthropicWithRetry(prompt: string): Promise<string | null> {
+    try {
+      const response = await Promise.race([
+        anthropic.messages.create({
+          model: 'claude-3-haiku-20240307', // Use cheaper, faster model
+          max_tokens: 500,
+          messages: [{ role: 'user', content: prompt }]
+        }),
+        new Promise<never>((_, reject) => 
+          setTimeout(() => reject(new Error('Anthropic timeout')), 10000)
+        )
+      ]);
+
+      return response.content[0].type === 'text' ? response.content[0].text : null;
+    } catch (error: any) {
+      if (error.message?.includes('quota') || error.message?.includes('rate')) {
+        console.log('Anthropic quota exceeded, using fallback');
+        return null;
+      }
+      throw error;
+    }
+  }
+
+  // Heuristic analysis fallback (no AI required)
+  private heuristicAnalysis(topics: any[]): any[] {
+    return topics.slice(0, 5).map((topic, index) => {
+      const confidence = this.calculateConfidenceFromMetrics(topic);
+      return {
+        ...topic,
+        predictiveTitle: this.generatePredictiveTitle(topic.title),
+        category: this.categorizeTopics(topic.title),
+        confidence,
+        timeHorizon: Math.floor(30 + Math.random() * 120) // 30-150 days
+      };
+    });
+  }
+
+  // Calculate confidence based on metrics
+  private calculateConfidenceFromMetrics(topic: any): number {
+    let confidence = 50; // Base confidence
+    
+    // Boost confidence based on mentions/views
+    if (topic.mentions > 10000) confidence += 15;
+    else if (topic.mentions > 1000) confidence += 10;
+    else if (topic.mentions > 100) confidence += 5;
+    
+    // Boost for recent topics
+    const publishedDate = new Date(topic.publishedAt);
+    const daysSincePublished = (Date.now() - publishedDate.getTime()) / (1000 * 60 * 60 * 24);
+    if (daysSincePublished < 1) confidence += 10;
+    else if (daysSincePublished < 7) confidence += 5;
+    
+    // Random variation to simulate market dynamics
+    confidence += Math.random() * 20 - 10;
+    
+    return Math.max(30, Math.min(95, confidence));
   }
 
   // Parse AI response into structured predictions
@@ -246,10 +351,13 @@ class FashionPredictionMarketService {
         updatedAt: new Date()
       };
 
+      // Validate prediction structure
+      const validated = MarketPredictionSchema.parse(prediction);
+
       // Initialize market maker for this prediction
       this.initializeMarketMaker(id, prediction.totalPool);
 
-      return prediction;
+      return validated;
     } catch (error) {
       console.error('Error creating prediction:', error);
       return null;
@@ -309,28 +417,104 @@ class FashionPredictionMarketService {
       {
         title: "Sustainable Fashion Will Dominate 2025 Collections",
         category: "Sustainability",
-        confidence: 85
+        confidence: 85,
+        description: "Major fashion houses will dedicate over 50% of their collections to sustainable materials and practices"
       },
       {
         title: "AI-Designed Clothing Will Launch at Major Fashion Week",
         category: "Technology",
-        confidence: 75
+        confidence: 75,
+        description: "At least one major brand will showcase a fully AI-designed collection at Paris or Milan Fashion Week"
       },
       {
         title: "Vintage Luxury Will Outperform New Collections",
         category: "Luxury Fashion",
-        confidence: 70
+        confidence: 70,
+        description: "Vintage luxury items will see higher appreciation rates than new luxury releases"
+      },
+      {
+        title: "Gender-Neutral Fashion Will Become Standard",
+        category: "Fashion Trends",
+        confidence: 80,
+        description: "Over 30% of major brands will launch dedicated gender-neutral lines"
+      },
+      {
+        title: "Virtual Fashion Shows Will Replace Physical Events",
+        category: "Technology",
+        confidence: 65,
+        description: "More than half of fashion weeks will be primarily virtual by end of 2025"
       }
     ];
 
-    defaultPredictions.forEach(pred => {
-      this.createPredictionFromTrend(pred);
+    defaultPredictions.forEach(async (pred) => {
+      const trend = {
+        ...pred,
+        predictiveTitle: pred.title,
+        timeHorizon: 90,
+        source: 'default',
+        mentions: Math.floor(10000 + Math.random() * 40000),
+        publishedAt: new Date()
+      };
+
+      const prediction = await this.createPredictionFromTrend(trend);
+      if (prediction) {
+        this.predictions.set(prediction.id, prediction);
+      }
     });
+
+    console.log(`📊 Created ${defaultPredictions.length} default prediction markets`);
   }
 
-  // Get all active predictions
+  // Enhance predictions with AI analysis
+  async enhancePredictionsWithAI() {
+    for (const [id, prediction] of this.predictions) {
+      try {
+        await this.enhanceSinglePrediction(prediction);
+      } catch (error) {
+        console.error(`Error analyzing prediction ${id}:`, error);
+      }
+    }
+    console.log('✨ Enhanced predictions with AI analysis');
+  }
+
+  // Enhance single prediction with AI
+  private async enhanceSinglePrediction(prediction: MarketPrediction) {
+    // Skip if we've exceeded retry limits
+    if (this.aiRetryCount >= this.maxAiRetries) {
+      return;
+    }
+
+    const prompt = `Analyze this fashion market prediction and provide expert insight:
+    Title: ${prediction.title}
+    Category: ${prediction.category}
+    Current Odds: Yes ${prediction.currentOdds.yes}, No ${prediction.currentOdds.no}
+    
+    Provide a brief expert analysis (2-3 sentences) on likelihood and market dynamics.`;
+
+    try {
+      // Try AI analysis but don't fail if it doesn't work
+      let aiAnalysis = null;
+      
+      if (process.env.OPENAI_API_KEY) {
+        aiAnalysis = await this.callOpenAIWithRetry(prompt);
+      }
+      
+      if (!aiAnalysis && process.env.ANTHROPIC_API_KEY) {
+        aiAnalysis = await this.callAnthropicWithRetry(prompt);
+      }
+
+      if (aiAnalysis) {
+        prediction.aiPrediction = aiAnalysis.substring(0, 200); // Limit length
+      }
+    } catch (error) {
+      // Silently fail - AI enhancement is optional
+      console.log(`AI enhancement skipped for ${prediction.id}`);
+    }
+  }
+
+  // Get active predictions
   async getActivePredictions(): Promise<MarketPrediction[]> {
-    // Update predictions with latest data
+    // Update predictions with latest data if possible
     await this.updatePredictionsWithLatestData();
     
     return Array.from(this.predictions.values())
@@ -338,64 +522,53 @@ class FashionPredictionMarketService {
       .sort((a, b) => b.volume24h - a.volume24h);
   }
 
-  // Update predictions with latest trend data
-  async updatePredictionsWithLatestData() {
+  // Update predictions with latest data
+  private async updatePredictionsWithLatestData() {
     try {
-      // Fetch latest news and social data
-      const latestNews = await newsApiService.getFashionNews({ pageSize: 10, sortBy: 'publishedAt' });
+      const latestNews = await newsApiService.getFashionNews({ pageSize: 5 });
+      const articles = Array.isArray(latestNews) ? latestNews : (latestNews?.articles || []);
       
-      // Update each prediction with new data
-      for (const [id, prediction] of this.predictions) {
-        // Count mentions in recent news
-        const mentions = latestNews.filter(article => 
-          article.title?.toLowerCase().includes(prediction.title.toLowerCase().slice(0, 20))
-        ).length;
+      // Update social mentions based on recent news
+      for (const prediction of this.predictions.values()) {
+        const relatedArticles = articles.filter(article => 
+          article.title?.toLowerCase().includes(prediction.title.toLowerCase().substring(0, 20))
+        );
         
-        if (mentions > 0 && prediction.trendData) {
-          prediction.trendData.newsCount += mentions;
-          prediction.socialMentions = (prediction.socialMentions || 0) + mentions * 100;
+        if (relatedArticles.length > 0) {
+          prediction.socialMentions = (prediction.socialMentions || 0) + relatedArticles.length * 1000;
           prediction.updatedAt = new Date();
         }
-        
-        // Simulate some market activity
-        this.simulateMarketActivity(prediction);
       }
     } catch (error) {
       console.error('Error updating predictions:', error);
     }
   }
 
-  // Simulate market activity for demo
-  private simulateMarketActivity(prediction: MarketPrediction) {
-    // Small random changes to simulate trading
-    const changePercent = (Math.random() - 0.5) * 0.1; // ±5% change
-    
-    prediction.volume24h = Math.floor(prediction.volume24h * (1 + changePercent));
-    prediction.participants = Math.floor(prediction.participants * (1 + Math.abs(changePercent / 2)));
-    
-    // Update odds based on momentum
-    if (prediction.trendData) {
-      const momentum = prediction.trendData.momentum;
-      const oddsShift = (momentum - 50) / 1000; // Small shift based on momentum
-      
-      prediction.currentOdds.yes = Math.max(1.1, Math.min(10, prediction.currentOdds.yes - oddsShift));
-      prediction.currentOdds.no = Math.max(1.1, Math.min(10, prediction.currentOdds.no + oddsShift));
-    }
-  }
-
-  // Place a bet
+  // Place bet on prediction
   async placeBet(userId: string, predictionId: string, position: 'yes' | 'no', amount: number): Promise<any> {
     const prediction = this.predictions.get(predictionId);
-    if (!prediction) throw new Error('Prediction not found');
-    
-    const wallet = this.getUserWallet(userId);
-    if (wallet.balance < amount) throw new Error('Insufficient balance');
-    
-    // Calculate shares received using AMM formula
+    if (!prediction || prediction.status !== 'active') {
+      throw new Error('Invalid or inactive prediction');
+    }
+
+    // Get or create user wallet
+    let wallet = this.userWallets.get(userId);
+    if (!wallet) {
+      wallet = this.createUserWallet(userId);
+    }
+
+    if (wallet.balance < amount) {
+      throw new Error('Insufficient balance');
+    }
+
+    // Calculate new odds using AMM
     const marketMaker = this.marketMakers.get(predictionId);
-    if (!marketMaker) throw new Error('Market maker not initialized');
-    
-    const sharesReceived = this.calculateSharesReceived(marketMaker, position, amount);
+    if (!marketMaker) {
+      throw new Error('Market maker not initialized');
+    }
+
+    // Execute trade
+    const { newOdds, shares } = this.executeAMMTrade(marketMaker, position, amount);
     
     // Update user position
     const userPosition: UserPosition = {
@@ -404,83 +577,89 @@ class FashionPredictionMarketService {
       position,
       amount,
       entryOdds: position === 'yes' ? prediction.currentOdds.yes : prediction.currentOdds.no,
-      currentValue: amount, // Will be updated based on market
+      currentValue: amount,
       profitLoss: 0,
       timestamp: new Date()
     };
-    
+
     // Store position
-    if (!this.userPositions.has(userId)) {
-      this.userPositions.set(userId, []);
-    }
-    this.userPositions.get(userId)!.push(userPosition);
-    
+    const userPositions = this.userPositions.get(userId) || [];
+    userPositions.push(userPosition);
+    this.userPositions.set(userId, userPositions);
+
     // Update wallet
     wallet.balance -= amount;
     wallet.lockedBalance += amount;
-    
-    // Update prediction stats
+
+    // Update prediction
+    prediction.currentOdds = newOdds;
     prediction.totalPool += amount;
     prediction.volume24h += amount;
-    prediction.participants = this.userPositions.size;
-    
-    // Update odds based on new liquidity
-    this.updateOddsAfterTrade(marketMaker, prediction, position, amount);
-    
+    prediction.participants += 1;
+    prediction.updatedAt = new Date();
+
     return {
       success: true,
       position: userPosition,
-      newOdds: prediction.currentOdds,
-      sharesReceived
+      newOdds,
+      shares,
+      remainingBalance: wallet.balance
     };
   }
 
-  // Calculate shares received using constant product AMM
-  private calculateSharesReceived(marketMaker: any, position: 'yes' | 'no', amount: number): number {
-    const targetPool = position === 'yes' ? marketMaker.yesShares : marketMaker.noShares;
-    const oppositePool = position === 'yes' ? marketMaker.noShares : marketMaker.yesShares;
+  // Execute AMM trade
+  private executeAMMTrade(marketMaker: any, position: 'yes' | 'no', amount: number) {
+    const { yesShares, noShares, k } = marketMaker;
     
-    // x * y = k formula
-    const newTargetPool = targetPool + amount;
-    const newOppositePool = marketMaker.k / newTargetPool;
-    const sharesReceived = oppositePool - newOppositePool;
-    
-    return sharesReceived;
-  }
-
-  // Update odds after trade
-  private updateOddsAfterTrade(marketMaker: any, prediction: MarketPrediction, position: 'yes' | 'no', amount: number) {
     if (position === 'yes') {
-      marketMaker.yesShares += amount;
-      marketMaker.noShares = marketMaker.k / marketMaker.yesShares;
+      // Buying yes shares
+      const newYesShares = yesShares - amount;
+      const newNoShares = k / newYesShares;
+      const shares = noShares - newNoShares;
+      
+      marketMaker.yesShares = newYesShares;
+      marketMaker.noShares = newNoShares;
+      
+      return {
+        newOdds: {
+          yes: newNoShares / newYesShares,
+          no: newYesShares / newNoShares
+        },
+        shares
+      };
     } else {
-      marketMaker.noShares += amount;
-      marketMaker.yesShares = marketMaker.k / marketMaker.noShares;
+      // Buying no shares
+      const newNoShares = noShares - amount;
+      const newYesShares = k / newNoShares;
+      const shares = yesShares - newYesShares;
+      
+      marketMaker.yesShares = newYesShares;
+      marketMaker.noShares = newNoShares;
+      
+      return {
+        newOdds: {
+          yes: newNoShares / newYesShares,
+          no: newYesShares / newNoShares
+        },
+        shares
+      };
     }
-    
-    // Calculate new odds
-    const totalShares = marketMaker.yesShares + marketMaker.noShares;
-    const yesProb = marketMaker.noShares / totalShares;
-    const noProb = marketMaker.yesShares / totalShares;
-    
-    prediction.currentOdds.yes = Math.round((1 / yesProb) * 100) / 100;
-    prediction.currentOdds.no = Math.round((1 / noProb) * 100) / 100;
   }
 
-  // Get user wallet
-  private getUserWallet(userId: string): UserWallet {
-    if (!this.userWallets.has(userId)) {
-      this.userWallets.set(userId, {
-        userId,
-        balance: 10000, // Start with $10k demo balance
-        lockedBalance: 0,
-        totalDeposits: 10000,
-        totalWithdrawals: 0,
-        winnings: 0,
-        losses: 0
-      });
-    }
-    return this.userWallets.get(userId)!;
+  // Create user wallet
+  private createUserWallet(userId: string): UserWallet {
+    const wallet: UserWallet = {
+      userId,
+      balance: 10000, // Start with $10k virtual currency
+      lockedBalance: 0,
+      totalDeposits: 10000,
+      totalWithdrawals: 0,
+      winnings: 0,
+      losses: 0
+    };
+    
+    this.userWallets.set(userId, wallet);
+    return wallet;
   }
 
   // Get user positions
@@ -488,133 +667,69 @@ class FashionPredictionMarketService {
     return this.userPositions.get(userId) || [];
   }
 
-  // Get leaderboard
-  getLeaderboard(): any[] {
-    const userStats = new Map<string, any>();
-    
-    for (const [userId, positions] of this.userPositions) {
-      const wallet = this.getUserWallet(userId);
-      const totalProfitLoss = positions.reduce((sum, p) => sum + p.profitLoss, 0);
-      const winRate = positions.filter(p => p.profitLoss > 0).length / positions.length;
-      
-      userStats.set(userId, {
-        userId,
-        totalProfit: totalProfitLoss,
-        winRate: winRate * 100,
-        totalBets: positions.length,
-        balance: wallet.balance + wallet.lockedBalance
-      });
+  // Get user wallet
+  getUserWallet(userId: string): UserWallet {
+    let wallet = this.userWallets.get(userId);
+    if (!wallet) {
+      wallet = this.createUserWallet(userId);
     }
-    
-    return Array.from(userStats.values())
-      .sort((a, b) => b.totalProfit - a.totalProfit)
-      .slice(0, 100)
-      .map((stat, index) => ({
-        rank: index + 1,
-        ...stat
-      }));
+    return wallet;
   }
 
-  // Enhance predictions with AI analysis
-  async enhancePredictionsWithAI() {
-    try {
-      // Use OpenAI if available, otherwise use Anthropic
-      const hasOpenAI = process.env.OPENAI_API_KEY && process.env.OPENAI_API_KEY !== 'undefined';
-      const hasAnthropic = process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_API_KEY !== 'undefined';
-      
-      if (!hasOpenAI && !hasAnthropic) {
-        console.log('No AI API keys configured, using simulated AI analysis');
-        this.simulateAIAnalysis();
-        return;
-      }
+  // Get market statistics
+  getMarketStats() {
+    const totalVolume = Array.from(this.predictions.values())
+      .reduce((sum, p) => sum + p.volume24h, 0);
+    
+    const totalParticipants = new Set(
+      Array.from(this.userPositions.values())
+        .flat()
+        .map(p => p.userId)
+    ).size;
 
-      for (const [id, prediction] of this.predictions) {
-        try {
-          let analysis = '';
-          
-          if (hasOpenAI) {
-            const completion = await openai.chat.completions.create({
-              model: 'gpt-3.5-turbo',
-              messages: [
-                {
-                  role: 'system',
-                  content: 'You are a fashion industry expert analyzing market trends. Provide brief, insightful analysis of fashion predictions.'
-                },
-                {
-                  role: 'user',
-                  content: `Analyze this fashion prediction: "${prediction.title}". Consider current market trends, consumer behavior, and industry dynamics. Provide a brief analysis (2-3 sentences) and confidence score (0-100).`
-                }
-              ],
-              temperature: 0.7,
-              max_tokens: 150
-            });
-            
-            analysis = completion.choices[0]?.message?.content || '';
-          } else if (hasAnthropic) {
-            const response = await anthropic.messages.create({
-              model: 'claude-3-haiku-20240307',
-              max_tokens: 150,
-              messages: [
-                {
-                  role: 'user',
-                  content: `As a fashion industry expert, analyze this prediction: "${prediction.title}". Consider current market trends, consumer behavior, and industry dynamics. Provide a brief analysis (2-3 sentences) and confidence score (0-100).`
-                }
-              ]
-            });
-            
-            analysis = response.content[0]?.type === 'text' ? response.content[0].text : '';
-          }
-          
-          // Update prediction with AI analysis
-          if (analysis) {
-            prediction.aiPrediction = analysis;
-            
-            // Extract confidence from analysis if mentioned
-            const confidenceMatch = analysis.match(/(\d+)%?\s*(confidence|certain|likely)/i);
-            if (confidenceMatch) {
-              const confidence = parseInt(confidenceMatch[1]);
-              if (prediction.trendData) {
-                prediction.trendData.confidenceScore = confidence;
-                prediction.trendData.sentiment = confidence > 70 ? 'bullish' : confidence > 40 ? 'neutral' : 'bearish';
-              }
-            }
-          }
-        } catch (error) {
-          console.error(`Error analyzing prediction ${id}:`, error);
-        }
-      }
-      
-      console.log('✨ Enhanced predictions with AI analysis');
-    } catch (error) {
-      console.error('Error enhancing predictions with AI:', error);
-      this.simulateAIAnalysis();
-    }
+    return {
+      totalMarkets: this.predictions.size,
+      activeMarkets: Array.from(this.predictions.values()).filter(p => p.status === 'active').length,
+      totalVolume24h: totalVolume,
+      totalParticipants,
+      topCategory: this.getTopCategory(),
+      averageConfidence: this.getAverageConfidence()
+    };
   }
 
-  // Simulate AI analysis when APIs are not available
-  private simulateAIAnalysis() {
-    for (const [id, prediction] of this.predictions) {
-      const templates = [
-        `This trend shows strong momentum based on recent fashion week presentations and social media engagement. Consumer interest is ${prediction.trendData?.momentum || 70}% above baseline. Confidence: ${75 + Math.floor(Math.random() * 20)}%.`,
-        `Market indicators suggest ${prediction.trendData?.sentiment || 'neutral'} outlook. Key fashion brands are already adapting to this trend with upcoming collections. Confidence: ${65 + Math.floor(Math.random() * 25)}%.`,
-        `Analysis indicates high probability of mainstream adoption. Early signals from influencer campaigns show positive reception. Confidence: ${70 + Math.floor(Math.random() * 25)}%.`,
-        `Fashion cycle analysis predicts peak interest in ${Math.floor(30 + Math.random() * 60)} days. Current social sentiment is ${prediction.trendData?.sentiment || 'neutral'} with growing momentum. Confidence: ${60 + Math.floor(Math.random() * 30)}%.`
-      ];
-      
-      prediction.aiPrediction = templates[Math.floor(Math.random() * templates.length)];
-      
-      // Update confidence based on simulated analysis
-      const confidenceMatch = prediction.aiPrediction.match(/Confidence:\s*(\d+)%/i);
-      if (confidenceMatch && prediction.trendData) {
-        const confidence = parseInt(confidenceMatch[1]);
-        prediction.trendData.confidenceScore = confidence;
-        prediction.trendData.sentiment = confidence > 70 ? 'bullish' : confidence > 40 ? 'neutral' : 'bearish';
+  // Get top category
+  private getTopCategory(): string {
+    const categories = new Map<string, number>();
+    
+    for (const prediction of this.predictions.values()) {
+      const count = categories.get(prediction.category) || 0;
+      categories.set(prediction.category, count + prediction.volume24h);
+    }
+
+    let topCategory = 'Fashion Trends';
+    let maxVolume = 0;
+    
+    for (const [category, volume] of categories) {
+      if (volume > maxVolume) {
+        maxVolume = volume;
+        topCategory = category;
       }
     }
-    
-    console.log('🤖 Applied simulated AI analysis to predictions');
+
+    return topCategory;
+  }
+
+  // Get average confidence
+  private getAverageConfidence(): number {
+    const predictions = Array.from(this.predictions.values());
+    if (predictions.length === 0) return 0;
+
+    const totalConfidence = predictions.reduce((sum, p) => 
+      sum + (p.trendData?.confidenceScore || 70), 0
+    );
+
+    return Math.round(totalConfidence / predictions.length);
   }
 }
 
-// Export singleton instance
 export const predictionMarketService = new FashionPredictionMarketService();
