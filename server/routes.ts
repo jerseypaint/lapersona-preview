@@ -25,6 +25,7 @@ import { getFromCache, setCache, clearCache, getCachedWholesaleData, setCachedWh
 import { predictionMarketService } from "./predictionMarketService";
 import { registerLuxuryRoutes } from "./routes/luxuryRoutes";
 import creatorRoutes from "./routes/creators";
+import { pexelsService } from "./pexelsService";
 import fs from "fs";
 import path from "path";
 import { z } from "zod";
@@ -478,6 +479,81 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(products);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch category products" });
+    }
+  });
+
+  // Media endpoints - Pexels API for real fashion photography
+  app.get("/api/media/images", async (req, res) => {
+    try {
+      const query = req.query.q as string;
+      const category = req.query.category as string;
+      const page = parseInt(req.query.page as string || '1');
+      const perPage = parseInt(req.query.per_page as string || '20');
+      const type = req.query.type as string; // 'search' | 'curated' | 'category'
+
+      let result;
+      
+      if (type === 'curated') {
+        // Get curated fashion photos
+        result = await pexelsService.getCuratedPhotos(page, perPage);
+      } else if (category) {
+        // Get category-specific photos
+        result = await pexelsService.getCategoryPhotos(category, page);
+      } else {
+        // Search for specific query or default fashion images
+        result = await pexelsService.searchImages(query, page, perPage);
+      }
+
+      // Transform the response to match our needs
+      const transformedResponse = {
+        images: result.photos.map(photo => ({
+          id: photo.id,
+          url: photo.src.large2x || photo.src.large,
+          thumbnailUrl: photo.src.medium,
+          smallUrl: photo.src.small,
+          alt: photo.alt || 'Fashion Photography',
+          photographer: photo.photographer,
+          photographerUrl: photo.photographer_url,
+          avgColor: photo.avg_color,
+          width: photo.width,
+          height: photo.height,
+          src: {
+            original: photo.src.original,
+            large: photo.src.large,
+            medium: photo.src.medium,
+            small: photo.src.small,
+            portrait: photo.src.portrait,
+            landscape: photo.src.landscape,
+            tiny: photo.src.tiny
+          }
+        })),
+        page: result.page,
+        perPage: result.per_page,
+        totalResults: result.total_results,
+        hasMore: result.next_page ? true : false
+      };
+
+      res.json(transformedResponse);
+    } catch (error) {
+      console.error('[API] Media images error:', error);
+      res.status(500).json({ 
+        message: "Failed to fetch fashion images",
+        images: [],
+        page: 1,
+        perPage: 20,
+        totalResults: 0,
+        hasMore: false
+      });
+    }
+  });
+
+  // Pexels cache statistics (useful for monitoring)
+  app.get("/api/media/cache-stats", async (req, res) => {
+    try {
+      const stats = pexelsService.getCacheStats();
+      res.json(stats);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch cache statistics" });
     }
   });
 

@@ -76,6 +76,20 @@ export default function Products() {
     },
   });
 
+  // Fetch real fashion images from Pexels API
+  const { data: fashionImages } = useQuery({
+    queryKey: ['/api/media/images', filters.query || 'luxury fashion'],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      params.append('q', filters.query || 'luxury fashion products');
+      params.append('per_page', '48');
+      const response = await fetch(`/api/media/images?${params}`);
+      return response.json();
+    },
+    staleTime: 1000 * 60 * 30, // Cache for 30 minutes
+    gcTime: 1000 * 60 * 60, // Keep in cache for 1 hour
+  });
+
   const handleFiltersChange = (newFilters: SearchFilters) => {
     setFilters(newFilters);
     
@@ -182,14 +196,19 @@ export default function Products() {
         {/* Products Grid */}
         {!isLoading && (products as ProductWithDetails[]).length > 0 && (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {(products as ProductWithDetails[]).map((product, index) => (
+            {(products as ProductWithDetails[]).map((product, index) => {
+              // Use real Pexels fashion images, cycling through available images
+              const fashionImage = fashionImages?.images?.[index % (fashionImages?.images?.length || 1)];
+              const imageUrl = fashionImage?.src?.medium || product.images?.[0] || '/api/placeholder/400/600';
+              
+              return (
               <div key={product.id} className="minimal-card group cursor-pointer">
                 {/* Product Image */}
                 <div className="aspect-[3/4] relative bg-gray-50 mb-4 overflow-hidden">
                   <img
-                    src={product.images?.[0] || '/api/placeholder/400/600'}
-                    alt={product.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    src={imageUrl}
+                    alt={fashionImage?.alt || product.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 filter grayscale hover:grayscale-0"
                     onError={(e) => {
                       e.currentTarget.src = '/api/placeholder/400/600';
                     }}
@@ -252,7 +271,8 @@ export default function Products() {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
 

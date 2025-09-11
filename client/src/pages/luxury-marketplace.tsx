@@ -74,6 +74,28 @@ export default function LuxuryMarketplace() {
       return response.json();
     }
   });
+  
+  // Fetch real fashion images from Pexels API
+  const { data: fashionImages } = useQuery({
+    queryKey: ['/api/media/images', activeTab, searchQuery],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      if (activeTab === 'trending') {
+        params.append('category', 'trending');
+      } else if (activeTab === 'luxury') {
+        params.append('category', 'luxury');
+      } else if (searchQuery) {
+        params.append('q', searchQuery);
+      } else {
+        params.append('q', 'luxury fashion');
+      }
+      params.append('per_page', '24');
+      const response = await fetch(`/api/media/images?${params}`);
+      return response.json();
+    },
+    staleTime: 1000 * 60 * 30, // Cache for 30 minutes
+    gcTime: 1000 * 60 * 60, // Keep in cache for 1 hour
+  });
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
@@ -1021,10 +1043,14 @@ export default function LuxuryMarketplace() {
                   ? "grid grid-cols-2 md:grid-cols-3 gap-6" 
                   : "space-y-4"
               )}>
-                {products.map(product => {
+                {products.map((product, index) => {
                   const isWishlisted = wishlist.has(product.id);
                   const lowestRetailer = product.retailers?.[0];
                   const hasRetailers = product.retailers && product.retailers.length > 0;
+                  
+                  // Use real Pexels fashion images, cycling through available images
+                  const fashionImage = fashionImages?.images?.[index % (fashionImages?.images?.length || 1)];
+                  const imageUrl = fashionImage?.url || product.images[0] || `https://via.placeholder.com/400x600?text=${product.name}`;
                   
                   return viewMode === "grid" ? (
                     // Grid View - Minimalistic Design
@@ -1032,16 +1058,17 @@ export default function LuxuryMarketplace() {
                       key={product.id}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, delay: Math.min(0.05 * products.indexOf(product), 0.3) }}
+                      transition={{ duration: 0.5, delay: Math.min(0.05 * index, 0.3) }}
                       whileHover={{ y: -4, transition: { duration: 0.2 } }}
                       className="bg-white border border-black/5 hover:border-black/20 transition-all duration-300 cursor-pointer group"
                       onClick={() => setSelectedProduct(product)}
                     >
                       <div className="relative aspect-[3/4] bg-white overflow-hidden">
+                        {/* Apply black and white filter to maintain aesthetic */}
                         <img 
-                          src={product.images[0] || `https://via.placeholder.com/400x600?text=${product.name}`} 
-                          alt={product.name}
-                          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out"
+                          src={imageUrl} 
+                          alt={fashionImage?.alt || product.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out filter grayscale hover:grayscale-0"
                         />
                         
                         {/* Fashion Intelligence Overlay */}
@@ -1200,9 +1227,9 @@ export default function LuxuryMarketplace() {
                         <div className="flex">
                           <div className="w-48 h-48 bg-gray-50 flex-shrink-0">
                             <img 
-                              src={product.images[0] || `https://via.placeholder.com/200x200`} 
-                              alt={product.name}
-                              className="w-full h-full object-cover"
+                              src={fashionImage?.thumbnailUrl || imageUrl} 
+                              alt={fashionImage?.alt || product.name}
+                              className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-300"
                             />
                           </div>
                           <div className="flex-1 p-6">
@@ -1291,22 +1318,23 @@ export default function LuxuryMarketplace() {
                 {/* Product Images */}
                 <div>
                   <div className="aspect-[4/5] bg-gray-50 mb-4">
+                    {/* Use Pexels images for product detail */}
                     <img 
-                      src={selectedProduct.images[0]} 
-                      alt={selectedProduct.name}
-                      className="w-full h-full object-cover"
+                      src={fashionImages?.images?.[0]?.src?.large || selectedProduct.images[0]} 
+                      alt={fashionImages?.images?.[0]?.alt || selectedProduct.name}
+                      className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-300"
                     />
                   </div>
                   
-                  {/* Thumbnail Gallery */}
-                  {selectedProduct.images.length > 1 && (
+                  {/* Thumbnail Gallery - Use different Pexels images for gallery */}
+                  {fashionImages?.images?.length > 1 && (
                     <div className="flex gap-2">
-                      {selectedProduct.images.slice(0, 4).map((img, idx) => (
+                      {fashionImages.images.slice(1, 5).map((img: any, idx: number) => (
                         <div
                           key={idx}
-                          className="w-16 h-16 bg-gray-50 border border-black/5 cursor-pointer"
+                          className="w-16 h-16 bg-gray-50 border border-black/5 cursor-pointer hover:border-black/40 transition-colors"
                         >
-                          <img src={img} alt="" className="w-full h-full object-cover" />
+                          <img src={img.src.tiny} alt={img.alt} className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-300" />
                         </div>
                       ))}
                     </div>
