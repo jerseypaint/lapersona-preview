@@ -25,15 +25,9 @@ import { getFromCache, setCache, clearCache, getCachedWholesaleData, setCachedWh
 import { predictionMarketService } from "./predictionMarketService";
 import { registerLuxuryRoutes } from "./routes/luxuryRoutes";
 import creatorRoutes from "./routes/creators";
-import monitoringRoutes from "./routes/monitoring";
 import fs from "fs";
 import path from "path";
 import { z } from "zod";
-// Import advanced caching and optimization
-import { cacheOrchestrator } from "./cacheOrchestrator";
-import { apiCache } from "./apiCacheMiddleware";
-import { databaseOptimizer } from "./advancedDatabaseOptimizer";
-import { performanceMonitor } from "./performanceMonitor";
 import { 
   insertProductSchema, 
   insertUserSchema,
@@ -54,34 +48,6 @@ import {
 import { eq, ilike, and, or, gte, lte, inArray, sql, desc, asc } from "drizzle-orm";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Initialize database optimizer on startup
-  await databaseOptimizer.refreshMaterializedViews();
-  
-  // Apply performance monitoring middleware
-  app.use(performanceMonitor.middleware());
-  
-  // Apply compression middleware for better performance
-  app.use(apiCache.compressionMiddleware());
-  
-  // Apply browser cache optimization
-  app.use(apiCache.browserCacheOptimization());
-  
-  // Apply CDN optimization headers
-  app.use(apiCache.cdnOptimization());
-  
-  // Warm up critical caches on startup
-  setTimeout(async () => {
-    await cacheOrchestrator.warmCache(
-      ['/api/products', '/api/brands', '/api/categories'],
-      new Map([
-        ['/api/products', async () => storage.getProducts({ limit: 100 })],
-        ['/api/brands', async () => storage.getBrands()],
-        ['/api/categories', async () => storage.getCategories()]
-      ])
-    );
-    console.log('✅ Critical caches warmed up');
-  }, 5000);
-
   // Serve attached assets as static files with proper CORS headers
   app.use('/attached_assets', (req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -414,17 +380,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Brands
-  app.get("/api/brands", 
-    apiCache.cache({ ttl: 3600, partition: 'static', tags: ['brands'] }),
-    async (req, res) => {
-      try {
-        const brands = await storage.getBrands();
-        res.json(brands);
-      } catch (error) {
-        res.status(500).json({ message: "Failed to fetch brands" });
-      }
+  app.get("/api/brands", async (req, res) => {
+    try {
+      const brands = await storage.getBrands();
+      res.json(brands);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch brands" });
     }
-  );
+  });
 
   app.get("/api/brands/:id", async (req, res) => {
     try {
@@ -461,17 +424,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Categories
-  app.get("/api/categories", 
-    apiCache.cache({ ttl: 3600, partition: 'static', tags: ['categories'] }),
-    async (req, res) => {
-      try {
-        const categories = await storage.getCategories();
-        res.json(categories);
-      } catch (error) {
-        res.status(500).json({ message: "Failed to fetch categories" });
-      }
+  app.get("/api/categories", async (req, res) => {
+    try {
+      const categories = await storage.getCategories();
+      res.json(categories);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch categories" });
     }
-  );
+  });
 
   app.get("/api/categories/:id", async (req, res) => {
     try {
@@ -497,121 +457,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Cache Analytics Dashboard
-  app.get("/api/cache/analytics", async (req, res) => {
-    try {
-      const analytics = {
-        cache: cacheOrchestrator.getAnalytics(),
-        performance: performanceMonitor.getStats(),
-        database: databaseOptimizer.getStatistics(),
-        apiCache: apiCache.getStatistics()
-      };
-      res.json(analytics);
-    } catch (error) {
-      res.status(500).json({ message: "Failed to fetch cache analytics" });
-    }
-  });
-
-  app.get("/api/cache/debug/:key?", async (req, res) => {
-    try {
-      const debugInfo = cacheOrchestrator.getDebugInfo(req.params.key);
-      res.json(debugInfo);
-    } catch (error) {
-      res.status(500).json({ message: "Failed to fetch cache debug info" });
-    }
-  });
-
-  app.post("/api/cache/invalidate", async (req, res) => {
-    try {
-      const { pattern, tags } = req.body;
-      let invalidatedCount = 0;
-      
-      if (pattern) {
-        invalidatedCount = cacheOrchestrator.invalidatePattern(pattern);
-      }
-      
-      if (tags && Array.isArray(tags)) {
-        apiCache.invalidateTags(tags);
-      }
-      
-      res.json({ 
-        message: "Cache invalidated successfully",
-        invalidatedCount,
-        pattern,
-        tags
-      });
-    } catch (error) {
-      res.status(500).json({ message: "Failed to invalidate cache" });
-    }
-  });
-
-  app.post("/api/cache/warm", async (req, res) => {
-    try {
-      const { patterns } = req.body;
-      
-      if (!patterns || !Array.isArray(patterns)) {
-        return res.status(400).json({ message: "Patterns array required" });
-      }
-      
-      // Define fetch functions for common patterns
-      const fetchFns = new Map([
-        ['/api/products', async () => storage.getProducts({ limit: 100 })],
-        ['/api/brands', async () => storage.getBrands()],
-        ['/api/categories', async () => storage.getCategories()],
-        ['/api/products/trending', async () => storage.getProducts({ filters: { isTrending: true }, limit: 50 })],
-        ['/api/products/luxury', async () => luxuryMarketplaceService.getLuxuryProducts()]
-      ]);
-      
-      await cacheOrchestrator.warmCache(patterns, fetchFns);
-      
-      res.json({ 
-        message: "Cache warming initiated",
-        patterns
-      });
-    } catch (error) {
-      res.status(500).json({ message: "Failed to warm cache" });
-    }
-  });
-
-  app.post("/api/cache/clear", async (req, res) => {
-    try {
-      // Clear all caches
-      clearCache();
-      apiCache.clearAll();
-      cacheOrchestrator.invalidatePattern('*');
-      
-      res.json({ message: "All caches cleared successfully" });
-    } catch (error) {
-      res.status(500).json({ message: "Failed to clear caches" });
-    }
-  });
-
-  app.get("/api/performance/health", async (req, res) => {
-    try {
-      const health = performanceMonitor.checkHealth();
-      const status = health.healthy ? 200 : 503;
-      
-      res.status(status).json({
-        healthy: health.healthy,
-        issues: health.issues,
-        stats: performanceMonitor.getStats(),
-        timestamp: new Date()
-      });
-    } catch (error) {
-      res.status(500).json({ message: "Failed to check performance health" });
-    }
-  });
-
   // Products
-  app.get("/api/products", 
-    apiCache.cache({ 
-      ttl: 300, 
-      partition: 'hot', 
-      compress: true, 
-      varyBy: ['page', 'limit', 'category', 'brand', 'search'],
-      tags: ['products']
-    }),
-    async (req, res) => {
+  app.get("/api/products", async (req, res) => {
     try {
       const userId = (req as any).user?.claims?.sub;
       const filters: SearchFilters = {};
@@ -660,9 +507,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/products/trending", 
-    apiCache.cache({ ttl: 600, partition: 'hot', tags: ['products', 'trending'] }),
-    async (req, res) => {
+  app.get("/api/products/trending", async (req, res) => {
     try {
       const userId = (req as any).user?.claims?.sub;
       const products = await storage.getTrendingProducts(userId);
@@ -1786,9 +1631,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/products/:id", 
-    apiCache.cache({ ttl: 600, partition: 'warm', tags: ['products'] }),
-    async (req, res) => {
+  app.get("/api/products/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const userId = (req as any).user?.claims?.sub;
@@ -4422,9 +4265,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Search route
-  app.get("/api/search", 
-    apiCache.cache({ ttl: 300, partition: 'hot', varyBy: ['q', 'category', 'brand'], compress: true, tags: ['search'] }),
-    async (req, res) => {
+  app.get("/api/search", async (req, res) => {
     try {
       const userId = (req as any).user?.claims?.sub;
       const query = req.query.q as string;
@@ -4757,9 +4598,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Register creator routes
   app.use("/api/creators", creatorRoutes);
-  
-  // Register monitoring routes
-  app.use("/api/monitoring", monitoringRoutes);
 
   const httpServer = createServer(app);
   

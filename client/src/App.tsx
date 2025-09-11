@@ -5,11 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Header from "@/components/header";
-import { lazy, Suspense, useEffect } from "react";
-// import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
-// import { OfflineIndicator } from "@/components/offline-indicator";
-// import { EnhancedErrorBoundary } from "@/components/EnhancedErrorBoundary";
-// import { performanceMonitor } from "@/lib/performanceMonitor";
+import { lazy, Suspense } from "react";
 
 // Lazy load components for better performance
 const Home = lazy(() => import("@/pages/home"));
@@ -141,8 +137,15 @@ function Router() {
         <Suspense fallback={<LoadingSpinner />}>
           <Switch>
             <Route path="/entry" component={PlatformEntry} />
-            <Route path="/" component={Home} />
-            <Route path="/profile" component={Profile} />
+            {!isAuthenticated ? (
+            <Route path="/" component={CelebritySocialAnalysis} />
+          ) : (
+            <>
+              <Route path="/" component={Home} />
+              <Route path="/profile" component={Profile} />
+
+            </>
+          )}
           <Route path="/wishlist" component={Wishlist} />
           <Route path="/shop" component={Shop} />
           <Route path="/luxury-marketplace" component={LuxuryMarketplace} />
@@ -250,24 +253,6 @@ function Router() {
 }
 
 function App() {
-  // Initialize performance monitoring
-  // useEffect(() => {
-  //   performanceMonitor.startMonitoring();
-    
-  //   // Log critical performance events
-  //   performanceMonitor.on('criticalThreshold', (data) => {
-  //     console.error('Critical performance threshold exceeded:', data);
-  //   });
-    
-  //   performanceMonitor.on('slowApiCall', (data) => {
-  //     console.warn('Slow API call detected:', data);
-  //   });
-    
-  //   return () => {
-  //     performanceMonitor.stopMonitoring();
-  //   };
-  // }, []);
-
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
