@@ -115,9 +115,7 @@ const LoadingSpinner = () => (
 );
 
 function Router() {
-  // Temporarily disable auth to fix infinite loop
-  const isAuthenticated = false;
-  const isLoading = false;
+  const { isAuthenticated, isLoading } = useAuth();
 
   if (isLoading) {
     return (
@@ -137,16 +135,9 @@ function Router() {
         <Suspense fallback={<LoadingSpinner />}>
           <Switch>
             <Route path="/entry" component={PlatformEntry} />
-            {!isAuthenticated ? (
-            <Route path="/" component={CelebritySocialAnalysis} />
-          ) : (
-            <>
-              <Route path="/" component={Home} />
-              <Route path="/profile" component={Profile} />
-
-            </>
-          )}
-          <Route path="/wishlist" component={Wishlist} />
+            <Route path="/" component={isAuthenticated ? Home : CelebritySocialAnalysis} />
+            <Route path="/profile" component={Profile} />
+            <Route path="/wishlist" component={Wishlist} />
           <Route path="/shop" component={Shop} />
           <Route path="/luxury-marketplace" component={LuxuryMarketplace} />
           <Route path="/products" component={Products} />

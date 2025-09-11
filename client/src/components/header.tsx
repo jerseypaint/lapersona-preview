@@ -27,9 +27,7 @@ export default function Header({ onSearch }: HeaderProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [location] = useLocation();
-  // Temporarily disable auth to fix infinite loop
-  const user = null;
-  const isAuthenticated = false;
+  const { user, isAuthenticated } = useAuth();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
