@@ -254,19 +254,15 @@ export default function Header({ onSearch }: HeaderProps) {
       <div className="bg-gray-50 border-b border-black/10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center space-x-8 py-3">
-            <Link href="/" className="text-sm font-medium text-gray-700 tracking-wide">
-              HOME
-            </Link>
-            
-            {/* Luxury Marketplace Button */}
-            <Link href="/luxury-marketplace" className="relative">
+            {/* Main Store Button */}
+            <Link href="/" className="relative">
               <Button 
                 size="sm" 
                 className="bg-black text-white font-medium text-xs px-4 py-2 tracking-wide uppercase"
               >
                 <span className="flex items-center gap-2">
                   THE STORE
-                  <Badge className="bg-white text-black text-[10px] px-1.5 py-0.5 ml-1 border border-black">NEW</Badge>
+                  <Badge className="bg-white text-black text-[10px] px-1.5 py-0.5 ml-1 border border-black">HOME</Badge>
                 </span>
               </Button>
             </Link>

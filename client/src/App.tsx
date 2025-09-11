@@ -8,7 +8,6 @@ import Header from "@/components/header";
 import { lazy, Suspense } from "react";
 
 // Lazy load components for better performance
-const Home = lazy(() => import("@/pages/home"));
 const Products = lazy(() => import("@/pages/products"));
 const ProductDetail = lazy(() => import("@/pages/product-detail"));
 const Landing = lazy(() => import("@/pages/landing"));
@@ -135,11 +134,10 @@ function Router() {
         <Suspense fallback={<LoadingSpinner />}>
           <Switch>
             <Route path="/entry" component={PlatformEntry} />
-            <Route path="/" component={isAuthenticated ? Home : CelebritySocialAnalysis} />
+            <Route path="/" component={LuxuryMarketplace} />
             <Route path="/profile" component={Profile} />
             <Route path="/wishlist" component={Wishlist} />
           <Route path="/shop" component={Shop} />
-          <Route path="/luxury-marketplace" component={LuxuryMarketplace} />
           <Route path="/products" component={Products} />
           <Route path="/products/:slug" component={ProductDetail} />
           <Route path="/virtual-tryon-studio" component={VirtualTryOnStudio} />
