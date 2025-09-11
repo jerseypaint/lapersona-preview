@@ -19,10 +19,15 @@ export function usePredictionWebSocket() {
 
   const connect = useCallback(() => {
     try {
-      // Connect to WebSocket server
+      // Connect to WebSocket server with better URL handling
       const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const wsUrl = `${protocol}//${window.location.host}/ws/prediction-market`;
+      const host = window.location.hostname;
+      const port = window.location.port || (protocol === 'wss:' ? '443' : '5000');
+      const wsUrl = port === '443' || port === '80' 
+        ? `${protocol}//${host}/ws/prediction-market`
+        : `${protocol}//${host}:${port}/ws/prediction-market`;
       
+      console.log('Connecting to WebSocket:', wsUrl);
       ws.current = new WebSocket(wsUrl);
 
       ws.current.onopen = () => {
@@ -75,6 +80,11 @@ export function usePredictionWebSocket() {
       ws.current.onerror = (error) => {
         console.error('WebSocket error:', error);
         setIsConnected(false);
+        
+        // Clear intervals on error
+        if (pingInterval.current) {
+          clearInterval(pingInterval.current);
+        }
       };
 
       ws.current.onclose = () => {
@@ -86,11 +96,13 @@ export function usePredictionWebSocket() {
           clearInterval(pingInterval.current);
         }
         
-        // Attempt to reconnect after 5 seconds
-        reconnectTimeout.current = setTimeout(() => {
-          console.log('Attempting to reconnect...');
-          connect();
-        }, 5000);
+        // Attempt to reconnect after 5 seconds (only if not manually disconnected)
+        if (!ws.current || ws.current.readyState !== WebSocket.CLOSING) {
+          reconnectTimeout.current = setTimeout(() => {
+            console.log('Attempting to reconnect...');
+            connect();
+          }, 5000);
+        }
       };
     } catch (error) {
       console.error('Failed to connect to WebSocket:', error);
