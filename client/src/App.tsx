@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Header from "@/components/header";
 import { lazy, Suspense } from "react";
+import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
+import { OfflineIndicator } from "@/components/offline-indicator";
 
 // Lazy load components for better performance
 const Home = lazy(() => import("@/pages/home"));
@@ -258,6 +260,8 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <PWAInstallPrompt />
+        <OfflineIndicator />
       </TooltipProvider>
     </QueryClientProvider>
   );
