@@ -6,8 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Header from "@/components/header";
 import { lazy, Suspense, useEffect } from "react";
-import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
-import { OfflineIndicator } from "@/components/offline-indicator";
+// import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
+// import { OfflineIndicator } from "@/components/offline-indicator";
 // import { EnhancedErrorBoundary } from "@/components/EnhancedErrorBoundary";
 // import { performanceMonitor } from "@/lib/performanceMonitor";
 
@@ -280,8 +280,6 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
-        <PWAInstallPrompt />
-        <OfflineIndicator />
       </TooltipProvider>
     </QueryClientProvider>
   );
