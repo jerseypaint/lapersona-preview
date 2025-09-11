@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState, memo, useCallback } from "react";
 import { Heart, ExternalLink, ShoppingBag, Star, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { LazyImage } from "@/components/LazyImage";
 import type { ProductWithDetails } from "@shared/schema";
 
 interface ProductCardProps {
@@ -13,11 +14,11 @@ interface ProductCardProps {
   showAffiliateInfo?: boolean;
 }
 
-export default function ProductCard({ product, onWishlistToggle, showAffiliateInfo = false }: ProductCardProps) {
+function ProductCardComponent({ product, onWishlistToggle, showAffiliateInfo = false }: ProductCardProps) {
   const [isWishlistLoading, setIsWishlistLoading] = useState(false);
   const { toast } = useToast();
 
-  const handleWishlistToggle = async () => {
+  const handleWishlistToggle = useCallback(async () => {
     setIsWishlistLoading(true);
     try {
       if (product.isWishlisted) {
@@ -44,10 +45,10 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
     } finally {
       setIsWishlistLoading(false);
     }
-  };
+  }, [product.id, product.isWishlisted, product.name, onWishlistToggle, toast]);
 
   // Direct redirect to retailer like Lyst's model
-  const handleBuyClick = (retailerId: number) => {
+  const handleBuyClick = useCallback((retailerId: number) => {
     // Direct redirect through our tracking endpoint
     const redirectUrl = `/redirect/${product.id}/${retailerId}`;
     window.open(redirectUrl, '_blank');
@@ -61,7 +62,7 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
         duration: 2000,
       });
     }
-  };
+  }, [product.id, product.retailers, showAffiliateInfo, toast]);
 
   const primaryRetailer = product.retailers[0];
   const hasMultipleRetailers = product.retailers.length > 1;
@@ -71,10 +72,13 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
       <div className="relative">
         {/* Product Image */}
         <div className="aspect-[3/4] overflow-hidden rounded-t-3xl">
-          <img
+          <LazyImage
             src={product.images?.[0] || "/api/placeholder/300/400"}
             alt={product.name}
             className="w-full h-full object-cover group-hover:scale-110 transition-all duration-500 ease-out"
+            wrapperClassName="w-full h-full"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            fadeIn
           />
           
           {/* Overlay Badges */}
@@ -214,3 +218,14 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
     </Card>
   );
 }
+
+// Memoize the component to prevent unnecessary re-renders
+const ProductCard = memo(ProductCardComponent, (prevProps, nextProps) => {
+  return (
+    prevProps.product.id === nextProps.product.id &&
+    prevProps.product.isWishlisted === nextProps.product.isWishlisted &&
+    prevProps.showAffiliateInfo === nextProps.showAffiliateInfo
+  );
+});
+
+export default ProductCard;

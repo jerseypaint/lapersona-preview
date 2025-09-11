@@ -1,34 +1,43 @@
 import { useQuery } from "@tanstack/react-query";
+import { memo, useMemo } from "react";
 import { ProductWithDetails } from "@shared/schema";
 import ProductCard from "./product-card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import { Skeleton } from "@/components/ui/skeleton";
 
-export default function TrendingProducts() {
+function TrendingProductsComponent() {
   const { data: products = [], isLoading } = useQuery({
     queryKey: ["/api/products/trending"],
   });
 
-  if (isLoading) {
-    return (
-      <section className="py-16 bg-soft-gray">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="bg-white rounded-lg overflow-hidden shadow-sm animate-pulse">
-                <div className="w-full h-64 bg-gray-200"></div>
-                <div className="p-4 space-y-3">
-                  <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-                  <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-                  <div className="h-6 bg-gray-200 rounded w-1/3"></div>
-                </div>
-              </div>
-            ))}
-          </div>
+  // Memoize loading skeleton to prevent re-renders
+  const loadingSkeleton = useMemo(() => (
+    <section className="py-16 bg-soft-gray">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-12">
+          <Skeleton className="h-10 w-48 mb-2" />
+          <Skeleton className="h-6 w-64" />
         </div>
-      </section>
-    );
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {[...Array(4)].map((_, i) => (
+            <div key={i} className="bg-white rounded-lg overflow-hidden shadow-sm">
+              <Skeleton className="w-full aspect-[3/4]" />
+              <div className="p-4 space-y-3">
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-4 w-1/2" />
+                <Skeleton className="h-6 w-1/3" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ), []);
+
+  if (isLoading) {
+    return loadingSkeleton;
   }
 
   return (
@@ -57,3 +66,7 @@ export default function TrendingProducts() {
     </section>
   );
 }
+
+// Memoize the component to prevent unnecessary re-renders
+const TrendingProducts = memo(TrendingProductsComponent);
+export default TrendingProducts;

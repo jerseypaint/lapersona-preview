@@ -6,6 +6,16 @@
     <title>Persona - Your World of Premium Fashion</title>
     <meta name="description" content="Discover and compare fashion from 17,000+ premium brands. Get the best prices on luxury designer items with AI-powered recommendations and price tracking.">
     
+    <!-- Performance Resource Hints -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="/src/index.css" as="style">
+    <link rel="preload" href="/src/main.tsx" as="script" crossorigin>
+    
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#000000">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,13 +34,64 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
     <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#000000">
     
-    <!-- Preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Optimized Font Loading with font-display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    </noscript>
+    
+    <!-- Inline Critical CSS for faster initial paint -->
+    <style>
+      /* Critical CSS for initial paint */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .loading-spinner { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+      .loading-spinner::after { content: ''; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #000; border-radius: 50%; animation: spin 1s linear infinite; }
+      @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+      /* Font loading optimization */
+      .fonts-loading { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .fonts-loaded { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    </style>
   </head>
-  <body>
-    <div id="root"></div>
+  <body class="fonts-loading">
+    <div id="root">
+      <!-- Initial loading state for better perceived performance -->
+      <div class="loading-spinner" id="initial-loader"></div>
+    </div>
+    
+    <!-- Font Loading Optimization Script -->
+    <script>
+      // Remove initial loader when app loads
+      window.addEventListener('DOMContentLoaded', function() {
+        const loader = document.getElementById('initial-loader');
+        if (loader) setTimeout(() => loader.remove(), 100);
+      });
+      
+      // Optimize font loading
+      if ('fonts' in document) {
+        Promise.all([
+          document.fonts.load('400 1em Inter'),
+          document.fonts.load('400 1em Playfair Display')
+        ]).then(() => {
+          document.body.classList.remove('fonts-loading');
+          document.body.classList.add('fonts-loaded');
+        });
+      }
+      
+      // Performance monitoring initialization
+      if ('PerformanceObserver' in window) {
+        // Log Core Web Vitals
+        try {
+          const po = new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) {
+              console.log('[CWV]', entry.name, ':', entry.value.toFixed(2), 'ms');
+            }
+          });
+          po.observe({ entryTypes: ['largest-contentful-paint', 'first-input', 'layout-shift'] });
+        } catch (e) {}
+      }
+    </script>
+    
     <script type="module" src="/src/main.tsx"></script>
     <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
     <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js"></script>
