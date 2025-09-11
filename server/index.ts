@@ -17,30 +17,250 @@ import { initializeAsosProducts } from "./asosProductService";
 import { initializeLuxuryProducts } from "./luxuryAffiliateService";
 import { initializeFashionMedia } from "./fashionMediaService";
 import { initializeSocialMedia } from "./socialMediaService";
+import { securityUtils, sanitizationMiddleware } from "./utils/securityUtils";
+import { securityMonitor } from "./utils/securityMonitor";
+import crypto from "crypto";
 import path from "path";
 
 const app = express();
 
-// Security middleware
+// Advanced Security Configuration
+const isDevelopment = app.get("env") === "development";
+const replitDomains = process.env.REPLIT_DOMAINS?.split(',') || [];
+
+// Generate nonce for inline scripts
+app.use((req: any, res, next) => {
+  req.nonce = crypto.randomBytes(16).toString('base64');
+  next();
+});
+
+// Comprehensive Security Headers with CSP
 app.use(helmet({
-  contentSecurityPolicy: false, // Disable for development
-  crossOriginEmbedderPolicy: false
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: [
+        "'self'",
+        "'unsafe-inline'", // Required for React development
+        "'unsafe-eval'", // Required for Vite HMR in development
+        "https://cdn.jsdelivr.net",
+        "https://unpkg.com",
+        "https://www.googletagmanager.com",
+        "https://www.google-analytics.com",
+        "https://js.stripe.com",
+        "https://checkout.stripe.com",
+        "https://*.replit.dev",
+        "wss://*.replit.dev",
+        (req: any, res: any) => `'nonce-${req.nonce}'`
+      ],
+      styleSrc: [
+        "'self'",
+        "'unsafe-inline'", // Required for styled components
+        "https://fonts.googleapis.com",
+        "https://cdn.jsdelivr.net",
+        "https://*.replit.dev"
+      ],
+      fontSrc: [
+        "'self'",
+        "data:",
+        "https://fonts.gstatic.com",
+        "https://cdn.jsdelivr.net"
+      ],
+      imgSrc: [
+        "'self'",
+        "data:",
+        "blob:",
+        "https:",
+        "http:", // For development
+        "https://*.replit.dev",
+        "https://*.amazonaws.com",
+        "https://*.cloudinary.com",
+        "https://*.googleusercontent.com"
+      ],
+      connectSrc: [
+        "'self'",
+        "https://*.replit.dev",
+        "wss://*.replit.dev",
+        "https://api.stripe.com",
+        "https://checkout.stripe.com",
+        "https://*.googleapis.com",
+        "https://*.openai.com",
+        "https://*.anthropic.com",
+        "ws://localhost:*", // For Vite HMR in development
+        "wss://localhost:*"
+      ],
+      mediaSrc: [
+        "'self'",
+        "blob:",
+        "data:",
+        "https:",
+        "https://*.replit.dev"
+      ],
+      objectSrc: ["'none'"],
+      childSrc: [
+        "'self'",
+        "blob:",
+        "https://js.stripe.com",
+        "https://checkout.stripe.com"
+      ],
+      frameSrc: [
+        "'self'",
+        "https://js.stripe.com",
+        "https://checkout.stripe.com",
+        "https://*.youtube.com",
+        "https://*.vimeo.com"
+      ],
+      workerSrc: ["'self'", "blob:"],
+      formAction: ["'self'", "https://*.stripe.com"],
+      frameAncestors: ["'self'"],
+      baseUri: ["'self'"],
+      manifestSrc: ["'self'"],
+      upgradeInsecureRequests: isDevelopment ? null : []
+    },
+    reportOnly: false
+  },
+  crossOriginEmbedderPolicy: false, // Disabled for third-party embeds
+  crossOriginOpenerPolicy: { policy: "same-origin-allow-popups" },
+  crossOriginResourcePolicy: { policy: "cross-origin" },
+  dnsPrefetchControl: { allow: true },
+  frameguard: { action: 'sameorigin' },
+  hsts: {
+    maxAge: 31536000,
+    includeSubDomains: true,
+    preload: true
+  },
+  ieNoOpen: true,
+  noSniff: true,
+  originAgentCluster: true,
+  permittedCrossDomainPolicies: false,
+  referrerPolicy: { policy: "strict-origin-when-cross-origin" },
+  xssFilter: true
 }));
 
-// Compression middleware
-app.use(compression());
+// Additional Security Headers
+app.use((req, res, next) => {
+  // Permissions Policy (Feature Policy)
+  res.setHeader(
+    'Permissions-Policy',
+    'accelerometer=(), camera=(), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), payment=(self), usb=()'
+  );
+  
+  // Additional CORS headers for security
+  const origin = req.headers.origin;
+  if (origin && (replitDomains.some(domain => origin.includes(domain)) || isDevelopment)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization, X-CSRF-Token');
+    res.setHeader('Access-Control-Max-Age', '86400');
+  }
+  
+  // Security headers for API responses
+  if (req.path.startsWith('/api')) {
+    res.setHeader('X-API-Version', '1.0');
+    res.setHeader('X-Response-Time', Date.now().toString());
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+  }
+  
+  // Remove sensitive headers
+  res.removeHeader('X-Powered-By');
+  res.removeHeader('Server');
+  
+  next();
+});
+
+// Compression middleware with security
+app.use(compression({
+  filter: (req, res) => {
+    // Don't compress for specific endpoints
+    if (req.headers['x-no-compression']) {
+      return false;
+    }
+    return compression.filter(req, res);
+  },
+  level: 6 // Balance between compression and CPU usage
+}));
+
+// Security monitoring middleware
+app.use(securityMonitor.monitoringMiddleware());
 
 // Performance monitoring
 app.use(performanceMonitor.middleware());
 
-// Global rate limiting
+// Global rate limiting with security enhancements
+app.use((req, res, next) => {
+  const ip = req.ip || req.connection.remoteAddress || 'unknown';
+  
+  // Check if IP is blocked by security monitor
+  if (securityMonitor.isIPSuspicious(ip)) {
+    return res.status(403).json({ 
+      message: 'Access denied due to suspicious activity' 
+    });
+  }
+  
+  next();
+});
 app.use(generalRateLimit);
 
-// Request timeout handling
+// Request timeout handling with security
 app.use(timeoutManager.timeoutMiddleware(30000));
 
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: false, limit: '10mb' }));
+// Body parsing with size limits and sanitization
+app.use(express.json({ 
+  limit: '10mb',
+  verify: (req: any, res, buf, encoding) => {
+    // Store raw body for webhook signature verification
+    if (req.headers['stripe-signature'] || req.headers['x-webhook-signature']) {
+      req.rawBody = buf.toString('utf8');
+    }
+  }
+}));
+app.use(express.urlencoded({ 
+  extended: false, 
+  limit: '10mb',
+  parameterLimit: 1000 // Prevent parameter pollution
+}));
+
+// Global input sanitization middleware
+app.use(sanitizationMiddleware);
+
+// CSRF Protection for state-changing operations
+app.use((req, res, next) => {
+  // Skip CSRF for GET requests and webhooks
+  if (req.method === 'GET' || 
+      req.path.includes('/webhook') || 
+      req.path.includes('/callback')) {
+    return next();
+  }
+  
+  // For development, skip CSRF validation
+  if (isDevelopment) {
+    return next();
+  }
+  
+  // Validate CSRF token for production
+  const token = req.headers['x-csrf-token'] as string;
+  const sessionToken = (req as any).session?.csrfToken;
+  
+  if (sessionToken && !securityUtils.validateCSRFToken(token, sessionToken)) {
+    securityMonitor.logEvent({
+      type: 'csrf_failure',
+      severity: 'high',
+      ip: req.ip || 'unknown',
+      endpoint: req.path,
+      method: req.method,
+      details: { invalidToken: !!token }
+    });
+    
+    return res.status(403).json({ 
+      message: 'Invalid CSRF token' 
+    });
+  }
+  
+  next();
+});
 
 // Serve attached assets with proper MIME types
 app.use('/attached_assets', express.static(path.join(process.cwd(), 'attached_assets'), {
