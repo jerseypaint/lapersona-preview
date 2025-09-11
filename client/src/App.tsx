@@ -5,9 +5,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Header from "@/components/header";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
 import { OfflineIndicator } from "@/components/offline-indicator";
+import { EnhancedErrorBoundary } from "@/components/EnhancedErrorBoundary";
+import { performanceMonitor } from "@/lib/performanceMonitor";
 
 // Lazy load components for better performance
 const Home = lazy(() => import("@/pages/home"));
@@ -255,15 +257,37 @@ function Router() {
 }
 
 function App() {
+  // Initialize performance monitoring
+  useEffect(() => {
+    performanceMonitor.startMonitoring();
+    
+    // Log critical performance events
+    performanceMonitor.on('criticalThreshold', (data) => {
+      console.error('Critical performance threshold exceeded:', data);
+    });
+    
+    performanceMonitor.on('slowApiCall', (data) => {
+      console.warn('Slow API call detected:', data);
+    });
+    
+    return () => {
+      performanceMonitor.stopMonitoring();
+    };
+  }, []);
+
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-        <PWAInstallPrompt />
-        <OfflineIndicator />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <EnhancedErrorBoundary level="critical" componentName="Application">
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <EnhancedErrorBoundary level="page" componentName="Router">
+            <Toaster />
+            <Router />
+            <PWAInstallPrompt />
+            <OfflineIndicator />
+          </EnhancedErrorBoundary>
+        </TooltipProvider>
+      </QueryClientProvider>
+    </EnhancedErrorBoundary>
   );
 }
 
