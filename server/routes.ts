@@ -2255,18 +2255,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       const userEmail = req.user.claims.email;
 
-      // Mock subscription creation response for development
-      const mockSubscription = {
-        id: `sub_${Math.random().toString(36).substr(2, 9)}`,
-        clientSecret: `pi_${Math.random().toString(36).substr(2, 24)}_secret_${Math.random().toString(36).substr(2, 10)}`,
-        status: "requires_payment_method",
+      // Import Stripe service dynamically to avoid initialization errors
+      const { stripeService } = await import('./stripeService');
+      
+      // Use real Stripe integration
+      const subscription = await stripeService.createSubscription(
         tier,
         price,
-        userId,
-        userEmail
-      };
+        userEmail,
+        userId
+      );
 
-      res.json(mockSubscription);
+      res.json(subscription);
     } catch (error) {
       console.error("Create subscription error:", error);
       res.status(500).json({ message: "Failed to create subscription" });
@@ -2277,20 +2277,138 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { amount, currency = "usd", metadata = {} } = req.body;
       
-      // Mock payment intent creation for development
-      const mockPaymentIntent = {
-        id: `pi_${Math.random().toString(36).substr(2, 24)}`,
-        clientSecret: `pi_${Math.random().toString(36).substr(2, 24)}_secret_${Math.random().toString(36).substr(2, 10)}`,
-        amount: Math.round(amount * 100), // Convert to cents
+      // Import Stripe service dynamically to avoid initialization errors
+      const { stripeService } = await import('./stripeService');
+      
+      // Use real Stripe integration
+      const paymentIntent = await stripeService.createPaymentIntent(
+        amount,
         currency,
-        status: "requires_payment_method",
         metadata
-      };
+      );
 
-      res.json(mockPaymentIntent);
+      res.json(paymentIntent);
     } catch (error) {
       console.error("Create payment intent error:", error);
       res.status(500).json({ message: "Failed to create payment intent" });
+    }
+  });
+
+  // Stripe webhook endpoint
+  app.post("/api/stripe/webhook", express.raw({ type: 'application/json' }), async (req, res) => {
+    try {
+      const signature = req.headers['stripe-signature'] as string;
+      
+      if (!signature) {
+        return res.status(400).json({ message: "Missing stripe signature" });
+      }
+
+      // Import Stripe service dynamically
+      const { stripeService } = await import('./stripeService');
+      
+      // Handle the webhook
+      const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || '';
+      const result = await stripeService.handleWebhook(req.body, signature, webhookSecret);
+      
+      res.json(result);
+    } catch (error) {
+      console.error("Stripe webhook error:", error);
+      res.status(400).json({ message: "Webhook processing failed" });
+    }
+  });
+
+  // Create checkout session endpoint
+  app.post("/api/create-checkout-session", isAuthenticated, async (req: any, res) => {
+    try {
+      const { tier, price } = req.body;
+      const userId = req.user.claims.sub;
+      const userEmail = req.user.claims.email;
+      
+      // Import Stripe service dynamically
+      const { stripeService } = await import('./stripeService');
+      
+      const session = await stripeService.createCheckoutSession(
+        tier,
+        price,
+        `${req.protocol}://${req.get('host')}/subscription-success`,
+        `${req.protocol}://${req.get('host')}/subscription-checkout`,
+        userEmail,
+        userId
+      );
+      
+      res.json({ 
+        sessionId: session.id,
+        url: session.url 
+      });
+    } catch (error) {
+      console.error("Create checkout session error:", error);
+      res.status(500).json({ message: "Failed to create checkout session" });
+    }
+  });
+
+  // Get subscription status endpoint
+  app.get("/api/subscription-status", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const userEmail = req.user.claims.email;
+      
+      // Import Stripe service dynamically
+      const { stripeService } = await import('./stripeService');
+      const stripe = stripeService.getStripeInstance();
+      
+      // Find customer by email
+      const customers = await stripe.customers.list({
+        email: userEmail,
+        limit: 1
+      });
+      
+      if (customers.data.length === 0) {
+        return res.json({ 
+          hasSubscription: false,
+          subscriptions: [] 
+        });
+      }
+      
+      const customerId = customers.data[0].id;
+      const subscriptions = await stripeService.listCustomerSubscriptions(customerId);
+      
+      res.json({
+        hasSubscription: subscriptions.length > 0,
+        subscriptions: subscriptions.map(sub => ({
+          id: sub.id,
+          status: sub.status,
+          currentPeriodEnd: new Date(sub.current_period_end * 1000),
+          cancelAtPeriodEnd: sub.cancel_at_period_end,
+          items: sub.items.data
+        }))
+      });
+    } catch (error) {
+      console.error("Get subscription status error:", error);
+      res.status(500).json({ message: "Failed to get subscription status" });
+    }
+  });
+
+  // Cancel subscription endpoint
+  app.post("/api/cancel-subscription", isAuthenticated, async (req: any, res) => {
+    try {
+      const { subscriptionId } = req.body;
+      
+      // Import Stripe service dynamically
+      const { stripeService } = await import('./stripeService');
+      
+      const canceledSubscription = await stripeService.cancelSubscription(subscriptionId);
+      
+      res.json({
+        success: true,
+        subscription: {
+          id: canceledSubscription.id,
+          status: canceledSubscription.status,
+          canceledAt: new Date(canceledSubscription.canceled_at! * 1000)
+        }
+      });
+    } catch (error) {
+      console.error("Cancel subscription error:", error);
+      res.status(500).json({ message: "Failed to cancel subscription" });
     }
   });
 

@@ -1,5 +1,4 @@
 import NodeCache from 'node-cache';
-import { makeAPIRequest } from './utils/apiUtils';
 
 interface PexelsPhoto {
   id: number;
@@ -99,23 +98,24 @@ class PexelsService {
         orientation: 'portrait' // Better for fashion images
       });
 
-      const response = await makeAPIRequest<PexelsSearchResponse>(
-        'pexels',
-        `${this.baseUrl}/search?${params}`,
-        {
-          headers: {
-            'Authorization': `${this.apiKey}` // Pexels requires just the API key, not Bearer prefix
-          },
-          cache: undefined, // We handle caching ourselves
-          timeout: 10000,
-          retries: 2
-        }
-      );
+      const response = await fetch(`${this.baseUrl}/search?${params}`, {
+        method: 'GET',
+        headers: {
+          'Authorization': this.apiKey // Pexels requires just the API key, not Bearer prefix
+        },
+        signal: AbortSignal.timeout(10000) // 10 second timeout
+      });
+
+      if (!response.ok) {
+        throw new Error(`Pexels API error: ${response.status} ${response.statusText}`);
+      }
+
+      const data = await response.json() as PexelsSearchResponse;
 
       // Cache successful response
-      this.cache.set(cacheKey, response);
+      this.cache.set(cacheKey, data);
       
-      return response;
+      return data;
     } catch (error) {
       console.error('[Pexels] API error:', error);
       
@@ -150,23 +150,24 @@ class PexelsService {
         per_page: perPage.toString()
       });
 
-      const response = await makeAPIRequest<PexelsSearchResponse>(
-        'pexels',
-        `${this.baseUrl}/curated?${params}`,
-        {
-          headers: {
-            'Authorization': this.apiKey
-          },
-          cache: undefined,
-          timeout: 10000,
-          retries: 2
-        }
-      );
+      const response = await fetch(`${this.baseUrl}/curated?${params}`, {
+        method: 'GET',
+        headers: {
+          'Authorization': this.apiKey // Pexels requires just the API key, not Bearer prefix
+        },
+        signal: AbortSignal.timeout(10000) // 10 second timeout
+      });
+
+      if (!response.ok) {
+        throw new Error(`Pexels API error: ${response.status} ${response.statusText}`);
+      }
+
+      const data = await response.json() as PexelsSearchResponse;
 
       // Cache successful response
-      this.cache.set(cacheKey, response);
+      this.cache.set(cacheKey, data);
       
-      return response;
+      return data;
     } catch (error) {
       console.error('[Pexels] Curated API error:', error);
       
