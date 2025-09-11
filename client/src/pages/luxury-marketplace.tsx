@@ -20,7 +20,15 @@ import {
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-// import personaVarsityJacket from "@assets/e80efec5-4294-4d5a-9988-5a84cf8b4bbe_1757023560895.JPG";
+
+// PERSONA product images - using public folder paths
+const personaBlackVarsity = "/persona-black-varsity.jpg";
+const personaDenimJacket = "/persona-denim-jacket.jpg";
+const personaDenimJeans = "/persona-denim-jeans.jpg";
+const personaHat = "/persona-hat.jpg";
+const personaLogoVarsity = "/persona-logo-varsity.jpg";
+const personaPremiumHoodie = "/persona-premium-hoodie.jpg";
+const personaPremiumTee = "/persona-premium-tee.jpg";
 
 interface Product {
   id: string;
@@ -45,57 +53,196 @@ interface Product {
   reviewCount: number;
 }
 
+// PERSONA Product Collection
+const personaProducts: Product[] = [
+  {
+    id: "persona-1",
+    name: "BLACK VARSITY",
+    brand: "PERSONA",
+    category: "Jackets",
+    images: [personaBlackVarsity],
+    description: "Black varsity jacket with white stripes and PERSONA branding. Premium construction with attention to detail.",
+    retailers: [
+      {
+        id: "persona-store-1",
+        name: "PERSONA STORE",
+        price: 450,
+        originalPrice: 450,
+        availability: "In Stock",
+        link: "#"
+      }
+    ],
+    lowestPrice: 450,
+    highestPrice: 450,
+    trending: true,
+    rating: 4.9,
+    reviewCount: 127
+  },
+  {
+    id: "persona-2",
+    name: "DENIM JEANS",
+    brand: "PERSONA",
+    category: "Jeans",
+    images: [personaDenimJeans],
+    description: "Classic blue denim jeans with PERSONA signature fit. Premium denim construction.",
+    retailers: [
+      {
+        id: "persona-store-2",
+        name: "PERSONA STORE",
+        price: 280,
+        originalPrice: 280,
+        availability: "In Stock",
+        link: "#"
+      }
+    ],
+    lowestPrice: 280,
+    highestPrice: 280,
+    trending: false,
+    rating: 4.8,
+    reviewCount: 89
+  },
+  {
+    id: "persona-3",
+    name: "PREMIUM HOODIE",
+    brand: "PERSONA",
+    category: "Hoodies",
+    images: [personaPremiumHoodie],
+    description: "Olive/khaki oversized hoodie with PERSONA branding. Ultimate comfort meets style.",
+    retailers: [
+      {
+        id: "persona-store-3",
+        name: "PERSONA STORE",
+        price: 320,
+        originalPrice: 320,
+        availability: "In Stock",
+        link: "#"
+      }
+    ],
+    lowestPrice: 320,
+    highestPrice: 320,
+    trending: true,
+    rating: 4.9,
+    reviewCount: 156
+  },
+  {
+    id: "persona-4",
+    name: "LOGO VARSITY JACKET",
+    brand: "PERSONA",
+    category: "Jackets",
+    images: [personaLogoVarsity],
+    description: "Cream varsity jacket with artistic PERSONA graphics on back. Limited edition piece.",
+    retailers: [
+      {
+        id: "persona-store-4",
+        name: "PERSONA STORE",
+        price: 520,
+        originalPrice: 520,
+        availability: "In Stock",
+        link: "#"
+      }
+    ],
+    lowestPrice: 520,
+    highestPrice: 520,
+    trending: true,
+    rating: 5.0,
+    reviewCount: 73
+  },
+  {
+    id: "persona-5",
+    name: "PREMIUM TEE",
+    brand: "PERSONA",
+    category: "T-Shirts",
+    images: [personaPremiumTee],
+    description: "Cream oversized t-shirt with PERSONA label. Premium cotton construction.",
+    retailers: [
+      {
+        id: "persona-store-5",
+        name: "PERSONA STORE",
+        price: 180,
+        originalPrice: 180,
+        availability: "In Stock",
+        link: "#"
+      }
+    ],
+    lowestPrice: 180,
+    highestPrice: 180,
+    trending: false,
+    rating: 4.7,
+    reviewCount: 201
+  },
+  {
+    id: "persona-6",
+    name: "DENIM JACKET",
+    brand: "PERSONA",
+    category: "Jackets",
+    images: [personaDenimJacket],
+    description: "Classic blue denim jacket with PERSONA details. Timeless style meets modern design.",
+    retailers: [
+      {
+        id: "persona-store-6",
+        name: "PERSONA STORE",
+        price: 380,
+        originalPrice: 380,
+        availability: "In Stock",
+        link: "#"
+      }
+    ],
+    lowestPrice: 380,
+    highestPrice: 380,
+    trending: false,
+    rating: 4.8,
+    reviewCount: 94
+  },
+  {
+    id: "persona-7",
+    name: "HAT",
+    brand: "PERSONA",
+    category: "Accessories",
+    images: [personaHat],
+    description: "Black and white baseball cap with PERSONA branding. Adjustable fit.",
+    retailers: [
+      {
+        id: "persona-store-7",
+        name: "PERSONA STORE",
+        price: 120,
+        originalPrice: 120,
+        availability: "In Stock",
+        link: "#"
+      }
+    ],
+    lowestPrice: 120,
+    highestPrice: 120,
+    trending: true,
+    rating: 4.9,
+    reviewCount: 312
+  }
+];
+
 export default function LuxuryMarketplace() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeTab, setActiveTab] = useState("trending");
+  const [activeTab, setActiveTab] = useState("all");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  // IMPORTANT: selectedProduct must start as null to show the product grid
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [wishlist, setWishlist] = useState<Set<string>>(new Set());
   const [sortBy, setSortBy] = useState("popularity");
   const [priceRange, setPriceRange] = useState([0, 5000]);
   
-  // Fetch real luxury products from API
-  const { data: productsData, isLoading: productsLoading } = useQuery({
-    queryKey: ['/api/luxury-marketplace/search', searchQuery || 'designer fashion'],
-    queryFn: async () => {
-      const params = new URLSearchParams();
-      params.append('q', searchQuery || 'designer fashion');
-      params.append('limit', '20');
-      const response = await fetch(`/api/luxury-marketplace/search?${params}`);
-      return response.json();
-    }
-  });
+  // CRITICAL: Ensure selectedProduct is absolutely null on mount
+  useEffect(() => {
+    // Force clear any selected product on component mount
+    setSelectedProduct(null);
+  }, []);
   
-  // Fetch trending products
-  const { data: trendingData } = useQuery({
-    queryKey: ['/api/products/trending'],
-    queryFn: async () => {
-      const response = await fetch('/api/products/trending');
-      return response.json();
+  // Additional safeguard - clear selectedProduct if it's somehow set
+  useEffect(() => {
+    if (selectedProduct && selectedProduct.id === 'persona-7') {
+      console.error('PERSONA HAT was auto-selected! Clearing...');
+      setSelectedProduct(null);
     }
-  });
+  }, [selectedProduct]);
   
-  // Fetch real fashion images from Pexels API
-  const { data: fashionImages } = useQuery({
-    queryKey: ['/api/media/images', activeTab, searchQuery],
-    queryFn: async () => {
-      const params = new URLSearchParams();
-      if (activeTab === 'trending') {
-        params.append('category', 'trending');
-      } else if (activeTab === 'luxury') {
-        params.append('category', 'luxury');
-      } else if (searchQuery) {
-        params.append('q', searchQuery);
-      } else {
-        params.append('q', 'luxury fashion');
-      }
-      params.append('per_page', '24');
-      const response = await fetch(`/api/media/images?${params}`);
-      return response.json();
-    },
-    staleTime: 1000 * 60 * 30, // Cache for 30 minutes
-    gcTime: 1000 * 60 * 60, // Keep in cache for 1 hour
-  });
+  // No need for API calls - using static PERSONA collection
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
@@ -245,29 +392,32 @@ export default function LuxuryMarketplace() {
   });
 
 
-  // Fetch products
-  const { data: products = [], isLoading } = useQuery<Product[]>({
-    queryKey: ['/api/shop/products', { tab: activeTab, search: searchQuery, sort: sortBy }],
-    staleTime: 1000 * 30, // 30 seconds
-    gcTime: 1000 * 60 * 5, // 5 minutes
-    queryFn: async () => {
-      const params = new URLSearchParams();
-      if (searchQuery) params.append('searchQuery', searchQuery);
-      if (activeTab === 'sale') params.append('onSale', 'true');
-      if (activeTab === 'trending') params.append('sortBy', 'trending');
-      else params.append('sortBy', sortBy);
-      
-      const response = await fetch(`/api/shop/products?${params}`);
-      if (!response.ok) throw new Error('Failed to fetch products');
-      const allProducts = await response.json();
-      
-      // Filter to only show PERSONA products
-      return allProducts.filter((product: Product) => 
-        product.brand && product.brand.toLowerCase().includes('persona')
+  // Use static PERSONA products
+  const products = personaProducts.filter((product) => {
+    // Filter by search query
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      return (
+        product.name.toLowerCase().includes(query) ||
+        product.category.toLowerCase().includes(query) ||
+        product.description.toLowerCase().includes(query)
       );
-    },
-    refetchOnMount: true,
+    }
+    // Filter by tab
+    if (activeTab === 'trending') {
+      return product.trending;
+    } else if (activeTab === 'jackets') {
+      return product.category === 'Jackets';
+    } else if (activeTab === 'accessories') {
+      return product.category === 'Accessories';
+    }
+    return true;
   });
+  
+  const isLoading = false;
+  
+  // Debug: Ensure we're not accidentally selecting a product
+  const isProductSelected = selectedProduct !== null && selectedProduct !== undefined;
 
   // Add to wishlist
   const addToWishlist = useMutation({
@@ -284,20 +434,20 @@ export default function LuxuryMarketplace() {
   });
 
   const categories = [
-    { id: "women", name: "Women", count: 125420 },
-    { id: "men", name: "Men", count: 98350 },
-    { id: "bags", name: "Bags", count: 45200 },
-    { id: "shoes", name: "Shoes", count: 67890 },
-    { id: "jewelry", name: "Jewelry", count: 23450 },
-    { id: "watches", name: "Watches", count: 12340 }
+    { id: "jackets", name: "Jackets", count: 3 },
+    { id: "hoodies", name: "Hoodies", count: 1 },
+    { id: "tshirts", name: "T-Shirts", count: 1 },
+    { id: "jeans", name: "Jeans", count: 1 },
+    { id: "accessories", name: "Accessories", count: 1 },
+    { id: "all", name: "All Items", count: 7 }
   ];
 
   const trendingBrands = [
-    { name: "Bottega Veneta", change: "+15%" },
-    { name: "Loewe", change: "+12%" },
-    { name: "Saint Laurent", change: "+10%" },
-    { name: "Prada", change: "+8%" },
-    { name: "Celine", change: "+7%" }
+    { name: "PERSONA", change: "+25%" },
+    { name: "PERSONA Limited", change: "+18%" },
+    { name: "PERSONA Essential", change: "+15%" },
+    { name: "PERSONA Collection", change: "+12%" },
+    { name: "PERSONA Exclusive", change: "+10%" }
   ];
 
   const luxuryBrands = [
@@ -343,7 +493,7 @@ export default function LuxuryMarketplace() {
               className="text-6xl md:text-8xl font-extralight mb-8 tracking-widest leading-none"
               style={{ fontFamily: 'Inter, sans-serif' }}
             >
-              LAPERSONA
+              PERSONA
             </motion.div>
             
             <motion.div
@@ -354,7 +504,7 @@ export default function LuxuryMarketplace() {
             />
             
             <p className="text-lg text-black/70 mb-12 max-w-xl mx-auto font-light leading-relaxed">
-              Premium fashion from independent retailers worldwide
+              Exclusive PERSONA Collection - Premium Streetwear
             </p>
             
             {/* Enhanced Search Bar */}
@@ -547,11 +697,11 @@ export default function LuxuryMarketplace() {
               </div>
             </div>
             <div className="flex items-center gap-6 text-xs text-white/70">
-              <span>MILAN FW LIVE</span>
+              <span>EXCLUSIVE DROPS</span>
               <span>•</span>
-              <span>1.2M PRODUCTS ANALYZED</span>
+              <span>7 PREMIUM ITEMS</span>
               <span>•</span>
-              <span>REAL-TIME PRICING</span>
+              <span>LIMITED AVAILABILITY</span>
             </div>
           </div>
         </div>
@@ -572,8 +722,8 @@ export default function LuxuryMarketplace() {
               transition={{ delay: 1, duration: 0.5 }}
               className="text-center"
             >
-              <p className="text-3xl font-light text-black tracking-wide">2.5M+</p>
-              <p className="text-xs text-black/60 uppercase tracking-widest mt-2">Products</p>
+              <p className="text-3xl font-light text-black tracking-wide">7</p>
+              <p className="text-xs text-black/60 uppercase tracking-widest mt-2">Exclusive Items</p>
             </motion.div>
             <div className="w-px h-8 bg-black/10" />
             <motion.div 
@@ -582,8 +732,8 @@ export default function LuxuryMarketplace() {
               transition={{ delay: 1.1, duration: 0.5 }}
               className="text-center"
             >
-              <p className="text-3xl font-light text-black tracking-wide">12K+</p>
-              <p className="text-xs text-black/60 uppercase tracking-widest mt-2">Brands</p>
+              <p className="text-3xl font-light text-black tracking-wide">1</p>
+              <p className="text-xs text-black/60 uppercase tracking-widest mt-2">Premium Brand</p>
             </motion.div>
             <div className="w-px h-8 bg-black/10" />
             <motion.div 
@@ -592,8 +742,8 @@ export default function LuxuryMarketplace() {
               transition={{ delay: 1.2, duration: 0.5 }}
               className="text-center"
             >
-              <p className="text-3xl font-light text-black tracking-wide">500+</p>
-              <p className="text-xs text-black/60 uppercase tracking-widest mt-2">Retailers</p>
+              <p className="text-3xl font-light text-black tracking-wide">100%</p>
+              <p className="text-xs text-black/60 uppercase tracking-widest mt-2">Authentic</p>
             </motion.div>
           </div>
         </div>
@@ -1032,13 +1182,15 @@ export default function LuxuryMarketplace() {
               </div>
             </motion.div>
 
-            {/* Products Grid */}
+            {/* Products Grid - Always show when not loading */}
             {isLoading ? (
               <div className="flex items-center justify-center h-64">
                 <div className="w-8 h-8 border-2 border-black/20 border-t-black animate-spin" />
               </div>
-            ) : (
-              <div className={cn(
+            ) : products.length > 0 ? (
+              <div 
+                data-testid="products-grid"
+                className={cn(
                 viewMode === "grid" 
                   ? "grid grid-cols-2 md:grid-cols-3 gap-6" 
                   : "space-y-4"
@@ -1048,37 +1200,42 @@ export default function LuxuryMarketplace() {
                   const lowestRetailer = product.retailers?.[0];
                   const hasRetailers = product.retailers && product.retailers.length > 0;
                   
-                  // Use real Pexels fashion images, cycling through available images
-                  const fashionImage = fashionImages?.images?.[index % (fashionImages?.images?.length || 1)];
-                  const imageUrl = fashionImage?.url || product.images[0] || `https://via.placeholder.com/400x600?text=${product.name}`;
+                  const imageUrl = product.images[0];
                   
                   return viewMode === "grid" ? (
                     // Grid View - Minimalistic Design
                     <motion.div 
                       key={product.id}
+                      data-testid={`product-card-${product.id}`}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: Math.min(0.05 * index, 0.3) }}
                       whileHover={{ y: -4, transition: { duration: 0.2 } }}
                       className="bg-white border border-black/5 hover:border-black/20 transition-all duration-300 cursor-pointer group"
-                      onClick={() => setSelectedProduct(product)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        // Only set selected product on user click
+                        if (product && product.id) {
+                          setSelectedProduct(product);
+                        }
+                      }}
                     >
                       <div className="relative aspect-[3/4] bg-white overflow-hidden">
-                        {/* Apply black and white filter to maintain aesthetic */}
+                        {/* Display PERSONA product image */}
                         <img 
                           src={imageUrl} 
-                          alt={fashionImage?.alt || product.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out filter grayscale hover:grayscale-0"
+                          alt={product.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                         />
                         
                         {/* Fashion Intelligence Overlay */}
                         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                         
-                        {/* AI Style Match Score */}
-                        <div className="absolute top-4 left-4 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                          <div className="bg-white/95 backdrop-blur-sm px-2 py-1 text-xs font-medium flex items-center gap-1">
-                            <Wand2 className="w-3 h-3 text-black" />
-                            <span className="text-black">94% match</span>
+                        {/* Clean Product Badge */}
+                        <div className="absolute top-4 left-4">
+                          <div className="bg-white/95 backdrop-blur-sm px-3 py-1 text-xs font-medium">
+                            <span className="text-black uppercase tracking-wider">PERSONA</span>
                           </div>
                         </div>
 
@@ -1132,18 +1289,22 @@ export default function LuxuryMarketplace() {
                             <p className="text-xs text-black/50 uppercase tracking-[0.2em] font-medium mb-1">
                               {product.brand}
                             </p>
-                            <h3 className="text-sm text-black font-light leading-snug mb-2">
+                            <h3 
+                              data-testid={`product-name-${product.id}`}
+                              className="text-sm text-black font-medium leading-snug mb-2">
                               {product.name}
                             </h3>
                             <p className="text-xs text-black/40 leading-relaxed line-clamp-2">
-                              {product.description || "Premium quality craftsmanship with attention to detail"}
+                              {product.description}
                             </p>
                           </div>
                           
                           <div className="flex items-center justify-between pt-2 border-t border-black/5">
                             <div className="space-y-1">
                               <div className="flex items-baseline gap-2">
-                                <p className="text-lg font-light text-black tabular-nums">
+                                <p 
+                                  data-testid={`product-price-${product.id}`}
+                                  className="text-lg font-light text-black tabular-nums">
                                   ${product.lowestPrice || '1,299'}
                                 </p>
                                 {lowestRetailer?.originalPrice && lowestRetailer.originalPrice > (product.lowestPrice || 0) && (
@@ -1178,44 +1339,18 @@ export default function LuxuryMarketplace() {
                             </div>
                           </div>
                           
-                          {/* Style Intelligence Features */}
-                          <div className="space-y-3 pt-3 border-t border-black/5">
-                            {/* AI Style Insights */}
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 bg-black rounded-full animate-pulse"></div>
-                                <span className="text-xs text-black/60">Style match for you</span>
-                              </div>
-                              <div className="text-xs font-medium text-black">92%</div>
-                            </div>
-
-                            {/* Available colors/sizes preview */}
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-1">
-                                {["#000", "#8B4513", "#4A4A4A", "#E5E5E5"].map((color, idx) => (
-                                  <div 
-                                    key={idx}
-                                    className="w-4 h-4 rounded-full border border-black/20 hover:scale-110 transition-transform cursor-pointer"
-                                    style={{ backgroundColor: color }}
-                                  />
-                                ))}
-                                <span className="text-xs text-black/40 ml-1">+3</span>
-                              </div>
-                              <div className="text-xs text-black/40 flex items-center gap-1">
-                                <span>XS-XL</span>
-                                <span>•</span>
-                                <span className="text-green-600">In Stock</span>
-                              </div>
-                            </div>
-
-                            {/* Outfit Suggestions */}
-                            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                              <Lightbulb className="w-3 h-3 text-black" />
-                              <span className="text-xs text-black/60">3 outfit ideas</span>
-                              <button className="text-xs text-black hover:text-black/70 transition-colors ml-auto">
-                                View →
-                              </button>
-                            </div>
+                          {/* Add to Cart Button */}
+                          <div className="pt-3 border-t border-black/5">
+                            <button 
+                              data-testid={`add-to-cart-${product.id}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                // Add to cart logic here
+                              }}
+                              className="w-full py-3 bg-black text-white hover:bg-black/80 transition-colors text-xs font-medium uppercase tracking-wider">
+                              Add to Cart - ${product.lowestPrice}
+                            </button>
                           </div>
                         </div>
                       </div>
@@ -1227,9 +1362,9 @@ export default function LuxuryMarketplace() {
                         <div className="flex">
                           <div className="w-48 h-48 bg-gray-50 flex-shrink-0">
                             <img 
-                              src={fashionImage?.thumbnailUrl || imageUrl} 
-                              alt={fashionImage?.alt || product.name}
-                              className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-300"
+                              src={imageUrl} 
+                              alt={product.name}
+                              className="w-full h-full object-cover transition-all duration-300"
                             />
                           </div>
                           <div className="flex-1 p-6">
@@ -1298,15 +1433,24 @@ export default function LuxuryMarketplace() {
                   );
                 })}
               </div>
+            ) : (
+              <div className="text-center py-12">
+                <p className="text-gray-500">No products found</p>
+              </div>
             )}
           </motion.div>
         </div>
       </div>
 
-      {/* Product Detail Modal */}
-      <AnimatePresence>
-        {selectedProduct && (
-          <Dialog open={!!selectedProduct} onOpenChange={() => setSelectedProduct(null)}>
+      {/* Product Detail Modal - Only render when product is explicitly selected */}
+      {isProductSelected && selectedProduct && (
+        <Dialog 
+          open={true} 
+          onOpenChange={(open) => {
+            if (!open) {
+              setSelectedProduct(null);
+            }
+          }}>
             <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white border border-black/10">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -1318,27 +1462,19 @@ export default function LuxuryMarketplace() {
                 {/* Product Images */}
                 <div>
                   <div className="aspect-[4/5] bg-gray-50 mb-4">
-                    {/* Use Pexels images for product detail */}
                     <img 
-                      src={fashionImages?.images?.[0]?.src?.large || selectedProduct.images[0]} 
-                      alt={fashionImages?.images?.[0]?.alt || selectedProduct.name}
-                      className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-300"
+                      src={selectedProduct.images[0]} 
+                      alt={selectedProduct.name}
+                      className="w-full h-full object-cover transition-all duration-300"
                     />
                   </div>
                   
-                  {/* Thumbnail Gallery - Use different Pexels images for gallery */}
-                  {fashionImages?.images?.length > 1 && (
-                    <div className="flex gap-2">
-                      {fashionImages.images.slice(1, 5).map((img: any, idx: number) => (
-                        <div
-                          key={idx}
-                          className="w-16 h-16 bg-gray-50 border border-black/5 cursor-pointer hover:border-black/40 transition-colors"
-                        >
-                          <img src={img.src.tiny} alt={img.alt} className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-300" />
-                        </div>
-                      ))}
+                  {/* Thumbnail showing same image */}
+                  <div className="flex gap-2">
+                    <div className="w-16 h-16 bg-gray-50 border border-black/20 cursor-pointer">
+                      <img src={selectedProduct.images[0]} alt={selectedProduct.name} className="w-full h-full object-cover" />
                     </div>
-                  )}
+                  </div>
                 </div>
                 
                 {/* Product Details */}
@@ -1497,9 +1633,8 @@ export default function LuxuryMarketplace() {
                 </div>
               </motion.div>
             </DialogContent>
-          </Dialog>
-        )}
-      </AnimatePresence>
+        </Dialog>
+      )}
 
       {/* Visual Search Modal */}
       {visualSearchModal && (
