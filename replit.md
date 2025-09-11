@@ -13,6 +13,7 @@ Watch Party Design: **SUCCESSFULLY IMPLEMENTED** - Only ONE personal watch party
 Privacy Enhancement: **COMPLETED** - Analytics tab removed from public creator profile and relocated to private creator dashboard for enhanced privacy protection. Analytics data now only visible to creators themselves, not public viewers.
 Interface Cleanup: **COMPLETED** - LIVE badge removed from creator profile for cleaner, more professional interface design.
 Header Hover Effects: **COMPLETED** - All black highlight hover effects removed from header buttons including dropdown states and dropdown menu items for clean white background interaction throughout all navigation elements.
+Navigation Preference: Always return to the entry page (homepage) after completing any task.
 
 ## System Architecture
 
