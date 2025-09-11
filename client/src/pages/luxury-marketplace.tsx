@@ -29,6 +29,7 @@ const personaHat = "/persona-hat.jpg";
 const personaLogoVarsity = "/persona-logo-varsity.jpg";
 const personaPremiumHoodie = "/persona-premium-hoodie.jpg";
 const personaPremiumTee = "/persona-premium-tee.jpg";
+const personaSunglasses = "/persona-sunglasses.jpg";
 
 interface Product {
   id: string;
@@ -215,6 +216,29 @@ const personaProducts: Product[] = [
     trending: true,
     rating: 4.9,
     reviewCount: 312
+  },
+  {
+    id: "persona-8",
+    name: "SUNGLASSES",
+    brand: "PERSONA",
+    category: "Accessories",
+    images: [personaSunglasses],
+    description: "Premium sunglasses with PERSONA signature design. UV protection with luxury aesthetics.",
+    retailers: [
+      {
+        id: "persona-store-8",
+        name: "PERSONA STORE",
+        price: 280,
+        originalPrice: 280,
+        availability: "In Stock",
+        link: "#"
+      }
+    ],
+    lowestPrice: 280,
+    highestPrice: 280,
+    trending: true,
+    rating: 4.9,
+    reviewCount: 187
   }
 ];
 
@@ -438,8 +462,8 @@ export default function LuxuryMarketplace() {
     { id: "hoodies", name: "Hoodies", count: 1 },
     { id: "tshirts", name: "T-Shirts", count: 1 },
     { id: "jeans", name: "Jeans", count: 1 },
-    { id: "accessories", name: "Accessories", count: 1 },
-    { id: "all", name: "All Items", count: 7 }
+    { id: "accessories", name: "Accessories", count: 2 },
+    { id: "all", name: "All Items", count: 8 }
   ];
 
   const trendingBrands = [
@@ -699,7 +723,7 @@ export default function LuxuryMarketplace() {
             <div className="flex items-center gap-6 text-xs text-white/70">
               <span>EXCLUSIVE DROPS</span>
               <span>•</span>
-              <span>7 PREMIUM ITEMS</span>
+              <span>8 PREMIUM ITEMS</span>
               <span>•</span>
               <span>LIMITED AVAILABILITY</span>
             </div>
@@ -722,7 +746,7 @@ export default function LuxuryMarketplace() {
               transition={{ delay: 1, duration: 0.5 }}
               className="text-center"
             >
-              <p className="text-3xl font-light text-black tracking-wide">7</p>
+              <p className="text-3xl font-light text-black tracking-wide">8</p>
               <p className="text-xs text-black/60 uppercase tracking-widest mt-2">Exclusive Items</p>
             </motion.div>
             <div className="w-px h-8 bg-black/10" />
