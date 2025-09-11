@@ -141,15 +141,8 @@ function Router() {
         <Suspense fallback={<LoadingSpinner />}>
           <Switch>
             <Route path="/entry" component={PlatformEntry} />
-            {!isAuthenticated ? (
-            <Route path="/" component={CelebritySocialAnalysis} />
-          ) : (
-            <>
-              <Route path="/" component={Home} />
-              <Route path="/profile" component={Profile} />
-
-            </>
-          )}
+            <Route path="/" component={Home} />
+            <Route path="/profile" component={Profile} />
           <Route path="/wishlist" component={Wishlist} />
           <Route path="/shop" component={Shop} />
           <Route path="/luxury-marketplace" component={LuxuryMarketplace} />
