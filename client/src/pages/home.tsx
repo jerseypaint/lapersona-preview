@@ -1,5 +1,4 @@
 import Header from "@/components/header";
-import Hero from "@/components/hero";
 import FeaturesBanner from "@/components/features-banner";
 import BrandShowcase from "@/components/brand-showcase";
 import TrendingProducts from "@/components/trending-products";
@@ -13,7 +12,6 @@ export default function Home() {
     <div className="min-h-screen bg-white">
       <Header />
       <main>
-        <Hero />
         <FeaturesBanner />
         <BrandShowcase />
         <TrendingProducts />

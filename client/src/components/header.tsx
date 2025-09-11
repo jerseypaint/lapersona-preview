@@ -121,7 +121,7 @@ export default function Header({ onSearch }: HeaderProps) {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <Link href="/entry" className="flex items-center group space-x-3">
+            <Link href="/" className="flex items-center group space-x-3">
               <div className="relative">
                 <h1 className="text-3xl font-bold text-black tracking-[0.3em]" style={{ 
                   fontFamily: '"Bodoni Moda", "Bodoni MT", "Didot", "Times New Roman", serif'
