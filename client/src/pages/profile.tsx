@@ -31,33 +31,64 @@ interface UserProfile {
 }
 
 export default function Profile() {
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   
-  const { data: profile, isLoading } = useQuery<UserProfile>({
-    queryKey: ["/api/user/profile"],
-    enabled: !!user,
+  // Fetch user profile from auth endpoint
+  const { data: authUser, isLoading } = useQuery<UserProfile>({
+    queryKey: ["/api/auth/user"],
+    enabled: true,
   });
 
-  // Mock profile data for development since auth is temporarily disabled
-  const mockProfile: UserProfile = {
-    id: "mock-user-id",
-    profileImageUrl: null,
-    firstName: "Fashion",
-    lastName: "User",
-    email: "user@fashionsense.com",
-    wishlistCount: 12,
-    priceAlertsCount: 5,
-    outfitsCount: 8,
-    purchaseHistory: []
-  };
+  // Fetch wishlist count
+  const { data: wishlist } = useQuery({
+    queryKey: ["/api/wishlist"],
+    enabled: isAuthenticated,
+  });
 
-  const profileData: UserProfile = profile || mockProfile;
+  // Fetch cart for purchase history (temporary)
+  const { data: cart } = useQuery({
+    queryKey: ["/api/cart"],
+    enabled: true,
+  });
+
+  const profileData: UserProfile = authUser ? {
+    id: authUser.id,
+    email: authUser.email,
+    firstName: authUser.firstName,
+    lastName: authUser.lastName,
+    profileImageUrl: authUser.profileImageUrl,
+    preferences: authUser.preferences || {},
+    createdAt: authUser.createdAt,
+    updatedAt: authUser.updatedAt,
+    wishlistCount: Array.isArray(wishlist) ? wishlist.length : 0,
+    priceAlertsCount: 0,
+    outfitsCount: 0,
+    purchaseHistory: []
+  } : null;
 
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
         <div className="container mx-auto px-4 py-8 flex items-center justify-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"></div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!profileData) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
+        <div className="container mx-auto px-4 py-8 flex flex-col items-center justify-center min-h-[60vh]">
+          <h2 className="text-2xl font-semibold mb-4">Please Sign In</h2>
+          <p className="text-gray-600 mb-6">Sign in to view your profile and manage your account</p>
+          <Button 
+            onClick={() => window.location.href = '/api/login'}
+            className="flex items-center gap-2"
+          >
+            <LogOut className="h-4 w-4" />
+            Sign In
+          </Button>
         </div>
       </div>
     );
