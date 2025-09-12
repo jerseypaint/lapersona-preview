@@ -96,6 +96,22 @@ interface PodcastEpisode {
   aiGeneratedSummary?: string;
 }
 
+// Enhanced podcast artwork interface
+interface PodcastArtworkData {
+  id: string;
+  name: string;
+  host: string;
+  imageResolutionStatus: 'unverified' | 'verified' | 'failed' | 'processing';
+  imageSource: 'itunes' | 'rss' | 'manual' | 'fallback';
+  sourceId?: string;
+  rssUrl?: string;
+  lastVerifiedAt?: Date;
+  canonicalImageUrl: string;
+  confidenceScore: number; // 0-100
+  backupImageUrls?: string[];
+  originalImageUrl?: string;
+}
+
 interface Podcast {
   id: string;
   name: string;
@@ -111,6 +127,9 @@ interface Podcast {
   bannerImage: string;
   isVerified: boolean;
   isPremium: boolean;
+  // Enhanced artwork fields
+  artworkData?: PodcastArtworkData;
+  rssUrl?: string;
   createdDate: Date;
   lastEpisodeDate: Date;
   updateFrequency: 'Daily' | 'Weekly' | 'Biweekly' | 'Monthly' | 'Irregular';
@@ -199,8 +218,101 @@ interface LiveShow {
   guestList?: string[];
 }
 
+// Custom hook for artwork resolution
+function usePodcastArtwork() {
+  const [artworkCache, setArtworkCache] = useState<Map<string, PodcastArtworkData>>(new Map());
+  const [isResolving, setIsResolving] = useState(false);
+
+  const resolveArtwork = async (podcasts: Array<{id: string, name: string, host: string, rssUrl?: string}>): Promise<PodcastArtworkData[]> => {
+    if (isResolving) return [];
+    
+    setIsResolving(true);
+    try {
+      const response = await fetch('/api/podcasts/artwork/resolve', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ podcasts })
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to resolve artwork');
+      }
+
+      const data = await response.json();
+      const resolvedArtwork = data.artwork as PodcastArtworkData[];
+      
+      // Update cache
+      const newCache = new Map(artworkCache);
+      resolvedArtwork.forEach(artwork => {
+        newCache.set(artwork.id, artwork);
+      });
+      setArtworkCache(newCache);
+      
+      return resolvedArtwork;
+    } catch (error) {
+      console.error('Artwork resolution error:', error);
+      return [];
+    } finally {
+      setIsResolving(false);
+    }
+  };
+
+  const getArtworkUrl = (podcastId: string, fallbackUrl?: string): string => {
+    const cached = artworkCache.get(podcastId);
+    return cached?.canonicalImageUrl || fallbackUrl || `https://api.dicebear.com/7.x/initials/svg?seed=${podcastId}&backgroundColor=000000&textColor=ffffff`;
+  };
+
+  const getArtworkStatus = (podcastId: string): PodcastArtworkData | null => {
+    return artworkCache.get(podcastId) || null;
+  };
+
+  return {
+    resolveArtwork,
+    getArtworkUrl,
+    getArtworkStatus,
+    isResolving,
+    artworkCache: artworkCache
+  };
+}
+
+// Verification Badge Component
+function VerifiedArtworkBadge({ podcastId, getArtworkStatus }: { podcastId: string; getArtworkStatus: (id: string) => PodcastArtworkData | null }) {
+  const status = getArtworkStatus(podcastId);
+  
+  if (!status || status.imageResolutionStatus === 'unverified' || status.confidenceScore < 50) {
+    return null;
+  }
+  
+  const getStatusInfo = () => {
+    switch (status.imageSource) {
+      case 'manual':
+        return { icon: Crown, text: 'Official Artwork', color: 'bg-yellow-500' };
+      case 'itunes':
+        return { icon: Check, text: `iTunes Verified (${status.confidenceScore}%)`, color: 'bg-green-500' };
+      case 'rss':
+        return { icon: Rss, text: `RSS Verified (${status.confidenceScore}%)`, color: 'bg-blue-500' };
+      default:
+        return { icon: Check, text: 'Verified', color: 'bg-gray-500' };
+    }
+  };
+  
+  const { icon: Icon, text, color } = getStatusInfo();
+  
+  return (
+    <div className="absolute top-2 right-2 z-10">
+      <Badge className={`${color} text-white text-xs flex items-center gap-1 shadow-lg`} data-testid={`artwork-badge-${podcastId}`}>
+        <Icon size={12} />
+        {text}
+      </Badge>
+    </div>
+  );
+}
+
 export default function FashionPodcasts() {
   const { toast } = useToast();
+  const { resolveArtwork, getArtworkUrl, getArtworkStatus, isResolving } = usePodcastArtwork();
   
   // Enhanced state management
   const [activeTab, setActiveTab] = useState('trending');
@@ -249,13 +361,39 @@ export default function FashionPodcasts() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const playerRef = useRef<HTMLDivElement>(null);
 
+  // Resolve artwork on component mount
+  useEffect(() => {
+    const resolvePodcastArtwork = async () => {
+      const podcastsToResolve = enhancedPodcasts.map(podcast => ({
+        id: podcast.id,
+        name: podcast.name,
+        host: podcast.host,
+        rssUrl: podcast.rssUrl
+      }));
+
+      try {
+        await resolveArtwork(podcastsToResolve);
+        console.log('✅ Podcast artwork resolution completed');
+      } catch (error) {
+        console.error('❌ Failed to resolve podcast artwork:', error);
+        toast({
+          title: "Artwork Resolution",
+          description: "Some podcast artwork may not display correctly.",
+          variant: "destructive"
+        });
+      }
+    };
+
+    resolvePodcastArtwork();
+  }, [resolveArtwork, toast]);
+
   // Static stats (removed auto-updating to prevent flickering)
   // Stats are now static and don't auto-update every 5 seconds
 
-  // Real fashion podcast data
+  // Real fashion podcast data with RSS URLs for artwork resolution
   const enhancedPodcasts: Podcast[] = [
     {
-      id: '1',
+      id: 'business-of-fashion',
       name: 'The Business of Fashion Podcast',
       host: 'Imran Amed',
       description: 'Weekly insights from creative directors, journalists, and designers. Named "essential daily resource" for fashion professionals. Recent episodes cover luxury industry turning points.',
@@ -264,8 +402,9 @@ export default function FashionPodcasts() {
       totalListens: 67800000,
       rating: 4.9,
       category: 'Business',
-      coverImage: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=300&h=300&fit=crop',
-      bannerImage: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=200&fit=crop',
+      coverImage: '',
+      bannerImage: '',
+      rssUrl: 'https://feeds.soundcloud.com/users/soundcloud:users:258559368/sounds.rss',
       isVerified: true,
       isPremium: true,
       createdDate: new Date('2018-01-15'),
@@ -295,7 +434,7 @@ export default function FashionPodcasts() {
       }
     },
     {
-      id: '2',
+      id: 'fashion-neurosis',
       name: 'Fashion Neurosis',
       host: 'Bella Freud',
       description: 'Bella Freud (great-granddaughter of Sigmund Freud) invites guests to "lie on the couch". Explores fashion\'s connection to identity and psychology.',
@@ -304,8 +443,9 @@ export default function FashionPodcasts() {
       totalListens: 42300000,
       rating: 4.8,
       category: 'Interviews',
-      coverImage: 'https://images.unsplash.com/photo-1490735891913-40897cdaafd1?w=300&h=300&fit=crop',
-      bannerImage: 'https://images.unsplash.com/photo-1490735891913-40897cdaafd1?w=800&h=200&fit=crop',
+      coverImage: '',
+      bannerImage: '',
+      rssUrl: 'https://feeds.acast.com/public/shows/fashion-neurosis',
       isVerified: true,
       isPremium: false,
       createdDate: new Date('2020-09-10'),
@@ -332,7 +472,7 @@ export default function FashionPodcasts() {
       }
     },
     {
-      id: '3',
+      id: 'wardrobe-crisis',
       name: 'Wardrobe Crisis',
       host: 'Clare Press',
       description: 'Features fashion changemakers, activists, and scientists. Weekly interviews on ethical fashion and industry transformation by Vogue\'s first sustainability editor.',
@@ -341,8 +481,9 @@ export default function FashionPodcasts() {
       totalListens: 31200000,
       rating: 4.7,
       category: 'Sustainability',
-      coverImage: 'https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=300&h=300&fit=crop',
-      bannerImage: 'https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=800&h=200&fit=crop',
+      coverImage: '',
+      bannerImage: '',
+      rssUrl: 'https://feeds.libsyn.com/257320/rss',
       isVerified: true,
       isPremium: false,
       createdDate: new Date('2017-06-05'),
@@ -369,7 +510,7 @@ export default function FashionPodcasts() {
       }
     },
     {
-      id: '4',
+      id: 'dressed-history',
       name: 'Dressed: The History of Fashion',
       host: 'April Calahan',
       coHosts: ['Cassidy Zachary'],
@@ -379,8 +520,9 @@ export default function FashionPodcasts() {
       totalListens: 28900000,
       rating: 4.8,
       category: 'History',
-      coverImage: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=300&h=300&fit=crop',
-      bannerImage: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=800&h=200&fit=crop',
+      coverImage: '',
+      bannerImage: '',
+      rssUrl: 'https://dressed.simplecast.com/episodes.rss',
       isVerified: true,
       isPremium: false,
       createdDate: new Date('2015-03-10'),
@@ -407,7 +549,7 @@ export default function FashionPodcasts() {
       }
     },
     {
-      id: '5',
+      id: 'articles-of-interest',
       name: 'Articles of Interest',
       host: 'Avery Trufelman',
       description: 'Critical lens on fashion topics like prison uniforms and knockoffs. Abstract, thought-provoking content on religious modesty and gender in fashion.',
@@ -416,8 +558,9 @@ export default function FashionPodcasts() {
       totalListens: 21300000,
       rating: 4.9,
       category: 'Culture',
-      coverImage: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=300&h=300&fit=crop',
-      bannerImage: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=200&fit=crop',
+      coverImage: '',
+      bannerImage: '',
+      rssUrl: 'https://feeds.99percentinvisible.org/articlesofinterest',
       isVerified: true,
       isPremium: false,
       createdDate: new Date('2018-09-01'),
@@ -444,7 +587,7 @@ export default function FashionPodcasts() {
       }
     },
     {
-      id: '6',
+      id: 'chanel-connects',
       name: 'Chanel Connects',
       host: 'Various',
       description: 'Discipline-spanning conversations with culture shapers. Focus on the future of fashion and cultural impact from the house of Chanel.',
@@ -453,8 +596,9 @@ export default function FashionPodcasts() {
       totalListens: 18900000,
       rating: 4.7,
       category: 'Luxury',
-      coverImage: 'https://images.unsplash.com/photo-1571908598047-9b0049221b64?w=300&h=300&fit=crop',
-      bannerImage: 'https://images.unsplash.com/photo-1571908598047-9b0049221b64?w=800&h=200&fit=crop',
+      coverImage: '',
+      bannerImage: '',
+      rssUrl: 'https://feeds.acast.com/public/shows/chanel-connects',
       isVerified: true,
       isPremium: true,
       createdDate: new Date('2021-01-15'),
@@ -2079,7 +2223,15 @@ export default function FashionPodcasts() {
                     <CardContent className="space-y-3">
                       {enhancedPodcasts.slice(0, 2).map((podcast) => (
                         <div key={podcast.id} className="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 cursor-pointer">
-                          <img src={podcast.coverImage} alt="" className="w-16 h-16 rounded-lg object-cover" />
+                          <div className="relative">
+                            <img 
+                              src={getArtworkUrl(podcast.id, podcast.coverImage)} 
+                              alt={`${podcast.name} artwork`} 
+                              className="w-16 h-16 rounded-lg object-cover" 
+                              data-testid={`podcast-artwork-${podcast.id}`}
+                            />
+                            <VerifiedArtworkBadge podcastId={podcast.id} getArtworkStatus={getArtworkStatus} />
+                          </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-medium text-black line-clamp-1">{podcast.name}</p>
                             <p className="text-xs text-gray-600">{podcast.episodeCount} episodes • {podcast.host}</p>
