@@ -286,6 +286,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Rate limit monitoring endpoint
+  app.get('/api/rate-limit/status', async (req, res) => {
+    try {
+      const { distributedRateLimiter } = await import('./services/distributedRateLimiter');
+      const metrics = distributedRateLimiter.getMetrics();
+      
+      res.json({
+        status: 'ok',
+        healthy: distributedRateLimiter.isHealthy(),
+        metrics
+      });
+    } catch (error) {
+      console.error('Error fetching rate limit metrics:', error);
+      res.status(500).json({ error: 'Failed to fetch rate limit metrics' });
+    }
+  });
+
+  // Get rate limit status for current client
+  app.get('/api/rate-limit/me', async (req, res) => {
+    try {
+      const { distributedRateLimiter } = await import('./services/distributedRateLimiter');
+      const ip = req.ip || req.socket.remoteAddress || 'unknown';
+      const userId = (req as any).user?.id;
+      const identifier = userId ? `user:${userId}:${ip}` : `ip:${ip}`;
+      
+      const status = await distributedRateLimiter.getStatus(identifier);
+      res.json(status);
+    } catch (error) {
+      console.error('Error fetching rate limit status:', error);
+      res.status(500).json({ error: 'Failed to fetch rate limit status' });
+    }
+  });
+
   // Affiliate metrics API
   app.get('/api/affiliate/metrics', async (req, res) => {
     try {

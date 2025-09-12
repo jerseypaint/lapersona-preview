@@ -4,6 +4,15 @@ import { randomBytes } from "crypto";
 import rateLimit from "express-rate-limit";
 import validator from "validator";
 import DOMPurify from "isomorphic-dompurify";
+import { 
+  globalRateLimit, 
+  authRateLimit, 
+  writeRateLimit,
+  searchRateLimit,
+  mediaRateLimit,
+  dynamicRateLimit,
+  distributedRateLimiter 
+} from "../services/distributedRateLimiter";
 
 // Generate nonce for CSP
 export function generateNonce(): string {
@@ -258,8 +267,20 @@ export function pathTraversalProtection() {
   };
 }
 
-// API rate limiting configuration
+// API rate limiting configuration - now uses distributed rate limiter
 export function createApiRateLimiter() {
+  // Use the new distributed rate limiter
+  return globalRateLimit;
+}
+
+// Strict API rate limiter for sensitive endpoints - now uses distributed rate limiter
+export function createStrictApiRateLimiter() {
+  // Use the new distributed auth rate limiter
+  return authRateLimit;
+}
+
+// Legacy fallback rate limiters (for backward compatibility)
+export function createLegacyApiRateLimiter() {
   return rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 100, // Limit each IP to 100 requests per windowMs
@@ -275,8 +296,7 @@ export function createApiRateLimiter() {
   });
 }
 
-// Strict API rate limiter for sensitive endpoints
-export function createStrictApiRateLimiter() {
+export function createLegacyStrictApiRateLimiter() {
   return rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 10, // Limit each IP to 10 requests per windowMs
@@ -394,16 +414,28 @@ export function configureSecurity(app: Express) {
   // JSON depth limiting
   app.use(jsonDepthLimit(10));
 
-  // API rate limiting
-  app.use("/api/", createApiRateLimiter());
+  // Use distributed rate limiting with automatic endpoint detection
+  app.use(dynamicRateLimit);
+  
+  // Apply specific rate limiters to sensitive endpoints
+  app.use("/api/auth/", authRateLimit);
+  app.use("/api/login", authRateLimit);
+  app.use("/api/register", authRateLimit);
+  app.use("/api/password", authRateLimit);
+  app.use("/api/search", searchRateLimit);
+  app.use("/api/media", mediaRateLimit);
+  app.use("/api/upload", distributedRateLimiter.createMiddleware('upload'));
+  
+  // Apply write rate limits for mutation endpoints
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) && req.path.startsWith('/api/')) {
+      return writeRateLimit(req, res, next);
+    }
+    next();
+  });
 
-  // Strict rate limiting for auth endpoints
-  app.use("/api/auth/", createStrictApiRateLimiter());
-  app.use("/api/login", createStrictApiRateLimiter());
-  app.use("/api/register", createStrictApiRateLimiter());
-  app.use("/api/password", createStrictApiRateLimiter());
-
-  console.log("[SECURITY] Enhanced security middleware configured");
+  console.log("[SECURITY] Enhanced security middleware configured with distributed rate limiting");
+  console.log("[SECURITY] Rate limiter health:", distributedRateLimiter.isHealthy() ? "✅ Healthy" : "⚠️ Degraded");
 }
 
 // Export individual components for testing and custom configuration
