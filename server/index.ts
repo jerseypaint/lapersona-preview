@@ -80,8 +80,23 @@ if (process.env.SENTRY_DSN && Sentry.Handlers) {
   }
 }
 
-// Configure comprehensive security middleware
-// This includes Helmet, CSP, CORS, HSTS, input sanitization, and more
+// CRITICAL: Body parsing MUST come before password protection
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' })); // Changed to extended: true
+
+// Session setup - MUST be early for password protection
+app.use(session({
+  secret: process.env.SESSION_SECRET || "fashion-app-secret-key",
+  resave: false,
+  saveUninitialized: false,
+  cookie: { secure: false, maxAge: 24 * 60 * 60 * 1000 } // 24 hours
+}));
+
+// Password protection setup - MUST be before ALL other middleware
+const SITE_PASSWORD = process.env.SITE_PASSWORD || "fashion2024";
+
+// Configure comprehensive security middleware AFTER password protection
+// This includes Helmet, CSP, CORS, HSTS, input sanitization, and more  
 configureSecurity(app);
 
 // Compression middleware
@@ -92,20 +107,6 @@ app.use(performanceMonitor.middleware());
 
 // Request timeout handling
 app.use(timeoutManager.timeoutMiddleware(30000));
-
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: false, limit: '10mb' }));
-
-// Password protection setup - MUST be early in middleware chain
-const SITE_PASSWORD = process.env.SITE_PASSWORD || "fashion2024"; 
-
-// Session setup for password protection
-app.use(session({
-  secret: process.env.SESSION_SECRET || "fashion-app-secret-key",
-  resave: false,
-  saveUninitialized: false,
-  cookie: { secure: false, maxAge: 24 * 60 * 60 * 1000 } // 24 hours
-}));
 
 // Password authentication endpoint - BEFORE other middleware
 app.post('/password-auth', (req: any, res) => {
