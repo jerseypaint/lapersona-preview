@@ -8,16 +8,39 @@ import { Heart, Bell, Package, LogOut } from "lucide-react";
 import Header from "@/components/header";
 import { Link } from "wouter";
 
+// Define proper TypeScript interfaces
+interface UserProfile {
+  id?: string;
+  email?: string | null;
+  firstName?: string | null;
+  lastName?: string | null;
+  profileImageUrl?: string | null;
+  preferences?: any;
+  createdAt?: Date;
+  updatedAt?: Date;
+  purchaseHistory?: any[];
+  wishlistCount?: number;
+  priceAlertsCount?: number;
+  outfitsCount?: number;
+  styleProfile?: {
+    topBrands: string[];
+    favoriteCategories: string[];
+    averageSpend: number;
+    preferredColors: string[];
+  };
+}
+
 export default function Profile() {
   const { user } = useAuth();
   
-  const { data: profile = {}, isLoading } = useQuery({
+  const { data: profile, isLoading } = useQuery<UserProfile>({
     queryKey: ["/api/user/profile"],
     enabled: !!user,
   });
 
   // Mock profile data for development since auth is temporarily disabled
-  const mockProfile = {
+  const mockProfile: UserProfile = {
+    id: "mock-user-id",
     profileImageUrl: null,
     firstName: "Fashion",
     lastName: "User",
@@ -28,7 +51,7 @@ export default function Profile() {
     purchaseHistory: []
   };
 
-  const profileData = (profile && typeof profile === 'object' && Object.keys(profile).length > 0) ? profile : mockProfile;
+  const profileData: UserProfile = profile || mockProfile;
 
   if (isLoading) {
     return (
@@ -95,7 +118,7 @@ export default function Profile() {
                   <Heart className="h-8 w-8 mx-auto mb-4 text-red-500" />
                   <h3 className="font-semibold mb-2">My Wishlist</h3>
                   <p className="text-sm text-gray-600">
-                    {profile?.wishlistCount || 0} saved items
+                    {profileData?.wishlistCount || 0} saved items
                   </p>
                 </CardContent>
               </Card>
@@ -106,7 +129,7 @@ export default function Profile() {
                 <Bell className="h-8 w-8 mx-auto mb-4 text-blue-500" />
                 <h3 className="font-semibold mb-2">Notifications</h3>
                 <p className="text-sm text-gray-600">
-                  {profile?.priceAlertsCount || 0} notifications
+                  {profileData?.priceAlertsCount || 0} notifications
                 </p>
               </CardContent>
             </Card>
@@ -116,21 +139,21 @@ export default function Profile() {
                 <Package className="h-8 w-8 mx-auto mb-4 text-green-500" />
                 <h3 className="font-semibold mb-2">Style Outfits</h3>
                 <p className="text-sm text-gray-600">
-                  {profile?.outfitsCount || 0} curated looks
+                  {profileData?.outfitsCount || 0} curated looks
                 </p>
               </CardContent>
             </Card>
           </div>
 
           {/* Recent Activity */}
-          {profile?.purchaseHistory && profile.purchaseHistory.length > 0 && (
+          {profileData?.purchaseHistory && profileData.purchaseHistory.length > 0 && (
             <Card>
               <CardHeader>
                 <CardTitle>Recent Activity</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {profile.purchaseHistory.slice(0, 5).map((purchase, index) => (
+                  {profileData.purchaseHistory.slice(0, 5).map((purchase: any, index: number) => (
                     <div key={index} className="flex items-center justify-between py-3 border-b last:border-b-0">
                       <div>
                         <p className="font-medium">Purchase #{purchase.id}</p>
