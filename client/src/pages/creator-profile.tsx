@@ -139,41 +139,62 @@ export default function CreatorProfilePage() {
     visibility: "public"
   });
   
-  // Mock creator profile data for demonstration
-  const mockProfile: CreatorProfile = {
-    id: "creator-123",
-    userId: "user-123",
-    username: username || "fashioncreator",
-    displayName: "Kerby Jean-Raymond",
-    bio: "PEACE BUREAU",
-    profileImage: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face",
-    coverImage: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=400&fit=crop",
-    category: "Fashion Designer",
-    isVerified: true,
-    followerCount: 89234,
-    followingCount: 892,
-    postCount: 1247,
-    tokenSymbol: "SOPHIA",
-    walletAddress: "0x1234...5678",
-    website: "https://sophiachen.design",
-    socialLinks: {
-      instagram: "https://instagram.com/sophiachen",
-      twitter: "https://twitter.com/sophiachen"
-    },
-    joinedAt: "2023-01-15T00:00:00Z"
-  };
+  // Fetch creator profile from backend
+  const { data: profile, isLoading: profileLoading, error: profileError } = useQuery({
+    queryKey: [`/api/creators/profile/${username}`],
+    enabled: !!username,
+  });
 
-  // Use mock data instead of API call
-  const profile = mockProfile;
-  const profileLoading = false;
+  // Map the database fields to the frontend interface
+  const mappedProfile: CreatorProfile | undefined = profile ? {
+    id: profile.id,
+    userId: profile.userId || profile.user_id,
+    username: profile.username,
+    displayName: profile.displayName || profile.display_name,
+    bio: profile.bio,
+    profileImage: profile.profileImageUrl || profile.profile_image_url || profile.profileImage,
+    coverImage: profile.coverImageUrl || profile.cover_image_url || profile.coverImage,
+    category: "Fashion Designer",
+    isVerified: profile.isVerified || profile.is_verified,
+    followerCount: profile.followersCount || profile.followers_count || profile.followerCount,
+    followingCount: profile.followingCount || profile.following_count || 892,
+    postCount: profile.postsCount || profile.posts_count || profile.postCount,
+    tokenSymbol: profile.tokenSymbol || profile.token_symbol,
+    walletAddress: profile.walletAddress || profile.wallet_address,
+    website: profile.website,
+    socialLinks: profile.socialLinks,
+    joinedAt: profile.createdAt || profile.created_at || profile.joinedAt
+  } : undefined;
   
-  // Mock creator posts data
-  const mockPosts: CreatorPost[] = [
+  // Fetch creator posts
+  const { data: postsData = [], isLoading: postsLoading } = useQuery({
+    queryKey: [`/api/creators/profile/${username}/posts`],
+    enabled: !!username && selectedTab === "posts",
+  });
+
+  // Map the database posts to the frontend interface
+  const posts: CreatorPost[] = postsData.map((post: any) => ({
+    id: post.id,
+    creatorId: post.creatorId || post.creator_id,
+    type: post.type as "photo" | "video" | "text",
+    content: post.title + (post.description ? `\n\n${post.description}` : ""),
+    media: post.mediaUrls || post.media_urls || [],
+    likeCount: post.likesCount || post.likes_count || 0,
+    commentCount: post.commentsCount || post.comments_count || 0,
+    shareCount: post.sharesCount || post.shares_count || 0,
+    saveCount: post.savesCount || post.saves_count || 0,
+    isLiked: post.isLiked || false,
+    isSaved: post.isSaved || false,
+    createdAt: post.createdAt || post.created_at
+  }));
+
+  // Fallback sample posts for when no posts exist
+  const samplePosts: CreatorPost[] = [
     {
-      id: "post-1",
-      creatorId: "creator-123",
+      id: "sample-1",
+      creatorId: mappedProfile?.id || "creator-123",
       type: "photo",
-      content: "Introducing the BUBBLE 01 sneaker - a revolutionary fusion of organic form and cutting-edge design. This innovative silhouette challenges conventional footwear aesthetics with its distinctive bubble texture and futuristic silhouette. Each pair represents the evolution of sneaker culture, where art meets performance. The BUBBLE 01 isn't just a shoe; it's a statement of identity and innovation. #BUBBLE01 #PyerMoss #Innovation #FutureFootwear #PERSONA",
+      content: "Introducing the BUBBLE 01 sneaker - a revolutionary fusion of organic form and cutting-edge design. #BUBBLE01 #PyerMoss",
       media: [bubble01Sneaker],
       likeCount: 2847,
       commentCount: 234,
@@ -184,10 +205,10 @@ export default function CreatorProfilePage() {
       createdAt: "2024-08-28T14:30:00Z"
     },
     {
-      id: "post-2",
-      creatorId: "creator-123",
+      id: "sample-2",
+      creatorId: mappedProfile?.id || "creator-123",
       type: "photo",
-      content: "DROP 2 deepens the PYER MOSS universe with refined runway-inspired silhouettes and couture-level craftsmanship. This release introduces sculptural handbags, women's heels, men's shoes, and precision tailoring, alongside elevated core essentials and statement accessories — all designed to blur the line between everyday luxury and high art. 🔥 #PyerMoss #Drop2 #LuxuryFashion #Couture",
+      content: "DROP 2 deepens the PYER MOSS universe with refined runway-inspired silhouettes and couture-level craftsmanship. 🔥 #PyerMoss #Drop2",
       media: [drop2Image],
       likeCount: 5847,
       commentCount: 392,
@@ -198,10 +219,10 @@ export default function CreatorProfilePage() {
       createdAt: "2024-08-29T12:00:00Z"
     },
     {
-      id: "post-3",
-      creatorId: "creator-123",
+      id: "sample-3",
+      creatorId: mappedProfile?.id || "creator-123",
       type: "photo",
-      content: "USOMAD is an experimental, multi-format film chronicling the life, unraveling, and rebirth of designer Kerby Jean-Raymond and his groundbreaking brand, PYER MOSS. Told in four acts, each symbolizing a stage of healing from personal trauma, the film blends raw documentary footage, scripted satire, surreal shorts, live musical performance, and immersive theater to explore themes of fame, authenticity, mental health, and identity. The film will highlight all objects available, including those in drops 1-4. 🎬 #USOMAD #PyerMoss #DocumentaryFilm #Innovation",
+      content: "USOMAD is an experimental, multi-format film chronicling the life, unraveling, and rebirth of designer Kerby Jean-Raymond. 🎬 #USOMAD #PyerMoss",
       media: [usomadFilmImage],
       likeCount: 7234,
       commentCount: 856,
@@ -213,53 +234,108 @@ export default function CreatorProfilePage() {
     }
   ];
   
-  const posts = mockPosts;
+  // Use real posts if available, otherwise show sample posts for demo
+  const displayPosts = posts.length > 0 ? posts : samplePosts;
   
-  // Mock creator token data
-  const mockToken: CreatorToken = {
-    id: "token-123",
-    creatorId: "creator-123",
-    name: "Kerby Jean-Raymond Token",
-    symbol: "KERBY",
-    totalSupply: 1000000,
-    priceUsd: 2.45,
-    marketCap: 2450000,
-    holdersCount: 8934,
-    tradingVolume24h: 125000,
-    priceChange24h: 12.7
-  };
+  // Fetch creator token from backend
+  const { data: tokenData } = useQuery({
+    queryKey: [`/api/creators/profile/${username}/token`],
+    enabled: !!username && selectedTab === "token",
+  });
+
+  // Map token data to the frontend interface
+  const token: CreatorToken | undefined = tokenData ? {
+    id: tokenData.id,
+    creatorId: tokenData.creatorId || tokenData.creator_id,
+    name: tokenData.name,
+    symbol: tokenData.symbol,
+    totalSupply: tokenData.totalSupply || tokenData.total_supply || 1000000,
+    priceUsd: tokenData.priceUsd || tokenData.price_usd || 2.45,
+    marketCap: tokenData.marketCap || tokenData.market_cap || 2450000,
+    holdersCount: tokenData.holdersCount || tokenData.holders_count || 8934,
+    tradingVolume24h: tokenData.tradingVolume24h || tokenData.trading_volume_24h || 125000,
+    priceChange24h: tokenData.priceChange24h || tokenData.price_change_24h || 12.7
+  } : undefined;
   
-  const token = mockToken;
-  
+  // Check if user is following this creator
+  const { data: followStatus } = useQuery({
+    queryKey: [`/api/creators/follow/${mappedProfile?.id}/status`],
+    enabled: !!mappedProfile?.id && isAuthenticated,
+  });
+
+  const isFollowing = followStatus?.following || false;
+
   // Follow/unfollow mutation
   const followMutation = useMutation({
-    mutationFn: (creatorId: string) => 
-      apiRequest("POST", `/api/creators/follow/${creatorId}`),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/creators/profile", username] });
-      toast({ title: "Success", description: "Follow status updated" });
-    }
+    mutationFn: async () => {
+      if (!mappedProfile?.id) throw new Error("No profile ID");
+      return apiRequest(`/api/creators/follow/${mappedProfile.id}`, {
+        method: "POST",
+      });
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: [`/api/creators/follow/${mappedProfile?.id}/status`] });
+      queryClient.invalidateQueries({ queryKey: [`/api/creators/profile/${username}`] });
+      toast({
+        title: data.following ? "Following creator" : "Unfollowed creator",
+        description: data.following 
+          ? `You are now following ${mappedProfile?.displayName}` 
+          : `You have unfollowed ${mappedProfile?.displayName}`,
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to update follow status. Please sign in.",
+        variant: "destructive",
+      });
+    },
   });
   
   // Create post mutation
   const createPostMutation = useMutation({
-    mutationFn: (post: any) => 
-      apiRequest("POST", "/api/creators/posts", post),
+    mutationFn: async (postData: any) => {
+      return apiRequest("/api/creators/posts", {
+        method: "POST",
+        body: JSON.stringify(postData),
+      });
+    },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/creators/posts", username] });
+      queryClient.invalidateQueries({ queryKey: [`/api/creators/profile/${username}/posts`] });
       setShowCreatePost(false);
       setNewPost({ type: "text", content: "", media: [] });
-      toast({ title: "Success", description: "Post created successfully" });
-    }
+      toast({
+        title: "Post created",
+        description: "Your post has been published successfully",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to create post",
+        variant: "destructive",
+      });
+    },
   });
   
-  // Post interaction mutation
+  // Post interaction mutation (like, comment, share, save)
   const interactionMutation = useMutation({
-    mutationFn: ({ postId, type }: { postId: string; type: string }) => 
-      apiRequest("POST", `/api/creators/posts/${postId}/interact`, { type }),
+    mutationFn: async ({ postId, type, comment }: { postId: string; type: string; comment?: string }) => {
+      return apiRequest(`/api/creators/posts/${postId}/interact`, {
+        method: "POST",
+        body: JSON.stringify({ type, comment }),
+      });
+    },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/creators/posts", username] });
-    }
+      queryClient.invalidateQueries({ queryKey: [`/api/creators/profile/${username}/posts`] });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Please sign in to interact with posts",
+        variant: "destructive",
+      });
+    },
   });
 
   // Live streaming mutations
@@ -347,9 +423,9 @@ export default function CreatorProfilePage() {
             <div className="relative">
               <Avatar className="h-32 w-32 border-4 border-black rounded-lg">
                 <AvatarImage src={kerbyMagazineCover} />
-                <AvatarFallback>{profile.displayName[0]}</AvatarFallback>
+                <AvatarFallback>{mappedProfile?.displayName?.[0] || 'K'}</AvatarFallback>
               </Avatar>
-              {profile.isVerified && (
+              {mappedProfile?.isVerified && (
                 <div className="absolute bottom-0 right-0 bg-blue-500 rounded-full p-1">
                   <Verified className="h-6 w-6 text-white" />
                 </div>
@@ -359,28 +435,28 @@ export default function CreatorProfilePage() {
             {/* Profile Info */}
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-3xl font-bold text-black">{profile.displayName}</h1>
-                {profile.isVerified && (
+                <h1 className="text-3xl font-bold text-black">{mappedProfile?.displayName || 'Creator'}</h1>
+                {mappedProfile?.isVerified && (
                   <Badge className="bg-black text-white">Verified</Badge>
                 )}
-                <Badge className="bg-black text-white">{profile.category}</Badge>
+                <Badge className="bg-black text-white">{mappedProfile?.category || 'Fashion Designer'}</Badge>
               </div>
               
-              <p className="text-gray-600 mb-4">@{profile.username}</p>
-              <p className="text-black mb-4">{profile.bio}</p>
+              <p className="text-gray-600 mb-4">@{mappedProfile?.username || username}</p>
+              <p className="text-black mb-4">{mappedProfile?.bio || 'Creator bio'}</p>
               
               {/* Stats */}
               <div className="flex items-center gap-6 mb-4">
                 <div>
-                  <div className="text-2xl font-bold text-black">{profile.followerCount.toLocaleString()}</div>
+                  <div className="text-2xl font-bold text-black">{(mappedProfile?.followerCount || 0).toLocaleString()}</div>
                   <div className="text-sm text-gray-600">Followers</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-black">{profile.followingCount.toLocaleString()}</div>
+                  <div className="text-2xl font-bold text-black">{(mappedProfile?.followingCount || 0).toLocaleString()}</div>
                   <div className="text-sm text-gray-600">Following</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-black">{profile.postCount.toLocaleString()}</div>
+                  <div className="text-2xl font-bold text-black">{(mappedProfile?.postCount || 0).toLocaleString()}</div>
                   <div className="text-sm text-gray-600">Posts</div>
                 </div>
               </div>
