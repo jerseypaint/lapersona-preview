@@ -178,6 +178,204 @@ app.use((req, res, next) => {
     log("Enterprise cache warmed up successfully");
   });
 
+  // Password protection middleware - protects the entire site
+  const SITE_PASSWORD = process.env.SITE_PASSWORD || "fashion2024"; // Set your password here
+  
+  // Session setup for password protection
+  const session = await import("express-session");
+  app.use(session.default({
+    secret: process.env.SESSION_SECRET || "fashion-app-secret-key",
+    resave: false,
+    saveUninitialized: false,
+    cookie: { secure: false, maxAge: 24 * 60 * 60 * 1000 } // 24 hours
+  }));
+
+  // Password authentication endpoint
+  app.post('/password-auth', (req: any, res) => {
+    const { password } = req.body;
+    if (password === SITE_PASSWORD) {
+      req.session.authenticated = true;
+      res.json({ success: true });
+    } else {
+      res.status(401).json({ success: false, message: 'Invalid password' });
+    }
+  });
+
+  // Password protection middleware
+  app.use((req: any, res, next) => {
+    // Allow access to password auth endpoint and static assets
+    if (req.path === '/password-auth' || req.path.startsWith('/attached_assets')) {
+      return next();
+    }
+    
+    // Check if user is authenticated
+    if (req.session.authenticated) {
+      return next();
+    }
+    
+    // Serve password protection page for all other requests
+    if (req.path.startsWith('/api')) {
+      return res.status(401).json({ message: 'Authentication required' });
+    }
+    
+    // Serve password entry form
+    res.send(`
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Access Protected - Fashion App</title>
+        <style>
+          body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+          }
+          .container {
+            background: white;
+            color: black;
+            padding: 3rem;
+            border-radius: 0;
+            border: 3px solid black;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+          }
+          h1 {
+            margin: 0 0 1rem 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: black;
+          }
+          p {
+            margin: 0 0 2rem 0;
+            color: #666;
+            line-height: 1.5;
+          }
+          .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+          }
+          label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: black;
+          }
+          input[type="password"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid black;
+            border-radius: 0;
+            font-size: 1rem;
+            box-sizing: border-box;
+          }
+          input[type="password"]:focus {
+            outline: none;
+            border-color: #666;
+          }
+          button {
+            width: 100%;
+            background: black;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 0;
+            transition: background-color 0.2s;
+          }
+          button:hover {
+            background: #333;
+          }
+          .error {
+            color: #dc2626;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            display: none;
+          }
+          .loading {
+            display: none;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <h1>🔒 Protected Access</h1>
+          <p>This fashion application is password protected. Please enter the access code to continue.</p>
+          
+          <form id="passwordForm">
+            <div class="input-group">
+              <label for="password">Access Code</label>
+              <input type="password" id="password" name="password" placeholder="Enter password" required>
+            </div>
+            <button type="submit" id="submitBtn">
+              <span class="submit-text">Access Application</span>
+              <span class="loading">Verifying...</span>
+            </button>
+            <div class="error" id="error">Invalid password. Please try again.</div>
+          </form>
+        </div>
+
+        <script>
+          document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+            const submitBtn = document.getElementById('submitBtn');
+            const error = document.getElementById('error');
+            const submitText = submitBtn.querySelector('.submit-text');
+            const loading = submitBtn.querySelector('.loading');
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitText.style.display = 'none';
+            loading.style.display = 'inline';
+            error.style.display = 'none';
+            
+            try {
+              const response = await fetch('/password-auth', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password })
+              });
+              
+              const result = await response.json();
+              
+              if (result.success) {
+                window.location.reload();
+              } else {
+                error.style.display = 'block';
+                document.getElementById('password').value = '';
+                document.getElementById('password').focus();
+              }
+            } catch (err) {
+              error.textContent = 'Connection error. Please try again.';
+              error.style.display = 'block';
+            }
+            
+            // Reset button state
+            submitBtn.disabled = false;
+            submitText.style.display = 'inline';
+            loading.style.display = 'none';
+          });
+          
+          // Focus password input on page load
+          document.getElementById('password').focus();
+        </script>
+      </body>
+      </html>
+    `);
+  });
+
   const server = await registerRoutes(app);
 
   // Seed fashion data on startup
