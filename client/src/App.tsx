@@ -13,6 +13,8 @@ const ProductDetail = lazy(() => import("@/pages/product-detail"));
 const Landing = lazy(() => import("@/pages/landing"));
 const Profile = lazy(() => import("@/pages/profile"));
 const Wishlist = lazy(() => import("@/pages/wishlist"));
+const Cart = lazy(() => import("@/pages/cart"));
+const Checkout = lazy(() => import("@/pages/checkout"));
 
 const NotFound = lazy(() => import("@/pages/not-found"));
 const VirtualCloset = lazy(() => import("@/pages/virtual-closet"));
@@ -135,6 +137,8 @@ function Router() {
             <Route path="/" component={LuxuryMarketplace} />
             <Route path="/profile" component={Profile} />
             <Route path="/wishlist" component={Wishlist} />
+            <Route path="/cart" component={Cart} />
+            <Route path="/checkout" component={Checkout} />
           <Route path="/shop" component={Shop} />
           <Route path="/products" component={Products} />
           <Route path="/products/:slug" component={ProductDetail} />
