@@ -10,6 +10,8 @@ import {
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/hooks/useCart";
+import { useWishlist } from "@/hooks/useWishlist";
 
 interface Retailer {
   id: string;
@@ -54,7 +56,6 @@ export default function Shop() {
   const [selectedColor, setSelectedColor] = useState<string>("all");
   const [priceRange, setPriceRange] = useState<string>("all");
   const [sortBy, setSortBy] = useState("recommended");
-  const [wishlistItems, setWishlistItems] = useState<Set<string>>(new Set());
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [showProductModal, setShowProductModal] = useState(false);
   const [showReservationModal, setShowReservationModal] = useState(false);
@@ -62,6 +63,10 @@ export default function Shop() {
   const [followedBrands, setFollowedBrands] = useState<Set<string>>(new Set());
   const [showPreOrderSection, setShowPreOrderSection] = useState(true);
   const { toast } = useToast();
+  
+  // Use cart and wishlist hooks
+  const { addToCart, isInCart, isAddingToCart } = useCart();
+  const { toggleWishlist, isInWishlist, isToggling } = useWishlist();
 
   // Fetch products from API
   const { data: products = [], isLoading } = useQuery<Product[]>({
@@ -94,27 +99,17 @@ export default function Shop() {
     }
   });
 
-  // Add to wishlist mutation
-  const addToWishlist = useMutation({
-    mutationFn: async (productId: string) => {
-      await apiRequest("POST", "/api/shop/wishlist", { productId });
-    },
-    onSuccess: (_, productId) => {
-      setWishlistItems(prev => new Set(prev).add(productId));
-      queryClient.invalidateQueries({ queryKey: ['/api/shop/wishlist'] });
-      toast({
-        title: "Added to Wishlist",
-        description: "Item saved to your wishlist",
-      });
-    },
-    onError: () => {
-      toast({
-        title: "Error",
-        description: "Failed to add to wishlist",
-        variant: "destructive",
-      });
-    }
-  });
+  // Handler for adding to cart
+  const handleAddToCart = (product: Product) => {
+    addToCart({
+      productId: product.id,
+      name: product.name,
+      brand: product.brand,
+      price: product.lowestPrice,
+      image: product.images[0],
+      quantity: 1
+    });
+  };
 
   // Handle product reservation
   const reserveProduct = useMutation({
@@ -543,7 +538,7 @@ export default function Shop() {
             {products.map(product => {
               const lowestRetailer = product.retailers.find(r => r.price === product.lowestPrice);
               const hasDiscount = product.priceDropPercentage && product.priceDropPercentage > 0;
-              const isWishlisted = wishlistItems.has(product.id);
+              const isWishlisted = isInWishlist(product.id);
 
               return (
                 <div 
@@ -560,9 +555,11 @@ export default function Shop() {
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        addToWishlist.mutate(product.id);
+                        toggleWishlist(product.id);
                       }}
+                      disabled={isToggling}
                       className="absolute top-2 right-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity"
+                      data-testid={`wishlist-toggle-${product.id}`}
                     >
                       <Heart 
                         className={cn(
@@ -705,11 +702,13 @@ export default function Shop() {
                     variant="outline" 
                     className="flex-1"
                     onClick={() => {
-                      addToWishlist.mutate(selectedProduct.id);
+                      toggleWishlist(selectedProduct.id);
                     }}
+                    disabled={isToggling}
+                    data-testid={`modal-wishlist-toggle-${selectedProduct?.id}`}
                   >
-                    <Heart className="w-4 h-4 mr-2" />
-                    Save to Wishlist
+                    <Heart className={cn("w-4 h-4 mr-2", isInWishlist(selectedProduct?.id) && "fill-current")} />
+                    {isInWishlist(selectedProduct?.id) ? "Remove from Wishlist" : "Save to Wishlist"}
                   </Button>
                   <Button 
                     className="flex-1 bg-black text-white hover:bg-gray-800"

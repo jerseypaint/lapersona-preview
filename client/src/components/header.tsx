@@ -13,6 +13,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/useAuth";
+import { CartDisplay } from "@/components/cart-display";
 
 
 interface HeaderProps {
@@ -168,12 +169,7 @@ export default function Header({ onSearch }: HeaderProps) {
                     </Link>
                   </Button>
 
-                  <Button variant="ghost" size="sm" className="relative text-black">
-                    <ShoppingBag className="h-5 w-5" />
-                    <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center">
-                      2
-                    </Badge>
-                  </Button>
+                  <CartDisplay />
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
