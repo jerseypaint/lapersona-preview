@@ -33,9 +33,9 @@ import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
 import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
 import pyerMossCouture2 from "@assets/pyer-moss-couture-2.png";
 // Import the actual PYER MOSS images provided by user
-import bubble01Sneaker from "@assets/Screenshot 2025-08-29 at 3.37.48 PM_1757707893616.png";
-import drop2Image from "@assets/Screenshot 2025-08-29 at 3.38.22 PM_1757707902981.png";
-import usomadFilmImage from "@assets/Screenshot 2025-08-29 at 4.08.58 PM_1757707909861.png";
+import bubble01Sneaker from "@assets/Screenshot%202025-08-29%20at%203.37.48%20PM_1757707893616.png";
+import drop2Image from "@assets/Screenshot%202025-08-29%20at%203.38.22%20PM_1757707902981.png";
+import usomadFilmImage from "@assets/Screenshot%202025-08-29%20at%204.08.58%20PM_1757707909861.png";
 // import personaVarsityJacket from "@assets/e80efec5-4294-4d5a-9988-5a84cf8b4bbe_1757023125458.JPG";
 
 interface CreatorProfile {
