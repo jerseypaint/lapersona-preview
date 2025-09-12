@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import express from "express";
-import { websocketHandler } from "./websocketHandler";
+import { enhancedWebsocketHandler } from "./enhancedWebsocketHandler";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { getPoolStats } from "./db";
@@ -6036,8 +6036,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   const httpServer = createServer(app);
   
-  // Initialize WebSocket handler for real-time prediction market updates
-  websocketHandler.initialize(httpServer);
+  // Initialize enhanced WebSocket handler for live streaming, chat, and prediction markets
+  enhancedWebsocketHandler.initialize(httpServer);
 
   return httpServer;
 }
