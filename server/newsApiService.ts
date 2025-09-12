@@ -72,7 +72,7 @@ class NewsApiService {
           method: 'GET',
           timeout: 10000,
           retries: 2,
-          cache: true,
+          cacheEnabled: true,
           cacheTTL: 300, // 5 minutes
           rateLimit: 100, // News API allows 100 requests per day
           validateResponse: NewsResponseSchema
@@ -115,7 +115,7 @@ class NewsApiService {
             method: 'GET',
             timeout: 8000,
             retries: 2,
-            cache: true,
+            cacheEnabled: true,
             cacheTTL: 180, // 3 minutes for headlines
             rateLimit: 100,
             validateResponse: NewsResponseSchema
@@ -129,7 +129,7 @@ class NewsApiService {
             method: 'GET',
             timeout: 8000,
             retries: 2,
-            cache: true,
+            cacheEnabled: true,
             cacheTTL: 180,
             rateLimit: 100,
             validateResponse: NewsResponseSchema
@@ -198,7 +198,7 @@ class NewsApiService {
           method: 'GET',
           timeout: 10000,
           retries: 2,
-          cache: true,
+          cacheEnabled: true,
           cacheTTL: 300,
           rateLimit: 100,
           validateResponse: NewsResponseSchema

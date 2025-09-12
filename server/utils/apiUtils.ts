@@ -7,7 +7,7 @@ interface APIConfig {
   timeout?: number;
   retries?: number;
   retryDelay?: number;
-  cache?: boolean;
+  cacheEnabled?: boolean;
   cacheTTL?: number;
   rateLimit?: number;
   validateResponse?: z.ZodSchema;
@@ -123,7 +123,7 @@ export async function makeAPIRequest<T>(
     timeout = 10000,
     retries = 3,
     retryDelay = 1000,
-    cache = true,
+    cacheEnabled = true,
     cacheTTL = 300,
     rateLimit = 10,
     validateResponse,
@@ -131,7 +131,7 @@ export async function makeAPIRequest<T>(
   } = options;
 
   // Check cache first
-  if (cache && fetchOptions.method === 'GET') {
+  if (cacheEnabled && fetchOptions.method === 'GET') {
     const cacheKey = `${apiName}:${url}`;
     const cachedData = apiCache.get<T>(cacheKey);
     if (cachedData) {
@@ -170,10 +170,10 @@ export async function makeAPIRequest<T>(
     for (let attempt = 0; attempt <= retries; attempt++) {
       try {
         // Add default headers
-        const headers = {
+        const headers: Record<string, string> = {
           'Content-Type': 'application/json',
           'User-Agent': 'FashionSense/1.0',
-          ...fetchOptions.headers,
+          ...(fetchOptions.headers as Record<string, string> || {}),
         };
 
         // Add API key if available
@@ -182,11 +182,15 @@ export async function makeAPIRequest<T>(
           headers['Authorization'] = `Bearer ${apiKey}`;
         }
 
+        // Remove problematic options for fetch API
+        const { cacheEnabled, validateResponse, rateLimit, ...safeFetchOptions } = fetchOptions;
+        
         // Make request with timeout
         const response = await withTimeout(
           fetch(url, {
-            ...fetchOptions,
+            ...safeFetchOptions,
             headers,
+            cache: cacheEnabled ? 'default' : 'no-cache',
           }),
           timeout
         );
@@ -234,7 +238,7 @@ export async function makeAPIRequest<T>(
         data = sanitizeData(data);
 
         // Cache successful response
-        if (cache && fetchOptions.method === 'GET') {
+        if (cacheEnabled && fetchOptions.method === 'GET') {
           const cacheKey = `${apiName}:${url}`;
           apiCache.set(cacheKey, data, cacheTTL);
         }
@@ -336,7 +340,7 @@ export function getAPIHealth(apiName?: string) {
 export async function prefetchAPIData(
   apiName: string,
   urls: string[],
-  options?: APIConfig
+  options?: RequestInit & APIConfig
 ): Promise<void> {
   const requests = urls.map(url => ({ url, options }));
   await batchAPIRequests(apiName, requests);

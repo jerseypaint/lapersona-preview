@@ -136,7 +136,7 @@ class AsosProductService {
           timeout: 15000, // 15 seconds
           retries: 3,
           retryDelay: 2000,
-          cache: true,
+          cacheEnabled: true,
           cacheTTL: 600, // 10 minutes
           rateLimit: 30, // RapidAPI rate limits
           validateResponse: validateSchema

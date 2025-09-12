@@ -209,76 +209,99 @@ class FashionMediaService {
 
       const params = new URLSearchParams(searchParams);
 
-      const searchResponse = await makeAPIRequest<any>(
-        'YouTube',
-        `${MEDIA_APIS.YOUTUBE.baseUrl}/search?${params}`,
-        {
-          method: 'GET',
-          timeout: 10000,
-          retries: 2,
-          cache: true,
-          cacheTTL: 600, // 10 minutes
-          rateLimit: 100, // YouTube has quota limits
-          validateResponse: YouTubeSearchResponseSchema
+      // YouTube API doesn't use Authorization headers, only query params
+      const searchResponse = await fetch(`${MEDIA_APIS.YOUTUBE.baseUrl}/search?${params}`, {
+        method: 'GET',
+        headers: {
+          'User-Agent': 'FashionSense/1.0',
+          'Accept': 'application/json'
         }
-      );
+      });
+
+      if (!searchResponse.ok) {
+        const errorText = await searchResponse.text();
+        console.error(`YouTube API search error (${searchResponse.status}):`, errorText);
+        throw new Error(`YouTube API error: ${errorText}`);
+      }
+
+      const searchData = await searchResponse.json();
+      const validatedSearchData = YouTubeSearchResponseSchema.safeParse(searchData);
       
-      if (!searchResponse.items || searchResponse.items.length === 0) {
+      if (!validatedSearchData.success) {
+        console.error('YouTube search response validation failed:', validatedSearchData.error);
+        throw new Error('Invalid YouTube search response format');
+      }
+      
+      if (!validatedSearchData.data.items || validatedSearchData.data.items.length === 0) {
         console.log('📺 No videos found, returning demo videos');
         return this.getDemoVideos();
       }
       
       // Get video details for duration and statistics
-      const videoIds = searchResponse.items.map((item: any) => item.id.videoId).join(',');
+      const videoIds = validatedSearchData.data.items.map((item: any) => item.id.videoId).join(',');
       const detailsParams = new URLSearchParams({
         part: 'contentDetails,statistics,snippet',
         id: videoIds,
         key: apiKey
       });
       
-      const detailsResponse = await makeAPIRequest<any>(
-        'YouTube',
-        `${MEDIA_APIS.YOUTUBE.baseUrl}/videos?${detailsParams}`,
-        {
-          method: 'GET',
-          timeout: 10000,
-          retries: 2,
-          cache: true,
-          cacheTTL: 600,
-          rateLimit: 100,
-          validateResponse: YouTubeVideoDetailsSchema
+      const detailsResponse = await fetch(`${MEDIA_APIS.YOUTUBE.baseUrl}/videos?${detailsParams}`, {
+        method: 'GET',
+        headers: {
+          'User-Agent': 'FashionSense/1.0',
+          'Accept': 'application/json'
         }
-      );
+      });
+
+      if (!detailsResponse.ok) {
+        console.error(`YouTube video details error (${detailsResponse.status})`);
+        return this.getDemoVideos(); // Fallback on error
+      }
+
+      const detailsData = await detailsResponse.json();
+      const validatedDetailsData = YouTubeVideoDetailsSchema.safeParse(detailsData);
       
-      const videoDetails = new Map(detailsResponse.items?.map((item: any) => [item.id, item]) || []);
+      if (!validatedDetailsData.success) {
+        console.error('YouTube video details validation failed');
+        return this.getDemoVideos();
+      }
+      
+      const videoDetails = new Map(validatedDetailsData.data.items?.map((item: any) => [item.id, item]) || []);
       
       // Get unique channel IDs to fetch channel thumbnails
-      const channelIds = Array.from(new Set(searchResponse.items.map((item: any) => item.snippet.channelId))).join(',');
+      const channelIds = Array.from(new Set(validatedSearchData.data.items.map((item: any) => item.snippet.channelId))).join(',');
       const channelParams = new URLSearchParams({
         part: 'snippet',
         id: channelIds,
         key: apiKey
       });
       
-      const channelResponse = await makeAPIRequest<any>(
-        'YouTube',
-        `${MEDIA_APIS.YOUTUBE.baseUrl}/channels?${channelParams}`,
-        {
-          method: 'GET',
-          timeout: 10000,
-          retries: 2,
-          cache: true,
-          cacheTTL: 600,
-          rateLimit: 100,
-          validateResponse: YouTubeChannelSchema
+      const channelResponse = await fetch(`${MEDIA_APIS.YOUTUBE.baseUrl}/channels?${channelParams}`, {
+        method: 'GET',
+        headers: {
+          'User-Agent': 'FashionSense/1.0',
+          'Accept': 'application/json'
         }
-      );
+      });
+
+      if (!channelResponse.ok) {
+        console.error(`YouTube channel details error (${channelResponse.status})`);
+        // Continue without channel thumbnails
+      }
+
+      let channelInfo = new Map();
+      if (channelResponse.ok) {
+        const channelData = await channelResponse.json();
+        const validatedChannelData = YouTubeChannelSchema.safeParse(channelData);
+        
+        if (validatedChannelData.success) {
+          channelInfo = new Map(validatedChannelData.data.items?.map((item: any) => [item.id, item.snippet]) || []);
+        }
+      }
       
-      const channelInfo = new Map(channelResponse.items?.map((item: any) => [item.id, item.snippet]) || []);
+      console.log(`📺 Fetched ${validatedSearchData.data.items.length} real YouTube fashion videos`);
       
-      console.log(`📺 Fetched ${searchResponse.items.length} real YouTube fashion videos`);
-      
-      return searchResponse.items?.map((item: any) => {
+      return validatedSearchData.data.items?.map((item: any) => {
         const details = videoDetails.get(item.id.videoId);
         const duration = this.formatDuration(details?.contentDetails?.duration || 'PT0M');
         const channelSnippet = channelInfo.get(item.snippet.channelId);
@@ -347,7 +370,7 @@ class FashionMediaService {
           method: 'GET',
           timeout: 10000,
           retries: 2,
-          cache: true,
+          cacheEnabled: true,
           cacheTTL: 900, // 15 minutes
           rateLimit: 50, // Unsplash has rate limits
           validateResponse: UnsplashSearchResponseSchema
