@@ -72,13 +72,11 @@ const CelebrityAuctions = lazy(() => import("@/pages/celebrity-auctions"));
 const UserPreferences = lazy(() => import("@/pages/user-preferences"));
 const ModelAgency = lazy(() => import("@/pages/model-agency"));
 const FashionMoodboard = lazy(() => import("@/pages/fashion-moodboard"));
-const FashionVideos = lazy(() => import("@/pages/fashion-videos"));
+const VideoStudio = lazy(() => import("@/pages/video-studio"));
 const FashionVideosDisplay = lazy(() => import("@/pages/fashion-videos-display"));
-const FashionPodcasts = lazy(() => import("@/pages/fashion-podcasts"));
 const EnhancedContentStudio = lazy(() => import("@/pages/enhanced-content-studio"));
 const CreatorAnalyticsDashboard = lazy(() => import("@/pages/creator-analytics-dashboard"));
 const EnhancedShopManager = lazy(() => import("@/pages/enhanced-shop-manager"));
-const LivePanels = lazy(() => import("@/pages/live-panels"));
 const FashionPredictionMarket = lazy(() => import("@/pages/fashion-prediction-market"));
 const GamingRewardsPlatform = lazy(() => import("@/pages/gaming-rewards-platform"));
 const CreatorProfile = lazy(() => import("@/pages/creator-profile"));
@@ -213,10 +211,8 @@ function Router() {
           <Route path="/user-profile/preferences" component={UserPreferences} />
           <Route path="/model-agency" component={ModelAgency} />
           <Route path="/fashion-moodboard" component={FashionMoodboard} />
-          <Route path="/fashion-videos" component={FashionVideos} />
+          <Route path="/video-studio" component={VideoStudio} />
           <Route path="/fashion-videos-display" component={FashionVideosDisplay} />
-          <Route path="/fashion-podcasts" component={FashionPodcasts} />
-          <Route path="/live-panels" component={LivePanels} />
           <Route path="/watch-parties" component={WatchParties} />
           <Route path="/fashion-confessions" component={FashionConfessions} />
           <Route path="/fashion-prediction-market" component={FashionPredictionMarket} />
