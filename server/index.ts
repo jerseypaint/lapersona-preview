@@ -195,9 +195,19 @@ app.use((req, res, next) => {
     const { password } = req.body;
     if (password === SITE_PASSWORD) {
       req.session.authenticated = true;
-      res.json({ success: true });
+      // Check if this is a JSON request or regular form submission
+      if (req.headers.accept && req.headers.accept.includes('application/json')) {
+        res.json({ success: true });
+      } else {
+        res.redirect('/');
+      }
     } else {
-      res.status(401).json({ success: false, message: 'Invalid password' });
+      // For form submissions, show the password page again with error
+      if (req.headers.accept && req.headers.accept.includes('application/json')) {
+        res.status(401).json({ success: false, message: 'Invalid password' });
+      } else {
+        res.status(401).send(generatePasswordPage('Invalid password. Please try again.'));
+      }
     }
   });
 
@@ -219,7 +229,12 @@ app.use((req, res, next) => {
     }
     
     // Serve password entry form
-    res.send(`
+    res.send(generatePasswordPage());
+  });
+
+  // Function to generate password page with optional error message
+  function generatePasswordPage(errorMessage = '') {
+    return `
       <!DOCTYPE html>
       <html lang="en">
       <head>
@@ -313,68 +328,22 @@ app.use((req, res, next) => {
           <h1>🔒 Protected Access</h1>
           <p>This fashion application is password protected. Please enter the access code to continue.</p>
           
-          <form id="passwordForm">
+          <form method="POST" action="/password-auth">
             <div class="input-group">
               <label for="password">Access Code</label>
-              <input type="password" id="password" name="password" placeholder="Enter password" required>
+              <input type="password" id="password" name="password" placeholder="Enter password" required autofocus>
             </div>
-            <button type="submit" id="submitBtn">
-              <span class="submit-text">Access Application</span>
-              <span class="loading">Verifying...</span>
+            <button type="submit">
+              Access Application
             </button>
-            <div class="error" id="error">Invalid password. Please try again.</div>
+            ${errorMessage ? `<div class="error" style="display: block;">${errorMessage}</div>` : '<div class="error" style="display: none;">Invalid password. Please try again.</div>'}
           </form>
         </div>
 
-        <script>
-          document.getElementById('passwordForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const password = document.getElementById('password').value;
-            const submitBtn = document.getElementById('submitBtn');
-            const error = document.getElementById('error');
-            const submitText = submitBtn.querySelector('.submit-text');
-            const loading = submitBtn.querySelector('.loading');
-            
-            // Show loading state
-            submitBtn.disabled = true;
-            submitText.style.display = 'none';
-            loading.style.display = 'inline';
-            error.style.display = 'none';
-            
-            try {
-              const response = await fetch('/password-auth', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ password })
-              });
-              
-              const result = await response.json();
-              
-              if (result.success) {
-                window.location.reload();
-              } else {
-                error.style.display = 'block';
-                document.getElementById('password').value = '';
-                document.getElementById('password').focus();
-              }
-            } catch (err) {
-              error.textContent = 'Connection error. Please try again.';
-              error.style.display = 'block';
-            }
-            
-            // Reset button state
-            submitBtn.disabled = false;
-            submitText.style.display = 'inline';
-            loading.style.display = 'none';
-          });
-          
-          // Focus password input on page load
-          document.getElementById('password').focus();
-        </script>
       </body>
       </html>
-    `);
-  });
+    `;
+  }
 
   const server = await registerRoutes(app);
 
