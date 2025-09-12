@@ -41,11 +41,11 @@ export default function Cart() {
         description="Review and manage items in your shopping cart"
       />
       
-      <div className="container mx-auto px-4 py-8 max-w-7xl">
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-3">
+      <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-8 max-w-7xl">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 sm:mb-8">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             <ShoppingBag className="h-8 w-8" />
-            <h1 className="text-3xl font-bold">Shopping Cart</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold">Shopping Cart</h1>
             {cart.count > 0 && (
               <Badge variant="secondary" className="text-lg px-3 py-1">
                 {cart.count} {cart.count === 1 ? 'item' : 'items'}
@@ -67,9 +67,9 @@ export default function Cart() {
         </div>
 
         {cart.items.length === 0 ? (
-          <Card className="p-16 text-center">
+          <Card className="p-8 sm:p-16 text-center">
             <Package className="h-20 w-20 text-muted-foreground mx-auto mb-6" />
-            <h2 className="text-2xl font-semibold mb-3">Your cart is empty</h2>
+            <h2 className="text-xl sm:text-2xl font-semibold mb-3">Your cart is empty</h2>
             <p className="text-muted-foreground mb-8 max-w-md mx-auto">
               Looks like you haven't added anything to your cart yet. 
               Start shopping to find amazing products!
@@ -82,16 +82,16 @@ export default function Cart() {
             </Link>
           </Card>
         ) : (
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
             {/* Cart Items */}
             <div className="lg:col-span-2 space-y-4">
               {cart.items.map((item) => (
-                <Card key={item.productId} className="p-6" data-testid={`cart-item-${item.productId}`}>
-                  <div className="flex gap-6">
+                <Card key={item.productId} className="p-4 sm:p-6" data-testid={`cart-item-${item.productId}`}>
+                  <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-32 h-32 object-cover rounded-lg"
+                      className="w-full sm:w-32 h-48 sm:h-32 object-cover rounded-lg">
                     />
                     <div className="flex-1">
                       <div className="flex justify-between mb-2">
@@ -173,7 +173,7 @@ export default function Cart() {
 
             {/* Order Summary */}
             <div className="lg:col-span-1">
-              <Card className="p-6 sticky top-4">
+              <Card className="p-4 sm:p-6 lg:sticky lg:top-4">
                 <h2 className="text-xl font-semibold mb-4">Order Summary</h2>
                 
                 <div className="space-y-3 mb-4">

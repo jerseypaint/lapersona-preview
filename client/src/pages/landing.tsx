@@ -46,10 +46,10 @@ export default function Landing() {
 
       {/* Header */}
       <header className="border-b border-white/10 bg-black/90 backdrop-blur-xl sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="container mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-gradient-to-br from-white via-gray-200 to-gray-400 rounded-xl shadow-2xl shadow-white/20"></div>
-            <h1 className="text-2xl font-extralight tracking-[0.2em] text-white">FASHIONSENSE</h1>
+            <h1 className="text-lg sm:text-2xl font-extralight tracking-[0.1em] sm:tracking-[0.2em] text-white">FASHIONSENSE</h1>
           </div>
           <Button 
             onClick={() => window.location.href = '/api/login'}
@@ -61,7 +61,7 @@ export default function Landing() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative z-10 container mx-auto px-4 py-32">
+      <section className="relative z-10 container mx-auto px-4 sm:px-6 py-16 sm:py-32">
         <div className="max-w-7xl mx-auto">
           <motion.div
             className="text-center mb-32"
@@ -76,16 +76,16 @@ export default function Landing() {
             </div>
             
             <div className="mb-20">
-              <h1 className="text-9xl md:text-[12rem] lg:text-[16rem] font-thin text-white mb-8 leading-none tracking-tight">
+              <h1 className="text-6xl sm:text-9xl md:text-[12rem] lg:text-[16rem] font-thin text-white mb-4 sm:mb-8 leading-none tracking-tight">
                 FASHION
               </h1>
-              <h2 className="text-5xl md:text-7xl lg:text-8xl font-extralight text-gray-300 mb-12 leading-tight tracking-[0.3em]">
+              <h2 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-extralight text-gray-300 mb-6 sm:mb-12 leading-tight tracking-[0.2em] sm:tracking-[0.3em]">
                 INTELLIGENCE
               </h2>
               <div className="w-48 h-px bg-gradient-to-r from-transparent via-white to-transparent mx-auto mb-12"></div>
             </div>
             
-            <p className="text-2xl md:text-3xl text-white/90 mb-16 max-w-6xl mx-auto font-extralight leading-relaxed tracking-wide">
+            <p className="text-lg sm:text-2xl md:text-3xl text-white/90 mb-8 sm:mb-16 max-w-6xl mx-auto font-extralight leading-relaxed tracking-wide px-4">
               Revolutionary AI-powered fashion marketplace that transcends traditional boundaries. 
               Experience the future of luxury discovery with quantum-level precision and infinite possibilities.
             </p>
@@ -120,20 +120,20 @@ export default function Landing() {
               transition={{ duration: 1.2, delay: 0.5 }}
             >
               <div className="text-center">
-                <div className="text-5xl md:text-6xl font-thin text-white mb-3">50M+</div>
-                <div className="text-gray-400 text-lg font-light tracking-wide">AI Analyzed Products</div>
+                <div className="text-3xl sm:text-5xl md:text-6xl font-thin text-white mb-2 sm:mb-3">50M+</div>
+                <div className="text-gray-400 text-sm sm:text-lg font-light tracking-wide">AI Analyzed Products</div>
               </div>
               <div className="text-center">
-                <div className="text-5xl md:text-6xl font-thin text-white mb-3">2000+</div>
-                <div className="text-gray-400 text-lg font-light tracking-wide">Global Luxury Brands</div>
+                <div className="text-3xl sm:text-5xl md:text-6xl font-thin text-white mb-2 sm:mb-3">2000+</div>
+                <div className="text-gray-400 text-sm sm:text-lg font-light tracking-wide">Global Luxury Brands</div>
               </div>
               <div className="text-center">
-                <div className="text-5xl md:text-6xl font-thin text-white mb-3">99.9%</div>
-                <div className="text-gray-400 text-lg font-light tracking-wide">Neural Accuracy</div>
+                <div className="text-3xl sm:text-5xl md:text-6xl font-thin text-white mb-2 sm:mb-3">99.9%</div>
+                <div className="text-gray-400 text-sm sm:text-lg font-light tracking-wide">Neural Accuracy</div>
               </div>
               <div className="text-center">
-                <div className="text-5xl md:text-6xl font-thin text-white mb-3">0.1s</div>
-                <div className="text-gray-400 text-lg font-light tracking-wide">Quantum Speed</div>
+                <div className="text-3xl sm:text-5xl md:text-6xl font-thin text-white mb-2 sm:mb-3">0.1s</div>
+                <div className="text-gray-400 text-sm sm:text-lg font-light tracking-wide">Quantum Speed</div>
               </div>
             </motion.div>
           </motion.div>
@@ -153,7 +153,7 @@ export default function Landing() {
               <p className="text-gray-400 text-xl font-light">from <span className="text-white font-normal">2000+</span> partner maisons</p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-7xl mx-auto">
               {[
                 { name: "Haute Couture", brand: "Chanel · Dior", count: "125K+", icon: Crown },
                 { name: "Timepieces", brand: "Rolex · Patek", count: "85K+", icon: Gem },
@@ -214,7 +214,7 @@ export default function Landing() {
 
         {/* Core AI Features - Mind-Blowing Cards */}
         <motion.div 
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mb-32"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10 mb-16 sm:mb-32"
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 1.2 }}

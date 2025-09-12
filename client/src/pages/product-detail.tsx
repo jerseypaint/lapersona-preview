@@ -55,7 +55,7 @@ export default function ProductDetail() {
         <Header />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="animate-pulse">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
               <div className="space-y-4">
                 <div className="aspect-square bg-gray-200 rounded-lg"></div>
                 <div className="flex space-x-2">
@@ -140,9 +140,9 @@ export default function ProductDetail() {
     <div className="min-h-screen bg-white">
       <Header />
       
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
         {/* Breadcrumb */}
-        <nav className="flex items-center space-x-2 text-sm text-gray-600 mb-8">
+        <nav className="flex items-center space-x-2 text-xs sm:text-sm text-gray-600 mb-4 sm:mb-8 overflow-x-auto">
           <Link href="/" className="hover:text-premium-gold">Home</Link>
           <span>/</span>
           <Link href="/products" className="hover:text-premium-gold">Products</Link>
@@ -162,7 +162,7 @@ export default function ProductDetail() {
           </Button>
         </Link>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Product Images */}
           <div className="space-y-4">
             <div className="relative aspect-square rounded-lg overflow-hidden bg-gray-100">
@@ -214,7 +214,7 @@ export default function ProductDetail() {
 
             {/* Thumbnail Images */}
             {productImages.length > 1 && (
-              <div className="flex space-x-2 overflow-x-auto">
+              <div className="flex space-x-2 overflow-x-auto pb-2">
                 {productImages.map((image, index) => (
                   <button
                     key={index}
@@ -418,7 +418,7 @@ export default function ProductDetail() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex space-x-4">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
               <Button
                 onClick={handleWishlistToggle}
                 variant={isInWishlist(productData.id) ? "default" : "outline"}
@@ -427,17 +427,17 @@ export default function ProductDetail() {
                 <Heart className={`h-4 w-4 mr-2 ${isInWishlist(productData.id) ? 'fill-current' : ''}`} />
                 {isInWishlist(productData.id) ? 'Wishlisted' : 'Add to Wishlist'}
               </Button>
-              <Button onClick={handlePriceAlert} variant="outline">
+              <Button onClick={handlePriceAlert} variant="outline" className="flex-1 sm:flex-none">
                 <Bell className="h-4 w-4 mr-2" />
                 Price Alert
               </Button>
-              <Button variant="outline" size="icon">
+              <Button variant="outline" size="icon" className="flex-none">
                 <Share2 className="h-4 w-4" />
               </Button>
             </div>
 
             {/* Features */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-4 sm:pt-6 border-t">
               <div className="flex items-center space-x-2 text-sm text-gray-600">
                 <Shield className="h-4 w-4 text-premium-gold" />
                 <span>Authenticity Guaranteed</span>
@@ -533,7 +533,7 @@ export default function ProductDetail() {
                 <Button variant="outline">View All</Button>
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {relatedProductsFiltered.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

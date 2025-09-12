@@ -226,7 +226,7 @@ export default function Shop() {
     <div className="min-h-screen bg-white">
       {/* Header */}
       <div className="border-b">
-        <div className="container mx-auto px-4 py-6">
+        <div className="container mx-auto px-4 sm:px-6 py-4 sm:py-6">
           <h1 className="text-2xl font-normal mb-6">Designer Clothing for Women</h1>
           
           {/* Search Bar */}
@@ -249,7 +249,7 @@ export default function Shop() {
           
           {/* Filters Row */}
           <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3 flex-wrap">
+            <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
               {/* Sale Filter */}
               <Button
                 variant="outline"
@@ -394,7 +394,7 @@ export default function Shop() {
       {/* Pre-Order & Reservations Section */}
       {showPreOrderSection && (
         <div className="bg-black text-white border-b-2">
-          <div className="container mx-auto px-4 py-8">
+          <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-8">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-2xl font-bold mb-2 flex items-center gap-2">
@@ -413,7 +413,7 @@ export default function Shop() {
               </Button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
               {preOrderProducts.map(item => {
                 const isReserved = reservedItems.has(item.id);
                 const isBrandFollowed = followedBrands.has(item.brand);
@@ -535,7 +535,7 @@ export default function Shop() {
             </div>
 
             {/* Additional Info */}
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+            <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-center">
               <div className="bg-gray-800 p-4 rounded-lg">
                 <div className="text-2xl font-bold mb-1">48hr</div>
                 <div className="text-sm text-gray-300">Early Access for Followers</div>
@@ -554,7 +554,7 @@ export default function Shop() {
       )}
 
       {/* Products Grid */}
-      <div className="container mx-auto px-4 py-6">
+      <div className="container mx-auto px-4 sm:px-6 py-4 sm:py-6">
         {isLoading ? (
           <div className="flex items-center justify-center min-h-[400px]">
             <div className="text-center">
@@ -563,7 +563,7 @@ export default function Shop() {
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-6 sm:gap-y-8">
             {products.map(product => {
               const lowestRetailer = product.retailers.find(r => r.price === product.lowestPrice);
               const hasDiscount = product.priceDropPercentage && product.priceDropPercentage > 0;
@@ -671,7 +671,7 @@ export default function Shop() {
                   />
                 </div>
                 {selectedProduct.images.length > 1 && (
-                  <div className="grid grid-cols-4 gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {selectedProduct.images.slice(1, 5).map((image, idx) => (
                       <div key={idx} className="overflow-hidden">
                         <img 
@@ -873,7 +873,7 @@ export default function Shop() {
             {/* Exclusive Perks */}
             <div className="border-t border-gray-200 pt-6">
               <h3 className="text-xl font-bold text-black mb-4">Exclusive Reservation Perks</h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-center">
                 <div className="p-4 bg-black text-white rounded-lg">
                   <div className="text-2xl font-bold mb-1">48hr</div>
                   <div className="text-sm text-gray-300">Early Access</div>

@@ -6,6 +6,73 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Force portrait mode on mobile devices */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  body::before {
+    content: "Please rotate your device to portrait mode for the best experience";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #000;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 18px;
+    padding: 20px;
+    z-index: 99999;
+  }
+}
+
+/* Mobile portrait optimizations */
+@media screen and (max-width: 414px) {
+  /* Ensure proper spacing and sizing */
+  .container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  
+  /* Make buttons touch-friendly */
+  button, .btn, [role="button"] {
+    min-height: 44px !important;
+  }
+  
+  /* Optimize grid layouts for mobile */
+  .grid {
+    gap: 1rem !important;
+  }
+  
+  /* Ensure text is readable */
+  body {
+    font-size: 16px !important;
+  }
+  
+  /* Prevent horizontal scroll */
+  body, html {
+    overflow-x: hidden !important;
+  }
+  
+  /* Fix input fields for mobile */
+  input, textarea, select {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+    min-height: 44px !important;
+  }
+  
+  /* Make cards and images responsive */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  
+  /* Optimize card padding */
+  .card, [class*="Card"] {
+    padding: 1rem !important;
+  }
+}
+
 /* Aesthetic Animations */
 @keyframes holographicShift {
   0%, 100% { 

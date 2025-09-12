@@ -120,10 +120,10 @@ export default function Checkout() {
 
   if (cart.items.length === 0) {
     return (
-      <div className="container mx-auto px-4 py-16 max-w-4xl">
-        <Card className="p-16 text-center">
+      <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-16 max-w-4xl">
+        <Card className="p-8 sm:p-16 text-center">
           <Package className="h-20 w-20 text-muted-foreground mx-auto mb-6" />
-          <h2 className="text-2xl font-semibold mb-3">Your cart is empty</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mb-3">Your cart is empty</h2>
           <p className="text-muted-foreground mb-8">
             Add items to your cart before proceeding to checkout.
           </p>
@@ -145,19 +145,19 @@ export default function Checkout() {
         description="Complete your purchase securely"
       />
       
-      <div className="container mx-auto px-4 py-8 max-w-7xl">
-        <div className="flex items-center gap-3 mb-8">
+      <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-8 max-w-7xl">
+        <div className="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
           <Lock className="h-8 w-8" />
-          <h1 className="text-3xl font-bold">Secure Checkout</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold">Secure Checkout</h1>
         </div>
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
-            <div className="grid lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
               {/* Checkout Form */}
               <div className="lg:col-span-2 space-y-6">
                 {/* Contact Information */}
-                <Card className="p-6">
+                <Card className="p-4 sm:p-6">
                   <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
                     <Mail className="h-5 w-5" />
                     Contact Information
@@ -176,7 +176,7 @@ export default function Checkout() {
                         </FormItem>
                       )}
                     />
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name="firstName"
@@ -221,7 +221,7 @@ export default function Checkout() {
                 </Card>
 
                 {/* Shipping Address */}
-                <Card className="p-6">
+                <Card className="p-4 sm:p-6">
                   <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
                     <Home className="h-5 w-5" />
                     Shipping Address
@@ -240,7 +240,7 @@ export default function Checkout() {
                         </FormItem>
                       )}
                     />
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name="city"
@@ -268,7 +268,7 @@ export default function Checkout() {
                         )}
                       />
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name="zipCode"
@@ -300,7 +300,7 @@ export default function Checkout() {
                 </Card>
 
                 {/* Shipping Method */}
-                <Card className="p-6">
+                <Card className="p-4 sm:p-6">
                   <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
                     <Truck className="h-5 w-5" />
                     Shipping Method
@@ -363,7 +363,7 @@ export default function Checkout() {
                 </Card>
 
                 {/* Payment Information */}
-                <Card className="p-6">
+                <Card className="p-4 sm:p-6">
                   <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
                     <CreditCard className="h-5 w-5" />
                     Payment Information
@@ -395,7 +395,7 @@ export default function Checkout() {
                         </FormItem>
                       )}
                     />
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name="expiryDate"
@@ -429,7 +429,7 @@ export default function Checkout() {
 
               {/* Order Summary */}
               <div className="lg:col-span-1">
-                <Card className="p-6 sticky top-4">
+                <Card className="p-4 sm:p-6 lg:sticky lg:top-4">
                   <h2 className="text-xl font-semibold mb-4">Order Summary</h2>
                   
                   {/* Cart Items */}
