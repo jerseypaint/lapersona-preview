@@ -33,7 +33,6 @@ import {
   insertProductSchema, 
   insertUserSchema,
   insertWishlistSchema,
-
   insertUserInteractionSchema,
   insertOutfitSuggestionSchema,
   SearchFilters,
@@ -44,7 +43,18 @@ import {
   wholesalePricing,
   brands,
   products,
-  WholesaleQuoteRequest
+  WholesaleQuoteRequest,
+  // Podcast schema imports
+  podcasts,
+  podcastEpisodes,
+  podcastCategories,
+  podcastLikes,
+  podcastSaves,
+  podcastComments,
+  podcastListens,
+  insertPodcastSchema,
+  insertPodcastEpisodeSchema,
+  users
 } from "@shared/schema";
 import { eq, ilike, and, or, gte, lte, inArray, sql, desc, asc } from "drizzle-orm";
 
@@ -1001,21 +1011,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // TEMPORARILY DISABLED: Podcast Artwork Resolution API Routes
+  // RE-ENABLED: Podcast Artwork Resolution API Routes
   app.post("/api/podcasts/artwork/resolve", async (req, res) => {
-    console.log('🚫 ARTWORK RESOLUTION TEMPORARILY DISABLED - Preventing infinite API calls');
-    
-    // Return empty artwork array immediately to stop infinite loops
-    res.json({
-      success: true,
-      count: 0,
-      artwork: [],
-      message: "Artwork resolution temporarily disabled for performance optimization",
-      timestamp: new Date().toISOString()
-    });
-    return;
-    
-    /* DISABLED CODE - Original implementation causing infinite loops
     try {
       const { podcasts } = req.body;
       
@@ -1023,6 +1020,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Podcasts array is required" });
       }
 
+      console.log(`🎯 Resolving artwork for ${podcasts.length} podcasts via backend API`);
+      
       const { podcastArtworkService } = await import("./podcastArtworkService");
       const resolvedArtwork = await podcastArtworkService.resolveBulkArtwork(podcasts);
       
@@ -1036,7 +1035,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('Podcast artwork resolution error:', error);
       res.status(500).json({ message: "Failed to resolve podcast artwork" });
     }
-    */
   });
 
   app.get("/api/podcasts/artwork/:podcastId", async (req, res) => {
@@ -1091,6 +1089,625 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.setHeader('Access-Control-Allow-Origin', '*');
     }
   }));
+
+  // ================================
+  // COMPREHENSIVE PODCAST API ENDPOINTS
+  // ================================
+
+  // Get all podcasts with filtering and search
+  app.get("/api/podcasts", async (req, res) => {
+    try {
+      const { 
+        search, 
+        category, 
+        language = 'all', 
+        isPremium, 
+        isVerified,
+        limit = 20, 
+        offset = 0,
+        sortBy = 'totalListens',
+        sortOrder = 'desc'
+      } = req.query;
+
+      let query = db.select({
+        podcast: podcasts,
+        category: podcastCategories
+      })
+      .from(podcasts)
+      .leftJoin(podcastCategories, eq(podcasts.categoryId, podcastCategories.id))
+      .where(eq(podcasts.isActive, true));
+
+      // Apply filters
+      if (search) {
+        query = query.where(
+          or(
+            ilike(podcasts.name, `%${search}%`),
+            ilike(podcasts.host, `%${search}%`),
+            ilike(podcasts.description, `%${search}%`)
+          )
+        );
+      }
+
+      if (category && category !== 'all') {
+        query = query.where(eq(podcastCategories.slug, category as string));
+      }
+
+      if (language && language !== 'all') {
+        query = query.where(eq(podcasts.language, language as string));
+      }
+
+      if (isPremium !== undefined) {
+        query = query.where(eq(podcasts.isPremium, isPremium === 'true'));
+      }
+
+      if (isVerified !== undefined) {
+        query = query.where(eq(podcasts.isVerified, isVerified === 'true'));
+      }
+
+      // Apply sorting
+      const orderColumn = podcasts[sortBy as keyof typeof podcasts] || podcasts.totalListens;
+      query = query.orderBy(sortOrder === 'asc' ? asc(orderColumn) : desc(orderColumn));
+
+      // Apply pagination
+      query = query.limit(Number(limit)).offset(Number(offset));
+
+      const results = await query;
+
+      res.json({
+        success: true,
+        podcasts: results.map(r => ({
+          ...r.podcast,
+          category: r.category
+        })),
+        pagination: {
+          limit: Number(limit),
+          offset: Number(offset),
+          total: results.length
+        }
+      });
+    } catch (error) {
+      console.error('Get podcasts error:', error);
+      res.status(500).json({ message: "Failed to fetch podcasts" });
+    }
+  });
+
+  // Get single podcast with episodes
+  app.get("/api/podcasts/:id", async (req, res) => {
+    try {
+      const podcastId = parseInt(req.params.id);
+      
+      const podcast = await db.select()
+        .from(podcasts)
+        .leftJoin(podcastCategories, eq(podcasts.categoryId, podcastCategories.id))
+        .where(eq(podcasts.id, podcastId))
+        .limit(1);
+
+      if (podcast.length === 0) {
+        return res.status(404).json({ message: "Podcast not found" });
+      }
+
+      const episodes = await db.select()
+        .from(podcastEpisodes)
+        .where(and(
+          eq(podcastEpisodes.podcastId, podcastId),
+          eq(podcastEpisodes.isActive, true)
+        ))
+        .orderBy(desc(podcastEpisodes.releaseDate));
+
+      res.json({
+        success: true,
+        podcast: {
+          ...podcast[0].podcasts,
+          category: podcast[0].podcast_categories,
+          episodes: episodes
+        }
+      });
+    } catch (error) {
+      console.error('Get podcast error:', error);
+      res.status(500).json({ message: "Failed to fetch podcast" });
+    }
+  });
+
+  // Create new podcast
+  app.post("/api/podcasts", isAuthenticated, async (req, res) => {
+    try {
+      const userId = (req as any).user?.claims?.sub;
+      if (!userId) {
+        return res.status(401).json({ message: "Authentication required" });
+      }
+
+      const podcastData = insertPodcastSchema.parse({
+        ...req.body,
+        createdBy: userId
+      });
+
+      const [newPodcast] = await db.insert(podcasts)
+        .values(podcastData)
+        .returning();
+
+      res.status(201).json({
+        success: true,
+        podcast: newPodcast
+      });
+    } catch (error) {
+      console.error('Create podcast error:', error);
+      res.status(500).json({ message: "Failed to create podcast" });
+    }
+  });
+
+  // Get all episodes with filtering
+  app.get("/api/episodes", async (req, res) => {
+    try {
+      const { 
+        podcastId,
+        search, 
+        limit = 20, 
+        offset = 0,
+        sortBy = 'releaseDate',
+        sortOrder = 'desc'
+      } = req.query;
+
+      let query = db.select({
+        episode: podcastEpisodes,
+        podcast: podcasts
+      })
+      .from(podcastEpisodes)
+      .leftJoin(podcasts, eq(podcastEpisodes.podcastId, podcasts.id))
+      .where(eq(podcastEpisodes.isActive, true));
+
+      if (podcastId) {
+        query = query.where(eq(podcastEpisodes.podcastId, Number(podcastId)));
+      }
+
+      if (search) {
+        query = query.where(
+          or(
+            ilike(podcastEpisodes.title, `%${search}%`),
+            ilike(podcastEpisodes.description, `%${search}%`),
+            ilike(podcastEpisodes.guest, `%${search}%`)
+          )
+        );
+      }
+
+      // Apply sorting
+      const orderColumn = podcastEpisodes[sortBy as keyof typeof podcastEpisodes] || podcastEpisodes.releaseDate;
+      query = query.orderBy(sortOrder === 'asc' ? asc(orderColumn) : desc(orderColumn));
+
+      // Apply pagination
+      query = query.limit(Number(limit)).offset(Number(offset));
+
+      const results = await query;
+
+      res.json({
+        success: true,
+        episodes: results.map(r => ({
+          ...r.episode,
+          podcast: r.podcast
+        })),
+        pagination: {
+          limit: Number(limit),
+          offset: Number(offset),
+          total: results.length
+        }
+      });
+    } catch (error) {
+      console.error('Get episodes error:', error);
+      res.status(500).json({ message: "Failed to fetch episodes" });
+    }
+  });
+
+  // Get single episode
+  app.get("/api/episodes/:id", async (req, res) => {
+    try {
+      const episodeId = parseInt(req.params.id);
+      
+      const episode = await db.select({
+        episode: podcastEpisodes,
+        podcast: podcasts
+      })
+      .from(podcastEpisodes)
+      .leftJoin(podcasts, eq(podcastEpisodes.podcastId, podcasts.id))
+      .where(eq(podcastEpisodes.id, episodeId))
+      .limit(1);
+
+      if (episode.length === 0) {
+        return res.status(404).json({ message: "Episode not found" });
+      }
+
+      res.json({
+        success: true,
+        episode: {
+          ...episode[0].episode,
+          podcast: episode[0].podcast
+        }
+      });
+    } catch (error) {
+      console.error('Get episode error:', error);
+      res.status(500).json({ message: "Failed to fetch episode" });
+    }
+  });
+
+  // Create new episode
+  app.post("/api/episodes", isAuthenticated, async (req, res) => {
+    try {
+      const userId = (req as any).user?.claims?.sub;
+      if (!userId) {
+        return res.status(401).json({ message: "Authentication required" });
+      }
+
+      const episodeData = insertPodcastEpisodeSchema.parse({
+        ...req.body,
+        uploadedBy: userId
+      });
+
+      const [newEpisode] = await db.insert(podcastEpisodes)
+        .values(episodeData)
+        .returning();
+
+      // Update podcast episode count
+      await db.update(podcasts)
+        .set({ 
+          episodeCount: sql`${podcasts.episodeCount} + 1`,
+          lastEpisodeDate: new Date()
+        })
+        .where(eq(podcasts.id, episodeData.podcastId));
+
+      res.status(201).json({
+        success: true,
+        episode: newEpisode
+      });
+    } catch (error) {
+      console.error('Create episode error:', error);
+      res.status(500).json({ message: "Failed to create episode" });
+    }
+  });
+
+  // Record podcast listen
+  app.post("/api/episodes/:id/listen", isAuthenticated, async (req, res) => {
+    try {
+      const userId = (req as any).user?.claims?.sub;
+      const episodeId = parseInt(req.params.id);
+      const { duration, completed, progress, deviceType, platform } = req.body;
+
+      // Get episode to get podcast ID
+      const episode = await db.select()
+        .from(podcastEpisodes)
+        .where(eq(podcastEpisodes.id, episodeId))
+        .limit(1);
+
+      if (episode.length === 0) {
+        return res.status(404).json({ message: "Episode not found" });
+      }
+
+      // Record listen
+      await db.insert(podcastListens).values({
+        userId,
+        episodeId,
+        podcastId: episode[0].podcastId,
+        duration,
+        completed,
+        progress,
+        deviceType,
+        platform
+      });
+
+      // Update episode listen count
+      await db.update(podcastEpisodes)
+        .set({ listens: sql`${podcastEpisodes.listens} + 1` })
+        .where(eq(podcastEpisodes.id, episodeId));
+
+      // Update podcast total listens
+      await db.update(podcasts)
+        .set({ totalListens: sql`${podcasts.totalListens} + 1` })
+        .where(eq(podcasts.id, episode[0].podcastId));
+
+      res.json({ success: true, message: "Listen recorded" });
+    } catch (error) {
+      console.error('Record listen error:', error);
+      res.status(500).json({ message: "Failed to record listen" });
+    }
+  });
+
+  // Like episode
+  app.post("/api/episodes/:id/like", isAuthenticated, async (req, res) => {
+    try {
+      const userId = (req as any).user?.claims?.sub;
+      const episodeId = parseInt(req.params.id);
+
+      // Check if already liked
+      const existingLike = await db.select()
+        .from(podcastLikes)
+        .where(and(
+          eq(podcastLikes.userId, userId),
+          eq(podcastLikes.episodeId, episodeId)
+        ))
+        .limit(1);
+
+      if (existingLike.length > 0) {
+        // Unlike
+        await db.delete(podcastLikes)
+          .where(and(
+            eq(podcastLikes.userId, userId),
+            eq(podcastLikes.episodeId, episodeId)
+          ));
+
+        await db.update(podcastEpisodes)
+          .set({ likes: sql`${podcastEpisodes.likes} - 1` })
+          .where(eq(podcastEpisodes.id, episodeId));
+
+        res.json({ success: true, liked: false });
+      } else {
+        // Like
+        await db.insert(podcastLikes).values({
+          userId,
+          episodeId
+        });
+
+        await db.update(podcastEpisodes)
+          .set({ likes: sql`${podcastEpisodes.likes} + 1` })
+          .where(eq(podcastEpisodes.id, episodeId));
+
+        res.json({ success: true, liked: true });
+      }
+    } catch (error) {
+      console.error('Like episode error:', error);
+      res.status(500).json({ message: "Failed to like episode" });
+    }
+  });
+
+  // Save episode
+  app.post("/api/episodes/:id/save", isAuthenticated, async (req, res) => {
+    try {
+      const userId = (req as any).user?.claims?.sub;
+      const episodeId = parseInt(req.params.id);
+
+      // Check if already saved
+      const existingSave = await db.select()
+        .from(podcastSaves)
+        .where(and(
+          eq(podcastSaves.userId, userId),
+          eq(podcastSaves.episodeId, episodeId)
+        ))
+        .limit(1);
+
+      if (existingSave.length > 0) {
+        // Unsave
+        await db.delete(podcastSaves)
+          .where(and(
+            eq(podcastSaves.userId, userId),
+            eq(podcastSaves.episodeId, episodeId)
+          ));
+
+        await db.update(podcastEpisodes)
+          .set({ saves: sql`${podcastEpisodes.saves} - 1` })
+          .where(eq(podcastEpisodes.id, episodeId));
+
+        res.json({ success: true, saved: false });
+      } else {
+        // Save
+        await db.insert(podcastSaves).values({
+          userId,
+          episodeId
+        });
+
+        await db.update(podcastEpisodes)
+          .set({ saves: sql`${podcastEpisodes.saves} + 1` })
+          .where(eq(podcastEpisodes.id, episodeId));
+
+        res.json({ success: true, saved: true });
+      }
+    } catch (error) {
+      console.error('Save episode error:', error);
+      res.status(500).json({ message: "Failed to save episode" });
+    }
+  });
+
+  // Get episode comments
+  app.get("/api/episodes/:id/comments", async (req, res) => {
+    try {
+      const episodeId = parseInt(req.params.id);
+      const { limit = 20, offset = 0 } = req.query;
+
+      const comments = await db.select({
+        comment: podcastComments,
+        user: {
+          id: users.id,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          profileImageUrl: users.profileImageUrl
+        }
+      })
+      .from(podcastComments)
+      .leftJoin(users, eq(podcastComments.userId, users.id))
+      .where(and(
+        eq(podcastComments.episodeId, episodeId),
+        eq(podcastComments.isHidden, false)
+      ))
+      .orderBy(desc(podcastComments.createdAt))
+      .limit(Number(limit))
+      .offset(Number(offset));
+
+      res.json({
+        success: true,
+        comments: comments.map(c => ({
+          ...c.comment,
+          user: c.user
+        }))
+      });
+    } catch (error) {
+      console.error('Get comments error:', error);
+      res.status(500).json({ message: "Failed to fetch comments" });
+    }
+  });
+
+  // Add comment to episode
+  app.post("/api/episodes/:id/comments", isAuthenticated, async (req, res) => {
+    try {
+      const userId = (req as any).user?.claims?.sub;
+      const episodeId = parseInt(req.params.id);
+      const { content, parentCommentId } = req.body;
+
+      if (!content || content.trim().length === 0) {
+        return res.status(400).json({ message: "Comment content is required" });
+      }
+
+      const [newComment] = await db.insert(podcastComments)
+        .values({
+          userId,
+          episodeId,
+          content: content.trim(),
+          parentCommentId: parentCommentId || null
+        })
+        .returning();
+
+      // Update episode comment count
+      await db.update(podcastEpisodes)
+        .set({ comments: sql`${podcastEpisodes.comments} + 1` })
+        .where(eq(podcastEpisodes.id, episodeId));
+
+      // If it's a reply, update parent comment reply count
+      if (parentCommentId) {
+        await db.update(podcastComments)
+          .set({ replies: sql`${podcastComments.replies} + 1` })
+          .where(eq(podcastComments.id, parentCommentId));
+      }
+
+      res.status(201).json({
+        success: true,
+        comment: newComment
+      });
+    } catch (error) {
+      console.error('Add comment error:', error);
+      res.status(500).json({ message: "Failed to add comment" });
+    }
+  });
+
+  // Get podcast categories
+  app.get("/api/podcast-categories", async (req, res) => {
+    try {
+      const categories = await db.select()
+        .from(podcastCategories)
+        .where(eq(podcastCategories.isActive, true))
+        .orderBy(asc(podcastCategories.name));
+
+      res.json({
+        success: true,
+        categories
+      });
+    } catch (error) {
+      console.error('Get categories error:', error);
+      res.status(500).json({ message: "Failed to fetch categories" });
+    }
+  });
+
+  // File upload endpoint for podcast audio
+  app.post("/api/podcasts/upload", isAuthenticated, async (req, res) => {
+    try {
+      const userId = (req as any).user?.claims?.sub;
+      
+      // This would integrate with object storage
+      // For now, return a mock response
+      res.json({
+        success: true,
+        message: "Upload functionality requires object storage integration",
+        uploadUrl: "/uploads/mock-audio-file.mp3",
+        fileId: Date.now().toString()
+      });
+    } catch (error) {
+      console.error('Upload error:', error);
+      res.status(500).json({ message: "Failed to upload file" });
+    }
+  });
+
+  // ================================
+  // PODCAST DATA SEEDING ENDPOINTS
+  // ================================
+
+  // Seed all podcast data from real RSS feeds and iTunes API
+  app.post("/api/podcasts/seed", isAuthenticated, async (req, res) => {
+    try {
+      const userId = (req as any).user?.claims?.sub;
+      
+      // Check if user is admin (for demo purposes, allow all authenticated users)
+      console.log('🌱 Starting podcast data seeding...');
+      
+      const { seedPodcastData } = await import("./seedPodcastData");
+      const result = await seedPodcastData();
+      
+      if (result.success) {
+        res.json({
+          success: true,
+          message: "Podcast data seeded successfully",
+          summary: result.summary
+        });
+      } else {
+        res.status(500).json({
+          success: false,
+          message: "Failed to seed podcast data",
+          error: result.error
+        });
+      }
+    } catch (error) {
+      console.error('Podcast seeding error:', error);
+      res.status(500).json({ message: "Failed to seed podcast data" });
+    }
+  });
+
+  // Update individual podcast from RSS feed
+  app.post("/api/podcasts/:id/refresh", isAuthenticated, async (req, res) => {
+    try {
+      const podcastId = parseInt(req.params.id);
+      
+      console.log(`🔄 Refreshing podcast ${podcastId} from RSS feed...`);
+      
+      const { updatePodcastFromRSS } = await import("./seedPodcastData");
+      const result = await updatePodcastFromRSS(podcastId);
+      
+      if (result.success) {
+        res.json({
+          success: true,
+          message: `Added ${result.episodesAdded} new episodes`,
+          episodesAdded: result.episodesAdded
+        });
+      } else {
+        res.status(500).json({
+          success: false,
+          message: "Failed to refresh podcast",
+          error: result.error
+        });
+      }
+    } catch (error) {
+      console.error('Podcast refresh error:', error);
+      res.status(500).json({ message: "Failed to refresh podcast" });
+    }
+  });
+
+  // Get podcast data seeding status
+  app.get("/api/podcasts/seed/status", async (req, res) => {
+    try {
+      const podcastCount = await db.select({ count: sql`count(*)` }).from(podcasts);
+      const episodeCount = await db.select({ count: sql`count(*)` }).from(podcastEpisodes);
+      const categoryCount = await db.select({ count: sql`count(*)` }).from(podcastCategories);
+      
+      const hasSeededData = podcastCount[0].count > 0;
+      
+      res.json({
+        success: true,
+        isSeeded: hasSeededData,
+        counts: {
+          podcasts: Number(podcastCount[0].count),
+          episodes: Number(episodeCount[0].count),
+          categories: Number(categoryCount[0].count)
+        },
+        message: hasSeededData ? 
+          "Podcast database contains real data" : 
+          "Podcast database is empty - run seeding to populate with real fashion podcasts"
+      });
+    } catch (error) {
+      console.error('Seed status error:', error);
+      res.status(500).json({ message: "Failed to get seed status" });
+    }
+  });
 
   // Get luxury marketplace API status - All 9 Product & Inventory APIs
   app.get("/api/luxury-marketplace/status", async (req, res) => {

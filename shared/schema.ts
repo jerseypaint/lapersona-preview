@@ -818,7 +818,7 @@ export const creatorChallenges = pgTable('creator_challenges', {
   participantCount: integer('participant_count').default(0),
   viewsCount: integer('views_count').default(0),
   isSponsored: boolean('is_sponsored').default(false),
-  sponsorBrandId: text('sponsor_brand_id').references(() => brands.id),
+  sponsorBrandId: integer('sponsor_brand_id').references(() => brands.id),
   createdAt: timestamp('created_at').defaultNow()
 });
 
@@ -1006,3 +1006,316 @@ export type BrandFollower = typeof brandFollowers.$inferSelect;
 export type InsertBrandFollower = z.infer<typeof insertBrandFollowerSchema>;
 export type ReservationNotification = typeof reservationNotifications.$inferSelect;
 export type InsertReservationNotification = z.infer<typeof insertReservationNotificationSchema>;
+
+// ================================
+// PODCAST PLATFORM SCHEMA
+// ================================
+
+// Podcast categories
+export const podcastCategories = pgTable("podcast_categories", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull().unique(),
+  slug: text("slug").notNull().unique(),
+  description: text("description"),
+  image: text("image"),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Main podcasts table
+export const podcasts = pgTable("podcasts", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  slug: text("slug").notNull().unique(),
+  host: text("host").notNull(),
+  coHosts: json("co_hosts").$type<string[]>().default([]),
+  description: text("description"),
+  categoryId: integer("category_id").notNull(),
+  coverImage: text("cover_image"),
+  bannerImage: text("banner_image"),
+  isVerified: boolean("is_verified").default(false),
+  isPremium: boolean("is_premium").default(false),
+  isActive: boolean("is_active").default(true),
+  episodeCount: integer("episode_count").default(0),
+  subscribers: integer("subscribers").default(0),
+  totalListens: integer("total_listens").default(0),
+  rating: decimal("rating", { precision: 3, scale: 2 }).default("0"),
+  ratingCount: integer("rating_count").default(0),
+  language: text("language").default("en"),
+  country: text("country").default("US"),
+  updateFrequency: text("update_frequency").default("Weekly"), // Daily, Weekly, Biweekly, Monthly, Irregular
+  website: text("website"),
+  socialMedia: json("social_media").$type<{
+    instagram?: string;
+    twitter?: string;
+    youtube?: string;
+    spotify?: string;
+    apple?: string;
+  }>().default({}),
+  tags: json("tags").$type<string[]>().default([]),
+  network: text("network"),
+  sponsors: json("sponsors").$type<string[]>().default([]),
+  achievements: json("achievements").$type<string[]>().default([]),
+  specialFeatures: json("special_features").$type<string[]>().default([]),
+  monetization: json("monetization").$type<{
+    totalRevenue?: number;
+    subscribers?: number;
+    premiumSubscribers?: number;
+    adRevenue?: number;
+    sponsorshipDeals?: number;
+  }>().default({}),
+  artworkData: json("artwork_data").$type<{
+    imageResolutionStatus?: 'unverified' | 'verified' | 'failed' | 'processing';
+    imageSource?: 'itunes' | 'rss' | 'manual' | 'fallback';
+    sourceId?: string;
+    rssUrl?: string;
+    lastVerifiedAt?: string;
+    canonicalImageUrl?: string;
+    confidenceScore?: number;
+    backupImageUrls?: string[];
+    originalImageUrl?: string;
+  }>(),
+  rssUrl: text("rss_url"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+  lastEpisodeDate: timestamp("last_episode_date"),
+  createdBy: varchar("created_by"), // User ID who uploaded/created
+});
+
+// Podcast episodes
+export const podcastEpisodes = pgTable("podcast_episodes", {
+  id: serial("id").primaryKey(),
+  podcastId: integer("podcast_id").notNull(),
+  title: text("title").notNull(),
+  slug: text("slug").notNull(),
+  description: text("description"),
+  guest: text("guest"),
+  duration: text("duration"), // Format: "HH:MM:SS"
+  durationSeconds: integer("duration_seconds"), // For calculations
+  releaseDate: timestamp("release_date").defaultNow(),
+  audioUrl: text("audio_url").notNull(),
+  transcript: text("transcript"),
+  coverImage: text("cover_image"),
+  listens: integer("listens").default(0),
+  likes: integer("likes").default(0),
+  comments: integer("comments").default(0),
+  shares: integer("shares").default(0),
+  saves: integer("saves").default(0),
+  rating: decimal("rating", { precision: 3, scale: 2 }).default("0"),
+  ratingCount: integer("rating_count").default(0),
+  isExclusive: boolean("is_exclusive").default(false),
+  isPremium: boolean("is_premium").default(false),
+  isLive: boolean("is_live").default(false),
+  isActive: boolean("is_active").default(true),
+  ageRating: text("age_rating").default("G"), // G, PG, PG-13, R
+  language: text("language").default("en"),
+  subtitles: json("subtitles").$type<string[]>().default([]),
+  quality: text("quality").default("Standard"), // Standard, High, Lossless
+  seasonNumber: integer("season_number"),
+  episodeNumber: integer("episode_number"),
+  seriesId: text("series_id"),
+  chapters: json("chapters").$type<Array<{
+    title: string;
+    timestamp: string;
+    description: string;
+  }>>().default([]),
+  engagement: json("engagement").$type<{
+    averageListenTime?: number;
+    completionRate?: number;
+    retentionRate?: number;
+    engagementScore?: number;
+  }>().default({}),
+  monetization: json("monetization").$type<{
+    revenue?: number;
+    sponsoredBy?: string[];
+    advertisers?: string[];
+    affiliateLinks?: string[];
+  }>().default({}),
+  analytics: json("analytics").$type<{
+    demographics?: {
+      ageGroups?: Record<string, number>;
+      genderSplit?: Record<string, number>;
+      topCountries?: Record<string, number>;
+    };
+    listenHistory?: Array<{
+      date: string;
+      listens: number;
+      listenTime: number;
+    }>;
+  }>().default({}),
+  fashionItems: json("fashion_items").$type<Array<{
+    brand: string;
+    item: string;
+    price?: number;
+    link?: string;
+    timestamp: string;
+  }>>().default([]),
+  relatedEpisodes: json("related_episodes").$type<string[]>().default([]),
+  playlistIds: json("playlist_ids").$type<string[]>().default([]),
+  aiGeneratedSummary: text("ai_generated_summary"),
+  tags: json("tags").$type<string[]>().default([]),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+  uploadedBy: varchar("uploaded_by"), // User ID who uploaded
+});
+
+// Podcast playlists
+export const podcastPlaylists = pgTable("podcast_playlists", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description"),
+  creatorId: varchar("creator_id").notNull(),
+  episodeIds: json("episode_ids").$type<number[]>().default([]),
+  episodeCount: integer("episode_count").default(0),
+  totalDuration: text("total_duration").default("00:00:00"),
+  privacy: text("privacy").default("public"), // public, unlisted, private
+  categoryId: integer("category_id"),
+  tags: json("tags").$type<string[]>().default([]),
+  coverImage: text("cover_image"),
+  listens: integer("listens").default(0),
+  likes: integer("likes").default(0),
+  saves: integer("saves").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// User interactions with episodes
+export const podcastLikes = pgTable("podcast_likes", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  episodeId: integer("episode_id").notNull(),
+  likedAt: timestamp("liked_at").defaultNow(),
+});
+
+export const podcastSaves = pgTable("podcast_saves", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  episodeId: integer("episode_id").notNull(),
+  savedAt: timestamp("saved_at").defaultNow(),
+});
+
+export const podcastComments = pgTable("podcast_comments", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  episodeId: integer("episode_id").notNull(),
+  content: text("content").notNull(),
+  parentCommentId: integer("parent_comment_id"), // For replies
+  likes: integer("likes").default(0),
+  replies: integer("replies").default(0),
+  isEdited: boolean("is_edited").default(false),
+  isHidden: boolean("is_hidden").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const podcastListens = pgTable("podcast_listens", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  episodeId: integer("episode_id").notNull(),
+  podcastId: integer("podcast_id").notNull(),
+  listenDate: timestamp("listen_date").defaultNow(),
+  duration: integer("duration_seconds"), // How long they listened in seconds
+  completed: boolean("completed").default(false),
+  progress: decimal("progress", { precision: 5, scale: 2 }).default("0"), // Percentage 0-100
+  deviceType: text("device_type"), // mobile, desktop, tablet
+  platform: text("platform"), // web, ios, android
+  location: text("location"), // Country/region
+});
+
+// Live podcast shows
+export const liveShows = pgTable("live_shows", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description"),
+  hostId: varchar("host_id").notNull(),
+  podcastId: integer("podcast_id"),
+  coverImage: text("cover_image"),
+  streamUrl: text("stream_url"),
+  startTime: timestamp("start_time").notNull(),
+  endTime: timestamp("end_time"),
+  scheduledEnd: timestamp("scheduled_end"),
+  listeners: integer("listeners").default(0),
+  maxListeners: integer("max_listeners").default(0),
+  categoryId: integer("category_id"),
+  tags: json("tags").$type<string[]>().default([]),
+  isPremium: boolean("is_premium").default(false),
+  hasChat: boolean("has_chat").default(true),
+  language: text("language").default("en"),
+  guestList: json("guest_list").$type<string[]>().default([]),
+  status: text("status").default("scheduled"), // scheduled, live, ended, cancelled
+  recording: text("recording_url"), // URL to recorded version
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Podcast subscriptions
+export const podcastSubscriptions = pgTable("podcast_subscriptions", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  podcastId: integer("podcast_id").notNull(),
+  subscribedAt: timestamp("subscribed_at").defaultNow(),
+  notificationsEnabled: boolean("notifications_enabled").default(true),
+  autoDownload: boolean("auto_download").default(false),
+});
+
+// Podcast uploads tracking
+export const podcastUploads = pgTable("podcast_uploads", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  podcastId: integer("podcast_id"),
+  episodeId: integer("episode_id"),
+  fileName: text("file_name").notNull(),
+  originalFileName: text("original_file_name").notNull(),
+  fileSize: integer("file_size"), // In bytes
+  mimeType: text("mime_type"),
+  uploadStatus: text("upload_status").default("uploading"), // uploading, processing, completed, failed
+  uploadProgress: decimal("upload_progress", { precision: 5, scale: 2 }).default("0"), // 0-100
+  storageUrl: text("storage_url"),
+  duration: integer("duration_seconds"),
+  processingLogs: json("processing_logs").$type<string[]>().default([]),
+  metadata: json("metadata").$type<{
+    bitrate?: string;
+    sampleRate?: string;
+    channels?: number;
+    format?: string;
+  }>(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Insert schemas for podcast tables
+export const insertPodcastCategorySchema = createInsertSchema(podcastCategories).omit({ id: true, createdAt: true });
+export const insertPodcastSchema = createInsertSchema(podcasts).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertPodcastEpisodeSchema = createInsertSchema(podcastEpisodes).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertPodcastPlaylistSchema = createInsertSchema(podcastPlaylists).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertPodcastLikeSchema = createInsertSchema(podcastLikes).omit({ id: true, likedAt: true });
+export const insertPodcastSaveSchema = createInsertSchema(podcastSaves).omit({ id: true, savedAt: true });
+export const insertPodcastCommentSchema = createInsertSchema(podcastComments).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertPodcastListenSchema = createInsertSchema(podcastListens).omit({ id: true, listenDate: true });
+export const insertLiveShowSchema = createInsertSchema(liveShows).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertPodcastSubscriptionSchema = createInsertSchema(podcastSubscriptions).omit({ id: true, subscribedAt: true });
+export const insertPodcastUploadSchema = createInsertSchema(podcastUploads).omit({ id: true, createdAt: true, updatedAt: true });
+
+// Types for podcast tables
+export type PodcastCategory = typeof podcastCategories.$inferSelect;
+export type InsertPodcastCategory = z.infer<typeof insertPodcastCategorySchema>;
+export type Podcast = typeof podcasts.$inferSelect;
+export type InsertPodcast = z.infer<typeof insertPodcastSchema>;
+export type PodcastEpisode = typeof podcastEpisodes.$inferSelect;
+export type InsertPodcastEpisode = z.infer<typeof insertPodcastEpisodeSchema>;
+export type PodcastPlaylist = typeof podcastPlaylists.$inferSelect;
+export type InsertPodcastPlaylist = z.infer<typeof insertPodcastPlaylistSchema>;
+export type PodcastLike = typeof podcastLikes.$inferSelect;
+export type InsertPodcastLike = z.infer<typeof insertPodcastLikeSchema>;
+export type PodcastSave = typeof podcastSaves.$inferSelect;
+export type InsertPodcastSave = z.infer<typeof insertPodcastSaveSchema>;
+export type PodcastComment = typeof podcastComments.$inferSelect;
+export type InsertPodcastComment = z.infer<typeof insertPodcastCommentSchema>;
+export type PodcastListen = typeof podcastListens.$inferSelect;
+export type InsertPodcastListen = z.infer<typeof insertPodcastListenSchema>;
+export type LiveShow = typeof liveShows.$inferSelect;
+export type InsertLiveShow = z.infer<typeof insertLiveShowSchema>;
+export type PodcastSubscription = typeof podcastSubscriptions.$inferSelect;
+export type InsertPodcastSubscription = z.infer<typeof insertPodcastSubscriptionSchema>;
+export type PodcastUpload = typeof podcastUploads.$inferSelect;
+export type InsertPodcastUpload = z.infer<typeof insertPodcastUploadSchema>;
