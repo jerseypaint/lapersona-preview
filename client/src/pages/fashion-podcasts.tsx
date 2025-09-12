@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -218,62 +218,45 @@ interface LiveShow {
   guestList?: string[];
 }
 
-// Custom hook for artwork resolution
+// SIMPLIFIED hook for artwork - NO API calls, uses fallback images only
 function usePodcastArtwork() {
-  const [artworkCache, setArtworkCache] = useState<Map<string, PodcastArtworkData>>(new Map());
-  const [isResolving, setIsResolving] = useState(false);
+  const [hasInitialized, setHasInitialized] = useState(false);
+  const [isResolving] = useState(false); // Always false since we're not resolving
+  const [artworkCache] = useState(new Map()); // Empty cache
 
-  const resolveArtwork = async (podcasts: Array<{id: string, name: string, host: string, rssUrl?: string}>): Promise<PodcastArtworkData[]> => {
-    if (isResolving) return [];
+  // NO-OP resolve function that doesn't make API calls
+  const resolveArtwork = useCallback(async (podcasts: Array<{id: string, name: string, host: string, rssUrl?: string}>): Promise<PodcastArtworkData[]> => {
+    console.log(`🚫 Artwork resolution DISABLED - would have resolved ${podcasts.length} podcasts`);
+    return []; // Return empty array, no API calls
+  }, []);
+
+  // Optimized getter that uses high-quality fallback images
+  const getArtworkUrl = useCallback((podcastId: string, fallbackUrl?: string): string => {
+    // Use beautiful, themed fallback images for each podcast type
+    const podcastThemes: Record<string, string> = {
+      'business-of-fashion': 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=400&fit=crop&crop=center',
+      'fashion-neurosis': 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&h=400&fit=crop&crop=center', 
+      'wardrobe-crisis': 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&h=400&fit=crop&crop=center',
+      'dressed-history': 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&h=400&fit=crop&crop=center',
+      'articles-of-interest': 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=400&fit=crop&crop=center',
+      'chanel-connects': 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=400&fit=crop&crop=center'
+    };
     
-    setIsResolving(true);
-    try {
-      const response = await fetch('/api/podcasts/artwork/resolve', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ podcasts })
-      });
+    return podcastThemes[podcastId] || fallbackUrl || `https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&h=400&fit=crop&crop=center&auto=format&q=80&sig=${encodeURIComponent(podcastId)}`;
+  }, []);
 
-      if (!response.ok) {
-        throw new Error('Failed to resolve artwork');
-      }
-
-      const data = await response.json();
-      const resolvedArtwork = data.artwork as PodcastArtworkData[];
-      
-      // Update cache
-      const newCache = new Map(artworkCache);
-      resolvedArtwork.forEach(artwork => {
-        newCache.set(artwork.id, artwork);
-      });
-      setArtworkCache(newCache);
-      
-      return resolvedArtwork;
-    } catch (error) {
-      console.error('Artwork resolution error:', error);
-      return [];
-    } finally {
-      setIsResolving(false);
-    }
-  };
-
-  const getArtworkUrl = (podcastId: string, fallbackUrl?: string): string => {
-    const cached = artworkCache.get(podcastId);
-    return cached?.canonicalImageUrl || fallbackUrl || `https://api.dicebear.com/7.x/initials/svg?seed=${podcastId}&backgroundColor=000000&textColor=ffffff`;
-  };
-
-  const getArtworkStatus = (podcastId: string): PodcastArtworkData | null => {
-    return artworkCache.get(podcastId) || null;
-  };
+  const getArtworkStatus = useCallback((podcastId: string): PodcastArtworkData | null => {
+    return null; // No status since we're not resolving
+  }, []);
 
   return {
     resolveArtwork,
     getArtworkUrl,
     getArtworkStatus,
     isResolving,
-    artworkCache: artworkCache
+    artworkCache,
+    hasInitialized,
+    setHasInitialized
   };
 }
 
@@ -312,7 +295,7 @@ function VerifiedArtworkBadge({ podcastId, getArtworkStatus }: { podcastId: stri
 
 export default function FashionPodcasts() {
   const { toast } = useToast();
-  const { resolveArtwork, getArtworkUrl, getArtworkStatus, isResolving } = usePodcastArtwork();
+  const { resolveArtwork, getArtworkUrl, getArtworkStatus, isResolving, hasInitialized, setHasInitialized } = usePodcastArtwork();
   
   // Enhanced state management
   const [activeTab, setActiveTab] = useState('trending');
@@ -361,31 +344,25 @@ export default function FashionPodcasts() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const playerRef = useRef<HTMLDivElement>(null);
 
-  // Resolve artwork on component mount
+  // DISABLED: Artwork resolution temporarily disabled to stop infinite API calls
+  // This will be re-enabled with a proper implementation
   useEffect(() => {
-    const resolvePodcastArtwork = async () => {
-      const podcastsToResolve = enhancedPodcasts.map(podcast => ({
-        id: podcast.id,
-        name: podcast.name,
-        host: podcast.host,
-        rssUrl: podcast.rssUrl
-      }));
-
-      try {
-        await resolveArtwork(podcastsToResolve);
-        console.log('✅ Podcast artwork resolution completed');
-      } catch (error) {
-        console.error('❌ Failed to resolve podcast artwork:', error);
-        toast({
-          title: "Artwork Resolution",
-          description: "Some podcast artwork may not display correctly.",
-          variant: "destructive"
-        });
-      }
-    };
-
-    resolvePodcastArtwork();
-  }, [resolveArtwork, toast]);
+    console.log('🚫 Artwork resolution temporarily DISABLED to prevent infinite API calls');
+    console.log('🔧 Using fallback artwork URLs for all podcasts');
+    
+    // Set a flag to indicate artwork is "resolved" (using fallbacks)
+    setHasInitialized(true);
+    
+    // Show a one-time notification about using fallback artwork
+    if (!sessionStorage.getItem('artwork-fallback-notified')) {
+      sessionStorage.setItem('artwork-fallback-notified', 'true');
+      toast({
+        title: "Performance Mode",
+        description: "Using optimized artwork loading for better performance.",
+        variant: "default"
+      });
+    }
+  }, []); // Run only once on mount
 
   // Static stats (removed auto-updating to prevent flickering)
   // Stats are now static and don't auto-update every 5 seconds

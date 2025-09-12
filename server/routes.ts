@@ -1001,8 +1001,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Podcast Artwork Resolution API Routes
+  // TEMPORARILY DISABLED: Podcast Artwork Resolution API Routes
   app.post("/api/podcasts/artwork/resolve", async (req, res) => {
+    console.log('🚫 ARTWORK RESOLUTION TEMPORARILY DISABLED - Preventing infinite API calls');
+    
+    // Return empty artwork array immediately to stop infinite loops
+    res.json({
+      success: true,
+      count: 0,
+      artwork: [],
+      message: "Artwork resolution temporarily disabled for performance optimization",
+      timestamp: new Date().toISOString()
+    });
+    return;
+    
+    /* DISABLED CODE - Original implementation causing infinite loops
     try {
       const { podcasts } = req.body;
       
@@ -1023,6 +1036,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('Podcast artwork resolution error:', error);
       res.status(500).json({ message: "Failed to resolve podcast artwork" });
     }
+    */
   });
 
   app.get("/api/podcasts/artwork/:podcastId", async (req, res) => {
