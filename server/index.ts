@@ -1,7 +1,6 @@
 import * as Sentry from "@sentry/node";
 import express, { type Request, Response, NextFunction } from "express";
 import compression from "compression";
-import session from "express-session";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { seedFashionData } from "./seedFashionData";
@@ -80,22 +79,11 @@ if (process.env.SENTRY_DSN && Sentry.Handlers) {
   }
 }
 
-// CRITICAL: Body parsing MUST come before password protection
+// Body parsing middleware
 app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' })); // Changed to extended: true
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// Session setup - MUST be early for password protection
-app.use(session({
-  secret: process.env.SESSION_SECRET || "fashion-app-secret-key",
-  resave: false,
-  saveUninitialized: false,
-  cookie: { secure: false, maxAge: 24 * 60 * 60 * 1000 } // 24 hours
-}));
-
-// Password protection setup - MUST be before ALL other middleware
-const SITE_PASSWORD = process.env.SITE_PASSWORD || "fashion2024";
-
-// Configure comprehensive security middleware AFTER password protection
+// Configure comprehensive security middleware
 // This includes Helmet, CSP, CORS, HSTS, input sanitization, and more  
 configureSecurity(app);
 
@@ -107,157 +95,6 @@ app.use(performanceMonitor.middleware());
 
 // Request timeout handling
 app.use(timeoutManager.timeoutMiddleware(30000));
-
-// Password authentication endpoint - BEFORE other middleware
-app.post('/password-auth', (req: any, res) => {
-  console.log('🔐 Password auth attempt:', { 
-    body: req.body, 
-    password: req.body?.password, 
-    expected: SITE_PASSWORD,
-    headers: req.headers 
-  });
-  
-  const { password } = req.body;
-  if (password === SITE_PASSWORD) {
-    req.session.authenticated = true;
-    console.log('✅ Password authentication successful');
-    res.redirect('/');
-  } else {
-    console.log('❌ Password authentication failed:', { provided: password, expected: SITE_PASSWORD });
-    const errorPage = generatePasswordPage('Invalid password. Please try again.');
-    res.status(401).send(errorPage);
-  }
-});
-
-// Function to generate password page with optional error message
-function generatePasswordPage(errorMessage = '') {
-  return `
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Access Protected - Fashion App</title>
-      <style>
-        body {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-          background: linear-gradient(135deg, #000000 0%, #333333 100%);
-          margin: 0;
-          padding: 0;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          min-height: 100vh;
-          color: white;
-        }
-        .container {
-          background: white;
-          color: black;
-          padding: 3rem;
-          border-radius: 0;
-          border: 3px solid black;
-          box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-          width: 100%;
-          max-width: 400px;
-          text-align: center;
-        }
-        h1 {
-          margin: 0 0 1rem 0;
-          font-size: 1.75rem;
-          font-weight: 700;
-          color: black;
-        }
-        p {
-          margin: 0 0 2rem 0;
-          color: #666;
-          line-height: 1.5;
-        }
-        .input-group {
-          margin-bottom: 1.5rem;
-          text-align: left;
-        }
-        label {
-          display: block;
-          margin-bottom: 0.5rem;
-          font-weight: 600;
-          color: black;
-        }
-        input[type="password"] {
-          width: 100%;
-          padding: 0.75rem;
-          border: 2px solid black;
-          border-radius: 0;
-          font-size: 1rem;
-          box-sizing: border-box;
-        }
-        input[type="password"]:focus {
-          outline: none;
-          border-color: #666;
-        }
-        button {
-          width: 100%;
-          background: black;
-          color: white;
-          border: none;
-          padding: 0.75rem;
-          font-size: 1rem;
-          font-weight: 600;
-          cursor: pointer;
-          border-radius: 0;
-          transition: background-color 0.2s;
-        }
-        button:hover {
-          background: #333;
-        }
-        .error {
-          color: #dc2626;
-          margin-top: 0.5rem;
-          font-size: 0.875rem;
-          display: none;
-        }
-      </style>
-    </head>
-    <body>
-      <div class="container">
-        <h1>🔒 Protected Access</h1>
-        <p>This fashion application is password protected. Please enter the access code to continue.</p>
-        
-        <form method="POST" action="/password-auth">
-          <div class="input-group">
-            <label for="password">Access Code</label>
-            <input type="password" id="password" name="password" placeholder="Enter password" required autofocus>
-          </div>
-          <button type="submit">
-            Access Application
-          </button>
-          ${errorMessage ? `<div class="error" style="display: block;">${errorMessage}</div>` : ''}
-        </form>
-      </div>
-    </body>
-    </html>
-  `;
-}
-
-// Password protection middleware
-app.use((req: any, res, next) => {
-  // Allow access to password auth endpoint and static assets
-  if (req.path === '/password-auth' || req.path.startsWith('/attached_assets')) {
-    return next();
-  }
-  
-  // Check if user is authenticated
-  if (req.session?.authenticated === true) {
-    return next();
-  }
-  
-  // Serve password protection page for all other requests
-  if (req.path.startsWith('/api')) {
-    return res.status(401).json({ message: 'Authentication required' });
-  }
-  
-  // Serve password entry form
-  res.send(generatePasswordPage());
-});
 
 // Serve attached assets with proper MIME types
 app.use('/attached_assets', express.static(path.join(process.cwd(), 'attached_assets'), {
