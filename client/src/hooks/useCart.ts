@@ -37,6 +37,7 @@ export function useCart() {
         productId: product.productId,
         quantity: product.quantity || 1,
         product: {
+          id: product.productId,
           name: product.name,
           brand: product.brand,
           price: product.price,

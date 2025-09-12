@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { 
-  Heart, ExternalLink, ShoppingBag, X
+  Heart, ExternalLink, ShoppingBag, X, Search
 } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -62,6 +62,9 @@ export default function Shop() {
   const [reservedItems, setReservedItems] = useState<Set<string>>(new Set());
   const [followedBrands, setFollowedBrands] = useState<Set<string>>(new Set());
   const [showPreOrderSection, setShowPreOrderSection] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [displayLimit, setDisplayLimit] = useState(20);
   const { toast } = useToast();
   
   // Use cart and wishlist hooks
@@ -69,18 +72,22 @@ export default function Shop() {
   const { toggleWishlist, isInWishlist, isToggling } = useWishlist();
 
   // Fetch products from API
-  const { data: products = [], isLoading } = useQuery<Product[]>({
+  const { data: allProducts = [], isLoading } = useQuery<Product[]>({
     queryKey: ['/api/shop/products', { 
       category: selectedCategory, 
       brand: selectedBrand,
       size: selectedSize,
       color: selectedColor,
       priceRange,
-      sortBy 
+      sortBy,
+      searchQuery 
     }],
     queryFn: async () => {
       const params = new URLSearchParams({ sortBy });
       
+      if (searchQuery) {
+        params.append('searchQuery', searchQuery);
+      }
       if (selectedCategory !== "all" && selectedCategory) {
         params.append('categoryNames', selectedCategory);
       }
@@ -92,6 +99,7 @@ export default function Shop() {
         params.append('minPrice', min);
         if (max) params.append('maxPrice', max);
       }
+      // Note: Size and color filters not yet implemented in backend
       
       const response = await fetch(`/api/shop/products?${params}`);
       if (!response.ok) throw new Error('Failed to fetch products');
@@ -99,14 +107,17 @@ export default function Shop() {
     }
   });
 
+  // Paginate products for display
+  const products = allProducts.slice(0, displayLimit);
+
   // Handler for adding to cart
   const handleAddToCart = (product: Product) => {
     addToCart({
-      productId: product.id,
+      productId: product.id.toString(),
       name: product.name,
       brand: product.brand,
       price: product.lowestPrice,
-      image: product.images[0],
+      image: product.images[0] || '',
       quantity: 1
     });
   };
@@ -217,6 +228,24 @@ export default function Shop() {
       <div className="border-b">
         <div className="container mx-auto px-4 py-6">
           <h1 className="text-2xl font-normal mb-6">Designer Clothing for Women</h1>
+          
+          {/* Search Bar */}
+          <div className="mb-4">
+            <div className="relative max-w-md">
+              <input
+                type="text"
+                placeholder="Search products..."
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setDisplayLimit(20); // Reset pagination on new search
+                }}
+                className="w-full px-4 py-2 pl-10 pr-4 text-sm border rounded-lg focus:outline-none focus:ring-2 focus:ring-black"
+                data-testid="search-input"
+              />
+              <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+            </div>
+          </div>
           
           {/* Filters Row */}
           <div className="flex items-center justify-between mb-4">
@@ -555,7 +584,7 @@ export default function Shop() {
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        toggleWishlist(product.id);
+                        toggleWishlist(product.id.toString());
                       }}
                       disabled={isToggling}
                       className="absolute top-2 right-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -609,6 +638,20 @@ export default function Shop() {
                 </div>
               );
             })}
+          </div>
+        )}
+        
+        {/* Load More Button */}
+        {!isLoading && allProducts.length > displayLimit && (
+          <div className="flex justify-center py-8">
+            <Button
+              variant="outline"
+              onClick={() => setDisplayLimit(prev => prev + 20)}
+              className="min-w-[200px]"
+              data-testid="load-more-button"
+            >
+              Load More Products ({displayLimit} of {allProducts.length})
+            </Button>
           </div>
         )}
       </div>
@@ -702,25 +745,25 @@ export default function Shop() {
                     variant="outline" 
                     className="flex-1"
                     onClick={() => {
-                      toggleWishlist(selectedProduct.id);
+                      toggleWishlist(selectedProduct.id.toString());
                     }}
                     disabled={isToggling}
                     data-testid={`modal-wishlist-toggle-${selectedProduct?.id}`}
                   >
-                    <Heart className={cn("w-4 h-4 mr-2", isInWishlist(selectedProduct?.id) && "fill-current")} />
-                    {isInWishlist(selectedProduct?.id) ? "Remove from Wishlist" : "Save to Wishlist"}
+                    <Heart className={cn("w-4 h-4 mr-2", isInWishlist(selectedProduct?.id.toString()) && "fill-current")} />
+                    {isInWishlist(selectedProduct?.id.toString()) ? "Remove from Wishlist" : "Save to Wishlist"}
                   </Button>
                   <Button 
                     className="flex-1 bg-black text-white hover:bg-gray-800"
                     onClick={() => {
-                      const lowestRetailer = selectedProduct.retailers.sort((a, b) => a.price - b.price)[0];
-                      if (lowestRetailer) {
-                        window.open(lowestRetailer.link, '_blank');
-                      }
+                      handleAddToCart(selectedProduct);
+                      setShowProductModal(false);
                     }}
+                    disabled={isAddingToCart}
+                    data-testid={`modal-add-to-cart-${selectedProduct?.id}`}
                   >
                     <ShoppingBag className="w-4 h-4 mr-2" />
-                    Shop at Best Price
+                    {isAddingToCart ? "Adding..." : "Add to Cart"}
                   </Button>
                 </div>
               </div>
