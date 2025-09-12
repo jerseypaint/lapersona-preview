@@ -510,14 +510,12 @@ export default function SocialFeed() {
   };
 
   const handleShopLookDetails = (outfit: any) => {
-    console.log("Previous modal state:", shopLookDetailsOpen);
     
     // Set all states
     setSelectedOutfit(outfit);
     setShopLookDetailsOpen(true);
     setShopLookDetailsStep(1);
     
-    console.log("New modal state should be: TRUE");
     
     // Show confirmation toast
     toast({
@@ -528,7 +526,6 @@ export default function SocialFeed() {
     
     // Additional confirmation
     setTimeout(() => {
-      console.log("Checking modal state after 100ms:", shopLookDetailsOpen);
     }, 100);
   };
 
@@ -1171,7 +1168,6 @@ export default function SocialFeed() {
                             variant="secondary" 
                             className="text-white bg-blue-600 border-4 border-green-400 hover:bg-blue-700 font-bold shadow-xl animate-pulse"
                             onClick={() => {
-                              console.log("🎬 JOIN STREAM DETAILS: Opening comprehensive stream participation intelligence system...");
                               setIsJoinStreamDetailsModalOpen(true);
                               setJoinStreamDetailsStep(1);
                               toast({
@@ -1201,7 +1197,6 @@ export default function SocialFeed() {
                             size="sm" 
                             className="text-white bg-red-600 border-4 border-orange-400 hover:bg-red-700 font-bold shadow-xl animate-pulse"
                             onClick={() => {
-                              console.log("🔴 JOIN NOW DETAILS: Opening live stream participation intelligence system...");
                               setIsJoinNowDetailsModalOpen(true);
                               setJoinNowDetailsStep(1);
                               toast({
@@ -1266,7 +1261,6 @@ export default function SocialFeed() {
                           size="sm" 
                           className="text-white bg-purple-600 border-4 border-pink-400 hover:bg-purple-700 font-bold shadow-xl animate-pulse"
                           onClick={() => {
-                            console.log("🎪 JOIN EVENT DETAILS: Opening comprehensive virtual event participation intelligence system...");
                             setIsJoinEventDetailsModalOpen(true);
                             setJoinEventDetailsStep(1);
                             toast({
@@ -1329,7 +1323,6 @@ export default function SocialFeed() {
                       <Button 
                         className="w-full text-white bg-emerald-600 border-4 border-teal-400 hover:bg-emerald-700 font-bold shadow-xl animate-pulse"
                         onClick={() => {
-                          console.log("🤝 APPLY NOW DETAILS: Opening comprehensive brand collaboration application intelligence system...");
                           setIsApplyNowDetailsModalOpen(true);
                           setApplyNowDetailsStep(1);
                           toast({

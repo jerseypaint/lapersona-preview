@@ -989,7 +989,6 @@ export default function FashionConfessions() {
                             className="text-white bg-rose-600 border-4 border-amber-400 hover:bg-rose-700 font-bold shadow-xl animate-pulse"
                             size="sm"
                             onClick={() => {
-                              console.log("📖 READ STORY DETAILS: Opening comprehensive confession intelligence system...");
                               setSelectedConfessionForDetails(confession);
                               setIsReadStoryDetailsModalOpen(true);
                               setReadStoryDetailsStep(1);
@@ -1044,7 +1043,6 @@ export default function FashionConfessions() {
                           <Button 
                             className="text-white bg-green-600 border-4 border-blue-400 hover:bg-green-700 font-bold shadow-xl animate-pulse"
                             onClick={() => {
-                              console.log("🏥 BOOK SESSION DETAILS: Opening comprehensive therapy & support intelligence system...");
                               setSelectedResourceForDetails(resource);
                               setIsBookSessionDetailsModalOpen(true);
                               setBookSessionDetailsStep(1);

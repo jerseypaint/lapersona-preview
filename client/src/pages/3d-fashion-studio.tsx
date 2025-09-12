@@ -555,9 +555,12 @@ export default function ThreeDFashionStudio() {
               <div 
                 className="px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center"
                 onClick={(e) => {
-                  console.log("Collaboration button clicked!");
                   e.preventDefault();
                   setShowCollaborationDetails(!showCollaborationDetails);
+                  toast({
+                    title: "Collaboration Mode",
+                    description: showCollaborationDetails ? "Closing collaboration panel" : "Opening collaboration studio",
+                  });
                 }}
               >
                 <Users className="h-4 w-4 mr-2" />
@@ -783,7 +786,6 @@ export default function ThreeDFashionStudio() {
                 <div 
                   className="flex items-center space-x-2 cursor-pointer hover:bg-white/5 rounded-lg p-1 transition-colors"
                   onClick={(e) => {
-                    console.log("Viewport controls clicked!");
                     e.preventDefault();
                     setShowViewportControlsDetails(!showViewportControlsDetails);
                   }}
@@ -800,7 +802,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="px-2 py-1 border border-white/20 rounded text-xs cursor-pointer hover:bg-white/10"
                     onClick={(e) => {
-                      console.log("Camera render button clicked!");
                       e.stopPropagation();
                       setShowCameraRenderDetails(!showCameraRenderDetails);
                     }}
@@ -810,7 +811,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="px-2 py-1 border border-white/20 rounded text-xs cursor-pointer hover:bg-white/10"
                     onClick={(e) => {
-                      console.log("Virtual try-on button clicked!");
                       e.stopPropagation();
                       setShowVirtualTryOnDetails(!showVirtualTryOnDetails);
                     }}
@@ -1130,18 +1130,14 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center"
                     onMouseDown={(e) => {
-                      console.log("Generate Designs button clicked!");
-                      console.log("Current showDesignOptions state:", showDesignOptions);
                       e.preventDefault();
                       setShowDesignOptions(!showDesignOptions);
-                      console.log("Setting showDesignOptions to:", !showDesignOptions);
                     }}
                     role="button"
                     tabIndex={0}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        console.log("Generate Designs keyboard activated!");
                         setShowDesignOptions(!showDesignOptions);
                       }
                     }}
@@ -1171,7 +1167,6 @@ export default function ThreeDFashionStudio() {
                         <div 
                           className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
                           onClick={(e) => {
-                            console.log("Seasonal Collections clicked!");
                             e.preventDefault();
                             setSelectedDesignCategory(selectedDesignCategory === 'seasonal' ? null : 'seasonal');
                           }}
@@ -1182,7 +1177,6 @@ export default function ThreeDFashionStudio() {
                         <div 
                           className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
                           onClick={(e) => {
-                            console.log("Capsule Wardrobes clicked!");
                             e.preventDefault();
                             setSelectedDesignCategory(selectedDesignCategory === 'capsule' ? null : 'capsule');
                           }}
@@ -1193,7 +1187,6 @@ export default function ThreeDFashionStudio() {
                         <div 
                           className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
                           onClick={(e) => {
-                            console.log("Sustainable Fashion clicked!");
                             e.preventDefault();
                             setSelectedDesignCategory(selectedDesignCategory === 'sustainable' ? null : 'sustainable');
                           }}
@@ -1204,7 +1197,6 @@ export default function ThreeDFashionStudio() {
                         <div 
                           className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
                           onClick={(e) => {
-                            console.log("Luxury Accessories clicked!");
                             e.preventDefault();
                             setSelectedDesignCategory(selectedDesignCategory === 'luxury' ? null : 'luxury');
                           }}
@@ -1215,7 +1207,6 @@ export default function ThreeDFashionStudio() {
                         <div 
                           className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
                           onClick={(e) => {
-                            console.log("Streetwear Concepts clicked!");
                             e.preventDefault();
                             setSelectedDesignCategory(selectedDesignCategory === 'streetwear' ? null : 'streetwear');
                           }}
@@ -1226,7 +1217,6 @@ export default function ThreeDFashionStudio() {
                         <div 
                           className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
                           onClick={(e) => {
-                            console.log("Formal Wear clicked!");
                             e.preventDefault();
                             setSelectedDesignCategory(selectedDesignCategory === 'formal' ? null : 'formal');
                           }}
@@ -1237,7 +1227,6 @@ export default function ThreeDFashionStudio() {
                         <div 
                           className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
                           onClick={(e) => {
-                            console.log("Activewear clicked!");
                             e.preventDefault();
                             setSelectedDesignCategory(selectedDesignCategory === 'activewear' ? null : 'activewear');
                           }}
@@ -1248,7 +1237,6 @@ export default function ThreeDFashionStudio() {
                         <div 
                           className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
                           onClick={(e) => {
-                            console.log("Custom Couture clicked!");
                             e.preventDefault();
                             setSelectedDesignCategory(selectedDesignCategory === 'couture' ? null : 'couture');
                           }}
@@ -1259,7 +1247,6 @@ export default function ThreeDFashionStudio() {
                         <div 
                           className="p-3 border-2 border-gray-200 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-all"
                           onClick={(e) => {
-                            console.log("Technical Specifications clicked!");
                             e.preventDefault();
                             setSelectedDesignCategory(selectedDesignCategory === 'technical' ? null : 'technical');
                           }}
@@ -1306,7 +1293,6 @@ export default function ThreeDFashionStudio() {
                           variant="outline" 
                           className="flex-1"
                           onClick={(e) => {
-                            console.log("Custom Parameters button clicked!");
                             e.preventDefault();
                             setShowCustomParameters(!showCustomParameters);
                           }}
@@ -1445,7 +1431,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
                     onMouseDown={(e) => {
-                      console.log("Style Analysis button clicked!");
                       e.preventDefault();
                       toast({
                         title: "LAPERSONA Style DNA Analysis",
@@ -1470,7 +1455,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center"
                     onMouseDown={(e) => {
-                      console.log("Trend Forecast button clicked!");
                       e.preventDefault();
                       toast({
                         title: "LAPERSONA Trend Prediction Engine",
@@ -1509,7 +1493,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center border-4 border-black transition-all"
                     onClick={(e) => {
-                      console.log("8K Ultra Render button clicked!");
                       e.preventDefault();
                       setShowRenderingDetails(!showRenderingDetails);
                     }}
@@ -1656,7 +1639,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="w-full px-4 py-3 border-2 border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-all"
                     onClick={(e) => {
-                      console.log("360° Views button clicked!");
                       e.preventDefault();
                       setShow360Details(!show360Details);
                     }}
@@ -1807,7 +1789,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="w-full px-4 py-3 border-2 border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-all"
                     onClick={(e) => {
-                      console.log("Batch Process button clicked!");
                       e.preventDefault();
                       setShowBatchDetails(!showBatchDetails);
                     }}
@@ -1975,7 +1956,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="w-full bg-black text-white hover:bg-gray-800 px-4 py-3 rounded-md text-sm font-medium cursor-pointer flex items-center justify-center border-4 border-black transition-all"
                     onClick={(e) => {
-                      console.log("Find Manufacturers button clicked!");
                       e.preventDefault();
                       setShowManufacturingDetails(!showManufacturingDetails);
                     }}
@@ -2135,7 +2115,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="w-full px-4 py-3 border-2 border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-all"
                     onClick={(e) => {
-                      console.log("Cost Analysis button clicked!");
                       e.preventDefault();
                       setShowCostAnalysisDetails(!showCostAnalysisDetails);
                     }}
@@ -2295,7 +2274,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="w-full px-4 py-3 border-2 border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-all"
                     onClick={(e) => {
-                      console.log("Launch Store button clicked!");
                       e.preventDefault();
                       setShowLaunchStoreDetails(!showLaunchStoreDetails);
                     }}
@@ -2471,7 +2449,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="h-20 flex flex-col items-center justify-center border-2 border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
                     onClick={(e) => {
-                      console.log("Color Lab button clicked!");
                       e.preventDefault();
                       setShowColorLabDetails(!showColorLabDetails);
                     }}
@@ -2484,7 +2461,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="h-20 flex flex-col items-center justify-center border-2 border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
                     onClick={(e) => {
-                      console.log("Fabric Physics button clicked!");
                       e.preventDefault();
                       setShowFabricPhysicsDetails(!showFabricPhysicsDetails);
                     }}
@@ -2497,7 +2473,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="h-20 flex flex-col items-center justify-center border-2 border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
                     onClick={(e) => {
-                      console.log("Size Grading button clicked!");
                       e.preventDefault();
                       setShowSizeGradingDetails(!showSizeGradingDetails);
                     }}
@@ -2510,7 +2485,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="h-20 flex flex-col items-center justify-center border-2 border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
                     onClick={(e) => {
-                      console.log("Pattern Maker button clicked!");
                       e.preventDefault();
                       setShowPatternMakerDetails(!showPatternMakerDetails);
                     }}
@@ -2523,7 +2497,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="h-20 flex flex-col items-center justify-center border-2 border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
                     onClick={(e) => {
-                      console.log("QA Suite button clicked!");
                       e.preventDefault();
                       setShowQASuiteDetails(!showQASuiteDetails);
                     }}
@@ -2536,7 +2509,6 @@ export default function ThreeDFashionStudio() {
                   <div 
                     className="h-20 flex flex-col items-center justify-center border-2 border-gray-300 rounded-lg hover:border-black hover:bg-gray-50 cursor-pointer transition-colors"
                     onClick={(e) => {
-                      console.log("Sustainability button clicked!");
                       e.preventDefault();
                       setShowSustainabilityDetails(!showSustainabilityDetails);
                     }}

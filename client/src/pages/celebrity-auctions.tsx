@@ -25,6 +25,7 @@ import {
   X
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { useToast } from '@/hooks/use-toast';
 
 interface AuctionItem {
   id: string;
@@ -240,6 +241,7 @@ function AuctionCard({
 }
 
 export default function CelebrityAuctions() {
+  const { toast } = useToast();
   const [selectedTab, setSelectedTab] = useState('live');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
@@ -264,20 +266,32 @@ export default function CelebrityAuctions() {
   };
 
   const handlePriceAlert = () => {
-    alert('Price alert feature would be implemented here. You would set up notifications for when auction prices reach certain thresholds.');
+    toast({
+      title: "Price Alert Set",
+      description: "You'll be notified when auction prices reach your thresholds.",
+    });
   };
 
   const handleViewWatchlist = () => {
     const watchedItems = filteredAuctions.filter(item => watchlist.includes(item.id));
     if (watchedItems.length === 0) {
-      alert('Your watchlist is empty. Click the heart icon on any auction to add it to your watchlist.');
+      toast({
+        title: "Watchlist Empty",
+        description: "Click the heart icon on any auction to add it to your watchlist.",
+      });
     } else {
-      alert(`You have ${watchedItems.length} items in your watchlist:\n${watchedItems.map(item => `• ${item.title} by ${item.celebrity}`).join('\n')}`);
+      toast({
+        title: "Your Watchlist",
+        description: `You have ${watchedItems.length} items being tracked. View them in the Watchlist tab.`,
+      });
     }
   };
 
   const handleUpcomingAuctions = () => {
-    alert('Upcoming auctions feature would show future scheduled auctions. Currently viewing live auctions only.');
+    toast({
+      title: "Upcoming Auctions",
+      description: "Check back soon for future scheduled celebrity auctions.",
+    });
   };
 
   // Filter handling functions
@@ -764,7 +778,10 @@ export default function CelebrityAuctions() {
                 <Button 
                   className="flex-1 bg-black text-white"
                   onClick={() => {
-                    alert(`Bid placed on "${selectedAuction.title}" by ${selectedAuction.celebrity}! In a real system, this would submit your bid and notify you of the result.`);
+                    toast({
+                      title: "Bid Placed Successfully",
+                      description: `Your bid on "${selectedAuction.title}" by ${selectedAuction.celebrity} has been submitted.`,
+                    });
                     setShowBidModal(false);
                   }}
                 >

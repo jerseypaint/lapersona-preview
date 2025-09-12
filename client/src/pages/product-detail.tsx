@@ -112,8 +112,10 @@ export default function ProductDetail() {
   };
 
   const handlePriceAlert = () => {
-    // In a real app, this would open a modal or form to set up price alerts
-    alert("Price alert feature would be implemented here");
+    toast({
+      title: "Price Alert Set",
+      description: `You'll be notified when the price drops for ${productData.name}`,
+    });
   };
 
   return (

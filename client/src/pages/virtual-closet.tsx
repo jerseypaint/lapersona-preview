@@ -57,7 +57,6 @@ export default function VirtualCloset() {
 
   // Enhanced button handlers with detailed functionality
   const handleGenerateOutfits = () => {
-    console.log("Generate Outfits clicked!");
     toast({
       title: "LAPERSONA AI Outfit Generator",
       description: "Sophia AI is creating 25 sophisticated outfit combinations tailored to your unique style DNA, analyzing color harmony, seasonal trends, body silhouette, lifestyle patterns, and current wardrobe pieces to generate versatile looks for every occasion including business formal, casual chic, evening elegance, weekend comfort, and special events."
@@ -65,7 +64,6 @@ export default function VirtualCloset() {
   };
 
   const handleStyleAnalysis = () => {
-    console.log("Style Analysis clicked!");
     toast({
       title: "LAPERSONA Deep Style Intelligence",
       description: "Performing comprehensive style DNA analysis across 75+ fashion dimensions including color palette preferences, silhouette affinity, fabric choices, brand loyalty patterns, seasonal adaptability, occasion versatility, investment value tracking, and personal styling evolution to create your unique fashion fingerprint and personalized shopping recommendations."
@@ -73,7 +71,6 @@ export default function VirtualCloset() {
   };
 
   const handleScanItem = () => {
-    console.log("Scan Item clicked!");
     toast({
       title: "LAPERSONA AI Vision Scanner",
       description: "Activating advanced computer vision technology to identify clothing items, analyze fabric composition, detect brand authenticity, evaluate condition and quality, estimate market value, suggest styling combinations, provide care instructions, and seamlessly integrate new pieces into your digital wardrobe with complete metadata and investment tracking."
@@ -81,7 +78,6 @@ export default function VirtualCloset() {
   };
 
   const handleEventStyling = () => {
-    console.log("Event Styling clicked!");
     toast({
       title: "LAPERSONA Event Styling Concierge",
       description: "Creating bespoke outfit solutions for your specific events with AI-powered analysis of dress codes, venue requirements, weather conditions, cultural considerations, personal comfort preferences, and social context to deliver perfectly curated looks that enhance your confidence and align with your style goals while respecting occasion appropriateness."
@@ -89,7 +85,6 @@ export default function VirtualCloset() {
   };
 
   const handleWeatherStyling = () => {
-    console.log("Weather Styling clicked!");
     toast({
       title: "LAPERSONA Climate Intelligence System",
       description: "Generating weather-adaptive outfit recommendations using real-time meteorological data, temperature forecasts, humidity levels, precipitation probability, wind conditions, and UV index to create comfortable and stylish combinations that seamlessly transition through changing weather while maintaining your aesthetic preferences and comfort requirements."
@@ -97,7 +92,6 @@ export default function VirtualCloset() {
   };
 
   const handleSaveOutfit = (outfitName: string) => {
-    console.log("Save Outfit clicked!");
     toast({
       title: "LAPERSONA Collection Manager",
       description: `${outfitName} has been saved to your curated collection with detailed styling notes, seasonal appropriateness, occasion tags, color analysis, fit scoring, versatility rating, and styling suggestions. The outfit is now available for virtual try-on, social sharing, and future styling reference with complete outfit history and performance tracking.`
@@ -105,7 +99,6 @@ export default function VirtualCloset() {
   };
 
   const handleVirtualTryOn = () => {
-    console.log("Virtual Try-On clicked!");
     toast({
       title: "LAPERSONA Virtual Studio Experience",
       description: "Launching immersive virtual try-on environment with 3D body scanning, augmented reality visualization, fit analysis algorithms, size recommendation engine, fabric draping simulation, lighting condition testing, and 360-degree preview capabilities to provide realistic styling experiences and confident purchase decisions."
@@ -507,7 +500,6 @@ export default function VirtualCloset() {
                 <button 
                   className="w-full px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center"
                   onClick={() => {
-                    console.log("Generate Outfits button clicked!");
                     toast({ title: "Outfit Generator", description: "Creating smart outfit combinations based on your preferences..." });
                   }}
                 >
@@ -517,7 +509,6 @@ export default function VirtualCloset() {
                 <button 
                   className="w-full px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center"
                   onClick={() => {
-                    console.log("Style Analysis button clicked!");
                     toast({ title: "Style Analysis", description: "Performing comprehensive style DNA analysis..." });
                   }}
                 >
@@ -814,7 +805,6 @@ export default function VirtualCloset() {
                           <button 
                             className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center"
                             onClick={() => {
-                              console.log("Style It button clicked!");
                               toast({ title: "Outfit Creator", description: `Creating outfits featuring ${item.name}...` });
                             }}
                           >
@@ -824,7 +814,6 @@ export default function VirtualCloset() {
                           <button 
                             className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center"
                             onClick={() => {
-                              console.log("Analytics button clicked!");
                               toast({ title: "Item Analytics", description: `Analyzing ${item.name} performance and styling insights...` });
                             }}
                           >
@@ -976,7 +965,6 @@ export default function VirtualCloset() {
                                         <button 
                                           className="px-2 py-1 text-gray-600 hover:text-black hover:bg-gray-100 rounded focus:outline-none focus:ring-2 focus:ring-black transition-colors duration-200"
                                           onClick={() => {
-                                            console.log("Item Details button clicked!");
                                             toast({ 
                                               title: "LAPERSONA Item Analysis", 
                                               description: `Viewing detailed analytics for ${item.name} including wear history, styling combinations, care recommendations, and investment performance.` 
@@ -1041,7 +1029,6 @@ export default function VirtualCloset() {
                                     <div 
                                       className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-colors duration-200"
                                       onMouseDown={() => {
-                                        console.log("Share Look clicked!");
                                         toast({ 
                                           title: "LAPERSONA Social Commerce Hub", 
                                           description: "Broadcasting your curated style across Instagram, TikTok, Pinterest, and fashion communities with interactive shopping links, styling insights, occasion tags, and affiliate commissions. Your followers can instantly shop each piece with personalized sizing recommendations and style alternatives." 
@@ -1056,7 +1043,6 @@ export default function VirtualCloset() {
                                     <div 
                                       className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 cursor-pointer flex items-center justify-center transition-colors duration-200"
                                       onMouseDown={() => {
-                                        console.log("Style Variations clicked!");
                                         toast({ 
                                           title: "LAPERSONA AI Style Laboratory", 
                                           description: "Sophia AI is generating 20 sophisticated outfit variations exploring different color harmonies, accessory combinations, seasonal adaptations, occasion styling, and price points while maintaining your core aesthetic preferences and lifestyle requirements. Each variation includes detailed reasoning and styling notes." 
@@ -1328,7 +1314,6 @@ export default function VirtualCloset() {
                         <button 
                           className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
                           onClick={() => {
-                            console.log("Export Report button clicked!");
                             toast({ 
                               title: "LAPERSONA Analytics Export", 
                               description: "Generating comprehensive 25-page wardrobe analytics report with investment performance, style insights, cost-per-wear analysis, and personalized recommendations." 
@@ -1341,7 +1326,6 @@ export default function VirtualCloset() {
                         <button 
                           className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
                           onClick={() => {
-                            console.log("Style DNA Analysis button clicked!");
                             toast({ 
                               title: "LAPERSONA Style DNA", 
                               description: "Sophia AI is analyzing your fashion choices across 50+ style dimensions to create your unique style profile with color palettes, silhouette preferences, and brand affinity mapping." 
@@ -1354,7 +1338,6 @@ export default function VirtualCloset() {
                         <button 
                           className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
                           onClick={() => {
-                            console.log("Optimize Wardrobe button clicked!");
                             toast({ 
                               title: "LAPERSONA Optimization Engine", 
                               description: "Identifying wardrobe gaps, redundant pieces, and strategic investment opportunities based on your lifestyle, budget, and style goals with actionable recommendations." 
@@ -1367,7 +1350,6 @@ export default function VirtualCloset() {
                         <button 
                           className="px-4 py-3 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black flex items-center justify-center transition-colors duration-200"
                           onClick={() => {
-                            console.log("Trend Analysis button clicked!");
                             toast({ 
                               title: "LAPERSONA Trend Intelligence", 
                               description: "Analyzing how your wardrobe aligns with current luxury fashion trends, runway influences, and seasonal forecasts with investment timing recommendations." 
