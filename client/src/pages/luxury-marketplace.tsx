@@ -251,6 +251,18 @@ export default function LuxuryMarketplace() {
   const [wishlist, setWishlist] = useState<Set<string>>(new Set());
   const [sortBy, setSortBy] = useState("popularity");
   const [priceRange, setPriceRange] = useState([0, 5000]);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+  const [showFilters, setShowFilters] = useState(false);
+  const [visualSearchModal, setVisualSearchModal] = useState(false);
+  const [styleQuizModal, setStyleQuizModal] = useState(false);
+  const [askSophiaModal, setAskSophiaModal] = useState(false);
+  const [filtersModal, setFiltersModal] = useState(false);
+  const [showReservationModal, setShowReservationModal] = useState(false);
+  const [showDashboardModal, setShowDashboardModal] = useState(false);
+  const [reservedItems, setReservedItems] = useState<Set<string>>(new Set());
+  const [followedBrands, setFollowedBrands] = useState<Set<string>>(new Set());
+  const { toast } = useToast();
   
   // CRITICAL: Ensure selectedProduct is absolutely null on mount
   useEffect(() => {
@@ -308,19 +320,6 @@ export default function LuxuryMarketplace() {
   
   // Combine PERSONA products with API products (PERSONA first for prominence)
   const allProducts = [...personaProducts, ...apiProducts];
-  
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
-  const [showFilters, setShowFilters] = useState(false);
-  const [visualSearchModal, setVisualSearchModal] = useState(false);
-  const [styleQuizModal, setStyleQuizModal] = useState(false);
-  const [askSophiaModal, setAskSophiaModal] = useState(false);
-  const [filtersModal, setFiltersModal] = useState(false);
-  const [showReservationModal, setShowReservationModal] = useState(false);
-  const [showDashboardModal, setShowDashboardModal] = useState(false);
-  const [reservedItems, setReservedItems] = useState<Set<string>>(new Set());
-  const [followedBrands, setFollowedBrands] = useState<Set<string>>(new Set());
-  const { toast } = useToast();
 
   // Reservation mutations
   const createReservation = useMutation({
