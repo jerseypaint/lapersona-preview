@@ -192,9 +192,17 @@ app.use((req, res, next) => {
 
   // Password authentication endpoint
   app.post('/password-auth', (req: any, res) => {
+    log('🔐 Password auth attempt:', { 
+      body: req.body, 
+      password: req.body?.password, 
+      expected: SITE_PASSWORD,
+      headers: req.headers.accept 
+    });
+    
     const { password } = req.body;
     if (password === SITE_PASSWORD) {
       req.session.authenticated = true;
+      log('✅ Password authentication successful');
       // Check if this is a JSON request or regular form submission
       if (req.headers.accept && req.headers.accept.includes('application/json')) {
         res.json({ success: true });
@@ -202,6 +210,7 @@ app.use((req, res, next) => {
         res.redirect('/');
       }
     } else {
+      log('❌ Password authentication failed:', { provided: password, expected: SITE_PASSWORD });
       // For form submissions, show the password page again with error
       if (req.headers.accept && req.headers.accept.includes('application/json')) {
         res.status(401).json({ success: false, message: 'Invalid password' });
