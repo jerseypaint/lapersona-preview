@@ -22,6 +22,7 @@ import { revenueTracker } from "./revenueTracking";
 import { trendPredictionService } from "./trendPredictionService";
 import { celebrityOutfitScanner } from "./celebrityOutfitScanner";
 import { getFromCache, setCache, clearCache, getCachedWholesaleData, setCachedWholesaleData } from "./cache";
+import { cacheService } from "./services/cache";
 import { predictionMarketService } from "./predictionMarketService";
 import { registerLuxuryRoutes } from "./routes/luxuryRoutes";
 import creatorRoutes from "./routes/creators";
@@ -566,6 +567,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Failed to fetch cache statistics" });
     }
   });
+  
+  // Redis cache metrics endpoint
+  app.get("/api/cache/metrics", async (req, res) => {
+    try {
+      const metrics = cacheService.getMetrics();
+      const isAvailable = cacheService.isAvailable();
+      
+      res.json({
+        status: isAvailable ? 'healthy' : 'degraded',
+        metrics,
+        timestamp: new Date().toISOString(),
+        message: isAvailable 
+          ? 'Redis cache is operational' 
+          : 'Using in-memory fallback cache'
+      });
+    } catch (error) {
+      console.error('Cache metrics error:', error);
+      res.status(500).json({ 
+        status: 'error',
+        message: "Failed to fetch cache metrics" 
+      });
+    }
+  });
 
   // Products
   app.get("/api/products", async (req, res) => {
@@ -708,6 +732,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const products = await asosProductService.refreshTrendingProducts();
+      
+      // Invalidate product caches after refresh
+      await cacheService.invalidateRelated(['products', 'product-detail', 'product-id']);
+      
       res.json({
         message: "Trending products refreshed",
         count: products.length

@@ -4,6 +4,7 @@ import { products, productRetailers, wishlist, brands, retailers, categories } f
 import { and, eq, gte, lte, like, desc, asc, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { isAuthenticated } from "../replitAuth";
+import { cacheService } from "../services/cache";
 
 const router = Router();
 
@@ -18,6 +19,23 @@ router.get("/products", async (req, res) => {
       maxPrice = 10000,
       sortBy = "trending" 
     } = req.query;
+    
+    // Generate cache key for this specific query
+    const cacheKey = {
+      searchQuery,
+      brandNames,
+      categoryNames,
+      minPrice,
+      maxPrice,
+      sortBy
+    };
+    
+    // Try cache-aside pattern with TTL based on search criteria
+    const cacheTTL = searchQuery ? 120 : 300; // Lower TTL for search queries
+    const cachedProducts = await cacheService.cacheAside(
+      'products',
+      cacheKey,
+      async () => {
 
     // Get products with brand and category joins
     const productList = await db.select({
@@ -133,7 +151,13 @@ router.get("/products", async (req, res) => {
       p => p.lowestPrice >= Number(minPrice) && p.lowestPrice <= Number(maxPrice)
     );
 
-    res.json(sortedProducts);
+        return sortedProducts;
+      },
+      cacheTTL
+    );
+    
+    res.setHeader('X-Cache-TTL', cacheTTL.toString());
+    res.json(cachedProducts);
   } catch (error) {
     console.error("Error fetching shop products:", error);
     res.status(500).json({ error: "Failed to fetch products" });
@@ -151,6 +175,9 @@ router.post("/wishlist", isAuthenticated, async (req: any, res) => {
       productId,
       createdAt: new Date()
     });
+    
+    // Invalidate wishlist cache for this user
+    await cacheService.delete('wishlist', userId);
 
     res.json({ success: true });
   } catch (error) {
@@ -165,8 +192,13 @@ router.post("/wishlist", isAuthenticated, async (req: any, res) => {
 router.get("/products/slug/:slug", async (req, res) => {
   try {
     const { slug } = req.params;
-
-    // Get product with brand and category by slug
+    
+    // Use cache-aside pattern for product details
+    const cachedProduct = await cacheService.cacheAside(
+      'product-detail',
+      slug,
+      async () => {
+        // Get product with brand and category by slug
     const productData = await db.select({
       product: products,
       brand: brands,
@@ -245,7 +277,13 @@ router.get("/products/slug/:slug", async (req, res) => {
       retailers: retailerList
     };
 
-    res.json(productWithDetails);
+        return productWithDetails;
+      },
+      600 // 10 minutes TTL for product details
+    );
+    
+    res.setHeader('X-Cache-TTL', '600');
+    res.json(cachedProduct);
   } catch (error) {
     console.error("Error fetching product details by slug:", error);
     res.status(500).json({ error: "Failed to fetch product details" });
@@ -256,8 +294,13 @@ router.get("/products/slug/:slug", async (req, res) => {
 router.get("/products/:id", async (req, res) => {
   try {
     const { id } = req.params;
-
-    // Get product with brand and category
+    
+    // Use cache-aside pattern for product by ID
+    const cachedProduct = await cacheService.cacheAside(
+      'product-id',
+      id,
+      async () => {
+        // Get product with brand and category
     const productData = await db.select({
       product: products,
       brand: brands,
@@ -322,7 +365,13 @@ router.get("/products/:id", async (req, res) => {
       similarProducts: []
     };
 
-    res.json(productWithDetails);
+        return productWithDetails;
+      },
+      600 // 10 minutes TTL
+    );
+    
+    res.setHeader('X-Cache-TTL', '600');
+    res.json(cachedProduct);
   } catch (error) {
     console.error("Error fetching product details:", error);
     res.status(500).json({ error: "Failed to fetch product details" });
