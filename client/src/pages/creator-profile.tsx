@@ -32,11 +32,10 @@ import fashionRunwayImage from "@assets/fashion-runway-post.webp";
 import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
 import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
 import pyerMossCouture2 from "@assets/pyer-moss-couture-2.png";
-import bubble01Sneaker from "@assets/bubble-01-sneaker.png";
-// import bubbleSneakerImage from "@assets/Screenshot 2025-08-29 at 3.37.48 PM_1757107310186.png";
-// Import the specific images you provided
-import drop2Image from "@assets/drop2-pyer-moss.png";
-import usomadFilmImage from "@assets/usomad-film.png";
+// Import the actual PYER MOSS images provided by user
+import bubble01Sneaker from "@assets/Screenshot 2025-08-29 at 3.37.48 PM_1757707893616.png";
+import drop2Image from "@assets/Screenshot 2025-08-29 at 3.38.22 PM_1757707902981.png";
+import usomadFilmImage from "@assets/Screenshot 2025-08-29 at 4.08.58 PM_1757707909861.png";
 // import personaVarsityJacket from "@assets/e80efec5-4294-4d5a-9988-5a84cf8b4bbe_1757023125458.JPG";
 
 interface CreatorProfile {
@@ -195,11 +194,11 @@ export default function CreatorProfilePage() {
       id: "sample-1",
       creatorId: mappedProfile?.id || "creator-123",
       type: "photo",
-      content: "Introducing the BUBBLE 01 sneaker - a revolutionary fusion of organic form and cutting-edge design. #BUBBLE01 #PyerMoss",
+      content: '"BUBBLE 01" SNEAKER - Revolutionary footwear design featuring our signature bubble sole technology. Available now exclusively on PERSONA.',
       media: [bubble01Sneaker],
-      likeCount: 28470,
-      commentCount: 2341,
-      shareCount: 892,
+      likeCount: 12847,
+      commentCount: 892,
+      shareCount: 2341,
       saveCount: 5678,
       isLiked: false,
       isSaved: false,
@@ -209,11 +208,11 @@ export default function CreatorProfilePage() {
       id: "sample-2",
       creatorId: mappedProfile?.id || "creator-123",
       type: "photo",
-      content: "DROP 2 deepens the PYER MOSS universe with refined runway-inspired silhouettes and couture-level craftsmanship. 🔥 #PyerMoss #Drop2",
+      content: "DROP 2 deepens the PYER MOSS universe with refined runway-inspired silhouettes and couture-level craftsmanship. Sculptural handbags, women's heels, and precision tailoring.",
       media: [drop2Image],
-      likeCount: 5847,
-      commentCount: 392,
-      shareCount: 234,
+      likeCount: 18392,
+      commentCount: 1287,
+      shareCount: 4195,
       saveCount: 789,
       isLiked: true,
       isSaved: false,
@@ -223,11 +222,11 @@ export default function CreatorProfilePage() {
       id: "sample-3",
       creatorId: mappedProfile?.id || "creator-123",
       type: "photo",
-      content: "USOMAD is an experimental, multi-format film chronicling the life, unraveling, and rebirth of designer Kerby Jean-Raymond. 🎬 #USOMAD #PyerMoss",
+      content: '"USOMAD" FILM - This is a film about YOU. An experimental chronicle of life, unraveling, and rebirth. Exploring themes of fame, authenticity, mental health, and identity.',
       media: [usomadFilmImage],
-      likeCount: 7234,
-      commentCount: 856,
-      shareCount: 445,
+      likeCount: 24893,
+      commentCount: 2094,
+      shareCount: 5467,
       saveCount: 1245,
       isLiked: false,
       isSaved: true,
