@@ -33,8 +33,7 @@ import {
   Award,
   Target,
   Gem,
-  Crown,
-  Progress
+  Crown
 } from 'lucide-react';
 
 interface StoryContent {
@@ -1938,7 +1937,7 @@ export default function StoryCommerce() {
 
                 <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
                   <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
-                    <Progress className="h-5 w-5 mr-2" />
+                    <TrendingUp className="h-5 w-5 mr-2" />
                     Personalized Learning Paths
                   </h4>
                   <div className="grid md:grid-cols-2 gap-6">
