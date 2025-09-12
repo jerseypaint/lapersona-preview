@@ -1,0 +1,59 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: persona-fashion
+
+commonLabels:
+  environment: production
+  app.kubernetes.io/instance: production
+
+bases:
+  - ../../base
+
+images:
+  - name: persona-fashion
+    newName: gcr.io/persona-fashion/app
+    newTag: v1.0.0
+
+replicas:
+  - name: persona-fashion
+    count: 5
+
+configMapGenerator:
+  - name: persona-config-production
+    behavior: merge
+    literals:
+      - NODE_ENV=production
+      - LOG_LEVEL=warning
+      - VITE_API_URL=https://api.persona.fashion
+      - RATE_LIMIT_MAX_REQUESTS=100
+      - ENABLE_PREMIUM_FEATURES=true
+      - CDN_URL=https://cdn.persona.fashion
+      - STATIC_ASSETS_URL=https://static.persona.fashion
+
+patchesStrategicMerge:
+  - deployment-patch.yaml
+  - service-patch.yaml
+  - ingress-patch.yaml
+  - hpa-patch.yaml
+  - pdb-patch.yaml
+
+patchesJson6902:
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: persona-fashion
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/memory
+        value: "512Mi"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/cpu
+        value: "500m"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/memory
+        value: "1Gi"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/cpu
+        value: "1000m"

@@ -1,0 +1,8 @@
+# Optional patch file for base deployment
+# Can be used to add common modifications across all environments
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: persona-fashion
+  annotations:
+    deployment.kubernetes.io/revision: "1"

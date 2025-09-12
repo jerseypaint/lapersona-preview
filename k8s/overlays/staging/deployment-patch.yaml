@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: persona-fashion
+  annotations:
+    deployment.kubernetes.io/environment: staging
+spec:
+  replicas: 2
+  template:
+    metadata:
+      annotations:
+        environment: staging
+    spec:
+      containers:
+      - name: persona-fashion
+        env:
+        - name: ENVIRONMENT
+          value: staging
+        - name: DEBUG
+          value: "true"
+        livenessProbe:
+          initialDelaySeconds: 20
+          periodSeconds: 20
+        readinessProbe:
+          initialDelaySeconds: 5
+          periodSeconds: 5

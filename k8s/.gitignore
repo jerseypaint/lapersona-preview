@@ -1,0 +1,54 @@
+# Secret files - NEVER commit these
+secrets.env
+secrets.yaml
+*.secret
+*.key
+*.pem
+*.crt
+*.p12
+*.jks
+
+# Environment-specific secrets
+base/secrets/*.env
+overlays/*/secrets.env
+overlays/*/secrets.yaml
+
+# Kubeconfig files
+kubeconfig
+kubeconfig.yaml
+*.kubeconfig
+
+# Helm secrets
+helm/*/secrets.yaml
+helm/*/secrets.enc.yaml
+
+# Cloud provider credentials
+gcs-key.json
+aws-credentials
+azure-credentials.json
+service-account.json
+
+# Backup files
+*.backup
+*.bak
+*.tmp
+
+# Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Terraform files (if using Terraform)
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Local test files
+test-values.yaml
+local-values.yaml

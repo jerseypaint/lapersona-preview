@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: persona-fashion-staging
+  labels:
+    name: persona-fashion-staging
+    environment: staging
+    app.kubernetes.io/name: persona-fashion
+    app.kubernetes.io/instance: staging

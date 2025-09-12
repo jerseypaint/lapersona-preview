@@ -1,0 +1,18 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: persona-fashion
+  namespace: persona-fashion
+  labels:
+    app: persona-fashion
+    app.kubernetes.io/name: persona-fashion
+    app.kubernetes.io/component: pdb
+spec:
+  selector:
+    matchLabels:
+      app: persona-fashion
+      app.kubernetes.io/name: persona-fashion
+  maxUnavailable: 1
+  # Alternative: use minAvailable
+  # minAvailable: 2
+  unhealthyPodEvictionPolicy: IfHealthyBudget

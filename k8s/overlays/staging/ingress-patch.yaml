@@ -1,0 +1,35 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: persona-fashion
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-staging"
+    nginx.ingress.kubernetes.io/limit-rps: "20"
+    nginx.ingress.kubernetes.io/limit-rpm: "500"
+spec:
+  tls:
+  - hosts:
+    - staging.persona.fashion
+    - staging-api.persona.fashion
+    secretName: persona-fashion-staging-tls
+  rules:
+  - host: staging.persona.fashion
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: persona-fashion
+            port:
+              number: 80
+  - host: staging-api.persona.fashion
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: persona-fashion
+            port:
+              number: 80

@@ -1,0 +1,61 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: persona-fashion-staging
+
+namePrefix: staging-
+
+commonLabels:
+  environment: staging
+  app.kubernetes.io/instance: staging
+
+bases:
+  - ../../base
+
+resources:
+  - namespace.yaml
+
+images:
+  - name: persona-fashion
+    newName: gcr.io/persona-fashion/app
+    newTag: staging-latest
+
+replicas:
+  - name: persona-fashion
+    count: 2
+
+configMapGenerator:
+  - name: persona-config-staging
+    behavior: merge
+    literals:
+      - NODE_ENV=staging
+      - LOG_LEVEL=debug
+      - VITE_API_URL=https://staging-api.persona.fashion
+      - RATE_LIMIT_MAX_REQUESTS=200
+      - ENABLE_DEBUG_MODE=true
+
+patchesStrategicMerge:
+  - deployment-patch.yaml
+  - service-patch.yaml
+  - ingress-patch.yaml
+  - hpa-patch.yaml
+
+patchesJson6902:
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: persona-fashion
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/memory
+        value: "128Mi"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/cpu
+        value: "100m"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/memory
+        value: "256Mi"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/cpu
+        value: "250m"

@@ -1,0 +1,44 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: persona-fashion
+
+commonLabels:
+  app: persona-fashion
+  app.kubernetes.io/managed-by: kustomize
+
+resources:
+  - namespace.yaml
+  - serviceaccount.yaml
+  - configmap.yaml
+  - secret.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+  - hpa.yaml
+  - pdb.yaml
+  - networkpolicy.yaml
+
+images:
+  - name: persona-fashion
+    newName: persona-fashion
+    newTag: latest
+
+configMapGenerator:
+  - name: persona-config-generated
+    behavior: merge
+    envs:
+      - configs/common.env
+
+secretGenerator:
+  - name: persona-secrets-generated
+    behavior: merge
+    envs:
+      - secrets/common.env
+
+replicas:
+  - name: persona-fashion
+    count: 3
+
+patchesStrategicMerge:
+  - patches/deployment-patch.yaml

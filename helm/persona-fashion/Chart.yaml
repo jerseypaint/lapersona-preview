@@ -1,0 +1,26 @@
+apiVersion: v2
+name: persona-fashion
+description: A Helm chart for PERSONA Fashion Platform - Enterprise-grade fashion marketplace
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - fashion
+  - marketplace
+  - nodejs
+  - express
+  - react
+home: https://persona.fashion
+sources:
+  - https://github.com/persona-fashion/platform
+maintainers:
+  - name: PERSONA Fashion Team
+    email: devops@persona.fashion
+icon: https://persona.fashion/logo.png
+annotations:
+  artifacthub.io/category: webapp
+  artifacthub.io/license: MIT
+  artifacthub.io/signKey: |
+    fingerprint: <YOUR_KEY_FINGERPRINT>
+    url: https://keybase.io/personafashion
+dependencies: []
