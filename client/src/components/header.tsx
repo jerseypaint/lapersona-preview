@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Search, Heart, Bell, ShoppingBag, User, Menu, ChevronDown, Crown, LogOut, Mail, Lock, Eye, EyeOff, Facebook, Twitter, Instagram, Github, Chrome, Apple, Shield, CheckCircle, AlertCircle, Smartphone, Key, Settings, UserPlus, LogIn, Wallet, Link as LinkIcon, MapPin, Globe, Phone, Calendar, Camera, FileText, Star, Coins } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,17 @@ export default function Header({ onSearch }: HeaderProps) {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [location] = useLocation();
   const { user, isAuthenticated } = useAuth();
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Check if mobile
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,10 +125,15 @@ export default function Header({ onSearch }: HeaderProps) {
     return location === path;
   };
 
+  // Hide header on mobile - MobileNav will handle navigation
+  if (isMobile) {
+    return null;
+  }
+
   return (
     <>
-      {/* Main Header */}
-      <header className="sticky top-0 z-50 bg-white text-black border-b border-gray-200">
+      {/* Main Header - Desktop Only */}
+      <header className="hidden md:block sticky top-0 z-50 bg-white text-black border-b border-gray-200">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}

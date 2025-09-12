@@ -6,7 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import { Web3Provider } from "@/lib/web3-context";
 import Header from "@/components/header";
-import { lazy, Suspense } from "react";
+import { MobileNav } from "@/components/mobile-nav";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 // Lazy load components for better performance
 const Products = lazy(() => import("@/pages/products"));
@@ -117,6 +118,16 @@ const LoadingSpinner = () => (
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   if (isLoading) {
     return (
@@ -131,8 +142,9 @@ function Router() {
 
   return (
     <div className="min-h-screen bg-white">
-      <Header />
-      <main>
+      {!isMobile && <Header />}
+      {isMobile && <MobileNav />}
+      <main className={isMobile ? "pt-16 pb-16" : ""}>
         <Suspense fallback={<LoadingSpinner />}>
           <Switch>
             <Route path="/entry" component={PlatformEntry} />
