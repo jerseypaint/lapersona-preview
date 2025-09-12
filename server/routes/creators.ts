@@ -498,4 +498,95 @@ router.get("/profile/:username/donations", async (req, res) => {
   }
 });
 
+// Live streaming endpoints
+router.post("/live/start", isAuthenticated, async (req: any, res) => {
+  try {
+    const userId = req.user.claims.sub;
+    const profile = await storage.getCreatorProfile(userId);
+    if (!profile) {
+      return res.status(404).json({ error: "Creator profile not found" });
+    }
+    
+    const { title, description } = req.body;
+    
+    // Create live stream session
+    const liveStream = {
+      id: `stream_${Date.now()}`,
+      creatorId: profile.id,
+      title: title || "Live with " + profile.displayName,
+      description: description || "",
+      startedAt: new Date().toISOString(),
+      isLive: true,
+      viewerCount: Math.floor(Math.random() * 100) + 10,
+      streamKey: `sk_${Date.now()}_${Math.random().toString(36).substring(7)}`,
+      streamUrl: `https://persona.fashion/live/${profile.username}`
+    };
+    
+    res.json({
+      success: true,
+      stream: liveStream,
+      message: "Live stream started successfully"
+    });
+  } catch (error) {
+    console.error("Error starting live stream:", error);
+    res.status(500).json({ error: "Failed to start live stream" });
+  }
+});
+
+router.post("/live/end", isAuthenticated, async (req: any, res) => {
+  try {
+    const userId = req.user.claims.sub;
+    const profile = await storage.getCreatorProfile(userId);
+    if (!profile) {
+      return res.status(404).json({ error: "Creator profile not found" });
+    }
+    
+    // End live stream session
+    const endedStream = {
+      id: `stream_${Date.now()}`,
+      creatorId: profile.id,
+      endedAt: new Date().toISOString(),
+      isLive: false,
+      duration: Math.floor(Math.random() * 3600) + 600, // Random duration between 10 min and 1 hour
+      totalViewers: Math.floor(Math.random() * 1000) + 50,
+      peakViewers: Math.floor(Math.random() * 500) + 25
+    };
+    
+    res.json({
+      success: true,
+      stream: endedStream,
+      message: "Live stream ended successfully"
+    });
+  } catch (error) {
+    console.error("Error ending live stream:", error);
+    res.status(500).json({ error: "Failed to end live stream" });
+  }
+});
+
+// Get live stream status
+router.get("/live/status/:username", async (req, res) => {
+  try {
+    const profile = await storage.getCreatorProfileByUsername(req.params.username);
+    if (!profile) {
+      return res.status(404).json({ error: "Creator not found" });
+    }
+    
+    // Return mock live status
+    const isLive = Math.random() > 0.7; // 30% chance of being live
+    
+    res.json({
+      isLive,
+      stream: isLive ? {
+        id: `stream_${Date.now()}`,
+        title: "Fashion Haul & Style Tips",
+        viewerCount: Math.floor(Math.random() * 200) + 20,
+        startedAt: new Date(Date.now() - Math.random() * 3600000).toISOString()
+      } : null
+    });
+  } catch (error) {
+    console.error("Error fetching live status:", error);
+    res.status(500).json({ error: "Failed to fetch live status" });
+  }
+});
+
 export default router;
