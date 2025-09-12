@@ -129,16 +129,8 @@ function Router() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
-          <p className="text-gray-600 font-light">Loading Persona...</p>
-        </div>
-      </div>
-    );
-  }
+  // Remove the loading check - let the app load immediately
+  // Authentication can happen in the background
 
   return (
     <div className="min-h-screen bg-white">
