@@ -329,10 +329,10 @@ export default function CreatorProfilePage() {
 
   // Map token data to the frontend interface or use sample data
   const sampleToken: CreatorToken = {
-    id: "token-kjrm",
+    id: "token-peace",
     creatorId: mappedProfile?.id || "creator-123",
-    name: "Kerby Jean-Raymond Token",
-    symbol: "KJRM",
+    name: "PEACE Token",
+    symbol: "PEACE",
     totalSupply: 1000000,
     priceUsd: 4.89,
     marketCap: 4890000,
