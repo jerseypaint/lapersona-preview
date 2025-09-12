@@ -354,10 +354,10 @@ export function DesignerShowcase() {
     // Process investment based on payment method
     if (paymentMethod === 'crypto') {
       // Handle crypto payment
-      console.log(`Processing crypto investment: ${amount} via ${selectedCrypto}`);
+      // Processing crypto investment
     } else {
       // Handle credit card or bank transfer
-      console.log(`Processing ${paymentMethod} investment: ${amount}`);
+      // Processing standard payment investment
     }
 
     handleFund(selectedCampaign.id, amount);
@@ -448,7 +448,7 @@ export function DesignerShowcase() {
                         onChange={(e) => {
                           if (e.target.files) {
                             // Handle image upload
-                            console.log('Images selected:', e.target.files);
+                            // Images selected for upload
                           }
                         }}
                       />
@@ -477,7 +477,7 @@ export function DesignerShowcase() {
                         onChange={(e) => {
                           if (e.target.files && e.target.files[0]) {
                             // Handle video upload
-                            console.log('Video selected:', e.target.files[0]);
+                            // Video selected for upload
                           }
                         }}
                       />

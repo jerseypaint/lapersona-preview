@@ -261,12 +261,54 @@ export default function LuxuryMarketplace() {
   // Additional safeguard - clear selectedProduct if it's somehow set
   useEffect(() => {
     if (selectedProduct && selectedProduct.id === 'persona-7') {
-      console.error('PERSONA HAT was auto-selected! Clearing...');
+      // PERSONA HAT auto-selection prevented
       setSelectedProduct(null);
     }
   }, [selectedProduct]);
   
-  // No need for API calls - using static PERSONA collection
+  // Fetch real products from API
+  const { data: apiProductsData, isLoading: isLoadingProducts } = useQuery({
+    queryKey: ['/api/luxury-marketplace/search', searchQuery, selectedCategory],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      params.append('q', searchQuery || 'luxury fashion');
+      params.append('limit', '60');
+      
+      const response = await fetch(`/api/luxury-marketplace/search?${params}`);
+      if (!response.ok) throw new Error('Failed to fetch products');
+      const data = await response.json();
+      return data;
+    },
+    staleTime: 1000 * 60 * 5, // Cache for 5 minutes
+  });
+  
+  // Transform API products to match our Product interface
+  const apiProducts: Product[] = apiProductsData?.products?.map((p: any) => ({
+    id: p.id || `product-${Math.random()}`,
+    name: p.name || p.title || 'Luxury Item',
+    brand: p.brand || p.merchant || 'Designer Brand',
+    category: p.category || 'Fashion',
+    images: Array.isArray(p.images) ? p.images : (p.image ? [p.image] : ['https://via.placeholder.com/400']),
+    description: p.description || 'Premium luxury item from our curated collection',
+    retailers: p.retailers || [{
+      id: 'retailer-1',
+      name: p.merchant || 'Luxury Store',
+      price: p.price || 999,
+      originalPrice: p.originalPrice || p.price || 999,
+      availability: p.inStock !== false ? 'In Stock' : 'Out of Stock',
+      link: p.link || '#'
+    }],
+    lowestPrice: p.price || 999,
+    highestPrice: p.originalPrice || p.price || 999,
+    priceDropPercentage: p.discount,
+    trending: p.trending || false,
+    rating: p.rating || 4.5,
+    reviewCount: p.reviewCount || 0
+  })) || [];
+  
+  // Combine PERSONA products with API products (PERSONA first for prominence)
+  const allProducts = [...personaProducts, ...apiProducts];
+  
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
@@ -416,29 +458,46 @@ export default function LuxuryMarketplace() {
   });
 
 
-  // Use static PERSONA products
-  const products = personaProducts.filter((product) => {
+  // Use combined products (PERSONA + API)
+  const products = allProducts.filter((product) => {
     // Filter by search query
     if (searchQuery) {
       const query = searchQuery.toLowerCase();
       return (
         product.name.toLowerCase().includes(query) ||
         product.category.toLowerCase().includes(query) ||
-        product.description.toLowerCase().includes(query)
+        product.description.toLowerCase().includes(query) ||
+        product.brand.toLowerCase().includes(query)
       );
     }
     // Filter by tab
     if (activeTab === 'trending') {
       return product.trending;
     } else if (activeTab === 'jackets') {
-      return product.category === 'Jackets';
+      return product.category.toLowerCase() === 'jackets';
     } else if (activeTab === 'accessories') {
-      return product.category === 'Accessories';
+      return product.category.toLowerCase() === 'accessories';
+    } else if (activeTab === 'hoodies') {
+      return product.category.toLowerCase() === 'hoodies';
+    } else if (activeTab === 'tshirts') {
+      return product.category.toLowerCase() === 't-shirts' || product.category.toLowerCase() === 'tshirts';
+    }
+    // Filter by selected category
+    if (selectedCategory && selectedCategory !== 'all') {
+      if (product.category.toLowerCase() !== selectedCategory.toLowerCase()) return false;
+    }
+    // Filter by selected brands
+    if (selectedBrands.length > 0) {
+      if (!selectedBrands.includes(product.brand)) return false;
+    }
+    // Filter by price range
+    if (priceRange[1] < 5000) {
+      if (product.lowestPrice < priceRange[0] || product.lowestPrice > priceRange[1]) return false;
     }
     return true;
   });
   
-  const isLoading = false;
+  const isLoading = isLoadingProducts;
   
   // Debug: Ensure we're not accidentally selecting a product
   const isProductSelected = selectedProduct !== null && selectedProduct !== undefined;
@@ -1367,10 +1426,40 @@ export default function LuxuryMarketplace() {
                           <div className="pt-3 border-t border-black/5">
                             <button 
                               data-testid={`add-to-cart-${product.id}`}
-                              onClick={(e) => {
+                              onClick={async (e) => {
                                 e.preventDefault();
                                 e.stopPropagation();
-                                // Add to cart logic here
+                                try {
+                                  const response = await fetch('/api/cart/add', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({
+                                      productId: product.id,
+                                      quantity: 1,
+                                      product: {
+                                        id: product.id,
+                                        name: product.name,
+                                        brand: product.brand,
+                                        price: product.lowestPrice,
+                                        image: product.images[0],
+                                        category: product.category
+                                      }
+                                    })
+                                  });
+                                  const cart = await response.json();
+                                  toast({
+                                    title: "Added to Cart",
+                                    description: `${product.name} has been added to your cart`,
+                                  });
+                                  // Update cart count if needed
+                                  queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
+                                } catch (error) {
+                                  toast({
+                                    title: "Error",
+                                    description: "Failed to add item to cart",
+                                    variant: "destructive"
+                                  });
+                                }
                               }}
                               className="w-full py-3 bg-black text-white hover:bg-black/80 transition-colors text-xs font-medium uppercase tracking-wider">
                               Add to Cart - ${product.lowestPrice}
@@ -1634,14 +1723,53 @@ export default function LuxuryMarketplace() {
                   {/* Action Buttons */}
                   <div className="flex gap-3">
                     <button
-                      className="flex-1 py-4 bg-black text-white text-sm font-medium hover:bg-black/80 transition-colors"
+                      className="flex-1 py-4 bg-black text-white text-sm font-medium hover:bg-black/80 transition-colors flex items-center justify-center gap-2"
+                      onClick={async () => {
+                        try {
+                          const response = await fetch('/api/cart/add', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                              productId: selectedProduct.id,
+                              quantity: 1,
+                              product: {
+                                id: selectedProduct.id,
+                                name: selectedProduct.name,
+                                brand: selectedProduct.brand,
+                                price: selectedProduct.lowestPrice,
+                                image: selectedProduct.images[0],
+                                category: selectedProduct.category
+                              }
+                            })
+                          });
+                          const cart = await response.json();
+                          toast({
+                            title: "Added to Cart",
+                            description: `${selectedProduct.name} has been added to your cart`,
+                          });
+                          queryClient.invalidateQueries({ queryKey: ['/api/cart'] });
+                          setSelectedProduct(null);
+                        } catch (error) {
+                          toast({
+                            title: "Error",
+                            description: "Failed to add item to cart",
+                            variant: "destructive"
+                          });
+                        }
+                      }}
+                    >
+                      <ShoppingBag className="w-4 h-4" />
+                      ADD TO CART
+                    </button>
+                    <button
+                      className="px-4 py-4 border border-black/20 hover:border-black transition-colors"
                       onClick={() => {
                         if (selectedProduct.retailers?.[0]?.link) {
                           window.open(selectedProduct.retailers[0].link, '_blank');
                         }
                       }}
                     >
-                      SHOP NOW
+                      <ExternalLink className="w-4 h-4 text-black" />
                     </button>
                     <button
                       className="px-4 py-4 border border-black/20 hover:border-black transition-colors"

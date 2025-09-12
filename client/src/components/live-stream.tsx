@@ -153,8 +153,7 @@ export function LiveStream() {
   const [showGiftPanel, setShowGiftPanel] = useState(false);
   const [showDonationPanel, setShowDonationPanel] = useState(false);
   
-  // Debug logging
-  console.log('Gift panel state:', showGiftPanel);
+  // Gift panel state managed
   const [donationAmount, setDonationAmount] = useState('');
   const [donationMessage, setDonationMessage] = useState('');
   const [selectedGift, setSelectedGift] = useState<Gift | null>(null);
@@ -564,7 +563,7 @@ export function LiveStream() {
                     size="sm"
                     className="bg-black text-white hover:bg-gray-800"
                     onClick={() => {
-                      console.log('Gift button clicked, opening panel');
+                      // Gift button click handled
                       setShowGiftPanel(true);
                     }}
                   >

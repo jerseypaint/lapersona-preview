@@ -222,7 +222,7 @@ export default function Products() {
                       className="w-8 h-8 bg-white/90 hover:bg-white minimal-card"
                       onClick={(e) => {
                         e.stopPropagation();
-                        console.log('Wishlist toggle:', product.id);
+                        // Toggle wishlist for product
                       }}
                     >
                       <Heart className="h-4 w-4 text-black" />

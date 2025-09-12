@@ -5522,6 +5522,151 @@ export async function registerRoutes(app: Express): Promise<Server> {
     app.get("/api/test/benchmark", (req, res) => performanceTestingService.runBenchmark(req, res));
   }
 
+  // Cart endpoints
+  // Note: Using session-based cart for simplicity (could be moved to database later)
+  app.get("/api/cart", async (req: any, res) => {
+    try {
+      // Initialize cart in session if it doesn't exist
+      if (!req.session.cart) {
+        req.session.cart = {
+          items: [],
+          total: 0,
+          count: 0
+        };
+      }
+      res.json(req.session.cart);
+    } catch (error) {
+      console.error("Error fetching cart:", error);
+      res.status(500).json({ error: "Failed to fetch cart" });
+    }
+  });
+
+  app.post("/api/cart/add", async (req: any, res) => {
+    try {
+      const { productId, quantity = 1, product } = req.body;
+      
+      // Initialize cart if it doesn't exist
+      if (!req.session.cart) {
+        req.session.cart = {
+          items: [],
+          total: 0,
+          count: 0
+        };
+      }
+      
+      // Check if item already exists in cart
+      const existingItemIndex = req.session.cart.items.findIndex((item: any) => 
+        item.productId === productId
+      );
+      
+      if (existingItemIndex > -1) {
+        // Update quantity if item exists
+        req.session.cart.items[existingItemIndex].quantity += quantity;
+      } else {
+        // Add new item to cart
+        req.session.cart.items.push({
+          productId,
+          quantity,
+          product: product || { id: productId, name: "Product", price: 0 },
+          addedAt: new Date().toISOString()
+        });
+      }
+      
+      // Update totals
+      req.session.cart.count = req.session.cart.items.reduce((sum: number, item: any) => 
+        sum + item.quantity, 0
+      );
+      req.session.cart.total = req.session.cart.items.reduce((sum: number, item: any) => 
+        sum + (item.product.price || 0) * item.quantity, 0
+      );
+      
+      res.json(req.session.cart);
+    } catch (error) {
+      console.error("Error adding to cart:", error);
+      res.status(500).json({ error: "Failed to add to cart" });
+    }
+  });
+
+  app.put("/api/cart/update", async (req: any, res) => {
+    try {
+      const { productId, quantity } = req.body;
+      
+      if (!req.session.cart || !req.session.cart.items) {
+        return res.status(400).json({ error: "Cart is empty" });
+      }
+      
+      const itemIndex = req.session.cart.items.findIndex((item: any) => 
+        item.productId === productId
+      );
+      
+      if (itemIndex === -1) {
+        return res.status(404).json({ error: "Item not found in cart" });
+      }
+      
+      if (quantity <= 0) {
+        // Remove item if quantity is 0 or less
+        req.session.cart.items.splice(itemIndex, 1);
+      } else {
+        // Update quantity
+        req.session.cart.items[itemIndex].quantity = quantity;
+      }
+      
+      // Recalculate totals
+      req.session.cart.count = req.session.cart.items.reduce((sum: number, item: any) => 
+        sum + item.quantity, 0
+      );
+      req.session.cart.total = req.session.cart.items.reduce((sum: number, item: any) => 
+        sum + (item.product.price || 0) * item.quantity, 0
+      );
+      
+      res.json(req.session.cart);
+    } catch (error) {
+      console.error("Error updating cart:", error);
+      res.status(500).json({ error: "Failed to update cart" });
+    }
+  });
+
+  app.delete("/api/cart/remove/:productId", async (req: any, res) => {
+    try {
+      const { productId } = req.params;
+      
+      if (!req.session.cart || !req.session.cart.items) {
+        return res.status(400).json({ error: "Cart is empty" });
+      }
+      
+      req.session.cart.items = req.session.cart.items.filter((item: any) => 
+        item.productId !== productId
+      );
+      
+      // Recalculate totals
+      req.session.cart.count = req.session.cart.items.reduce((sum: number, item: any) => 
+        sum + item.quantity, 0
+      );
+      req.session.cart.total = req.session.cart.items.reduce((sum: number, item: any) => 
+        sum + (item.product.price || 0) * item.quantity, 0
+      );
+      
+      res.json(req.session.cart);
+    } catch (error) {
+      console.error("Error removing from cart:", error);
+      res.status(500).json({ error: "Failed to remove from cart" });
+    }
+  });
+
+  app.delete("/api/cart/clear", async (req: any, res) => {
+    try {
+      req.session.cart = {
+        items: [],
+        total: 0,
+        count: 0
+      };
+      res.json(req.session.cart);
+    } catch (error) {
+      console.error("Error clearing cart:", error);
+      res.status(500).json({ error: "Failed to clear cart" });
+    }
+  });
+
   // Register luxury management routes
   registerLuxuryRoutes(app);
   
