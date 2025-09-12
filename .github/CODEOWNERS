@@ -1,0 +1,115 @@
+# CODEOWNERS file for PERSONA Fashion Platform
+# This file defines who is responsible for code in this repository.
+# These owners will be the default reviewers for pull requests.
+# Order is important; the last matching pattern takes precedence.
+
+# Default owners for everything in the repo
+* @persona-fashion/engineering-team
+
+# Frontend code owners
+/client/ @persona-fashion/frontend-team
+/client/src/components/ @persona-fashion/ui-team @persona-fashion/frontend-team
+/client/src/pages/ @persona-fashion/frontend-team
+/client/src/lib/ @persona-fashion/frontend-architects
+*.tsx @persona-fashion/frontend-team
+*.css @persona-fashion/ui-team
+*.scss @persona-fashion/ui-team
+
+# Backend code owners
+/server/ @persona-fashion/backend-team
+/server/routes/ @persona-fashion/api-team @persona-fashion/backend-team
+/server/middleware/ @persona-fashion/security-team @persona-fashion/backend-team
+/server/services/ @persona-fashion/backend-architects
+*.ts @persona-fashion/backend-team
+/shared/ @persona-fashion/backend-team @persona-fashion/frontend-team
+
+# Database and data layer
+/server/db.ts @persona-fashion/database-team @persona-fashion/backend-architects
+/server/storage.ts @persona-fashion/database-team
+/shared/schema.ts @persona-fashion/database-team @persona-fashion/backend-architects
+drizzle.config.ts @persona-fashion/database-team
+**/migrations/ @persona-fashion/database-team @persona-fashion/backend-architects
+
+# Infrastructure and DevOps
+/.github/ @persona-fashion/devops-team
+/k8s/ @persona-fashion/devops-team @persona-fashion/platform-team
+/helm/ @persona-fashion/devops-team @persona-fashion/platform-team
+Dockerfile @persona-fashion/devops-team @persona-fashion/security-team
+docker-compose*.yml @persona-fashion/devops-team
+*.yml @persona-fashion/devops-team
+*.yaml @persona-fashion/devops-team
+
+# Security-sensitive files
+/server/middleware/security.ts @persona-fashion/security-team
+/server/replitAuth.ts @persona-fashion/security-team @persona-fashion/backend-architects
+**/auth* @persona-fashion/security-team
+**/security* @persona-fashion/security-team
+.env* @persona-fashion/security-team @persona-fashion/devops-team
+
+# Configuration files
+package.json @persona-fashion/engineering-leads
+package-lock.json @persona-fashion/engineering-leads
+tsconfig.json @persona-fashion/engineering-architects
+vite.config.ts @persona-fashion/frontend-architects
+tailwind.config.ts @persona-fashion/ui-team
+postcss.config.js @persona-fashion/ui-team
+
+# Documentation
+*.md @persona-fashion/documentation-team
+/docs/ @persona-fashion/documentation-team
+README.md @persona-fashion/engineering-leads @persona-fashion/documentation-team
+CONTRIBUTING.md @persona-fashion/engineering-leads
+LICENSE @persona-fashion/legal-team @persona-fashion/engineering-leads
+
+# Test files
+**/*.test.ts @persona-fashion/qa-team
+**/*.test.tsx @persona-fashion/qa-team
+**/*.spec.ts @persona-fashion/qa-team
+**/*.spec.tsx @persona-fashion/qa-team
+**/tests/ @persona-fashion/qa-team
+**/test/ @persona-fashion/qa-team
+**/__tests__/ @persona-fashion/qa-team
+
+# AI and ML features
+/server/aiRevenueOptimization.ts @persona-fashion/ai-team @persona-fashion/backend-architects
+/server/trendPredictionService.ts @persona-fashion/ai-team
+/server/celebrityOutfitScanner.ts @persona-fashion/ai-team
+/server/fashionMediaService.ts @persona-fashion/ai-team
+/client/src/components/ai-*.tsx @persona-fashion/ai-team @persona-fashion/frontend-team
+
+# Revenue and monetization
+/server/premiumAffiliateSystem.ts @persona-fashion/revenue-team @persona-fashion/backend-architects
+/server/luxuryAffiliateService.ts @persona-fashion/revenue-team
+/server/stripeService.ts @persona-fashion/payments-team @persona-fashion/security-team
+/server/revenueTracking.ts @persona-fashion/revenue-team @persona-fashion/analytics-team
+
+# Performance and optimization
+/server/cache*.ts @persona-fashion/performance-team
+/server/enterpriseCaching.ts @persona-fashion/performance-team @persona-fashion/backend-architects
+/server/performanceMonitor.ts @persona-fashion/performance-team @persona-fashion/devops-team
+/server/databaseOptimizer.ts @persona-fashion/database-team @persona-fashion/performance-team
+
+# External integrations
+/server/marketplaceIntegrations.ts @persona-fashion/integrations-team
+/server/productApiIntegrations.ts @persona-fashion/integrations-team
+/server/newsApiService.ts @persona-fashion/integrations-team
+/server/socialMediaService.ts @persona-fashion/social-team @persona-fashion/integrations-team
+
+# WebSocket and real-time features
+/server/websocketHandler.ts @persona-fashion/realtime-team @persona-fashion/backend-team
+/client/src/hooks/use*WebSocket.ts @persona-fashion/realtime-team @persona-fashion/frontend-team
+
+# Critical business logic - requires multiple reviewers
+/server/routes/shop.ts @persona-fashion/backend-leads @persona-fashion/product-team
+/server/routes/creators.ts @persona-fashion/backend-leads @persona-fashion/product-team
+/client/src/pages/checkout.tsx @persona-fashion/frontend-leads @persona-fashion/payments-team @persona-fashion/security-team
+/client/src/pages/cart.tsx @persona-fashion/frontend-leads @persona-fashion/product-team
+
+# Third-party service configurations
+*sendgrid* @persona-fashion/email-team @persona-fashion/backend-team
+*stripe* @persona-fashion/payments-team @persona-fashion/security-team
+*openai* @persona-fashion/ai-team @persona-fashion/backend-team
+*anthropic* @persona-fashion/ai-team @persona-fashion/backend-team
+
+# Emergency hotfix approval (requires senior engineers)
+HOTFIX* @persona-fashion/senior-engineers @persona-fashion/engineering-leads

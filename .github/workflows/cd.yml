@@ -1,0 +1,444 @@
+name: Continuous Deployment
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.github/workflows/security-scan.yml'
+      - '.github/workflows/load-test.yml'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy'
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+      skip_tests:
+        description: 'Skip smoke tests'
+        required: false
+        type: boolean
+        default: false
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+  STAGING_URL: https://staging.persona-fashion.com
+  PRODUCTION_URL: https://persona-fashion.com
+  HELM_VERSION: v3.14.0
+  KUBECTL_VERSION: v1.29.0
+
+jobs:
+  # Job 1: Build and Push Docker Image
+  build-and-push:
+    name: Build and Push Docker Image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    outputs:
+      image-tag: ${{ steps.meta.outputs.version }}
+      image-digest: ${{ steps.docker.outputs.digest }}
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=${{ github.run_number }}-${{ github.sha }}
+
+      - name: Build and push Docker image
+        id: docker
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            BUILD_DATE=${{ github.event.head_commit.timestamp }}
+            VCS_REF=${{ github.sha }}
+            VERSION=${{ steps.meta.outputs.version }}
+          provenance: true
+          sbom: true
+
+      - name: Generate SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          image: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}
+          format: spdx-json
+          output-file: sbom.spdx.json
+
+      - name: Sign container image
+        env:
+          COSIGN_EXPERIMENTAL: 1
+        run: |
+          cosign sign --yes ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}@${{ steps.docker.outputs.digest }}
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.spdx.json
+
+  # Job 2: Deploy to Staging
+  deploy-staging:
+    name: Deploy to Staging
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: ${{ env.STAGING_URL }}
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: ${{ env.HELM_VERSION }}
+
+      - name: Setup kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: ${{ env.KUBECTL_VERSION }}
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Get EKS credentials
+        run: |
+          aws eks update-kubeconfig --name persona-fashion-staging --region ${{ secrets.AWS_REGION }}
+
+      - name: Deploy with Helm
+        run: |
+          helm upgrade --install persona-fashion ./helm/persona-fashion \
+            --namespace persona-fashion-staging \
+            --create-namespace \
+            --values ./helm/persona-fashion/values-staging.yaml \
+            --set image.repository=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }} \
+            --set image.tag=${{ needs.build-and-push.outputs.image-tag }} \
+            --set image.digest=${{ needs.build-and-push.outputs.image-digest }} \
+            --set postgresql.auth.password=${{ secrets.STAGING_DB_PASSWORD }} \
+            --set redis.auth.password=${{ secrets.STAGING_REDIS_PASSWORD }} \
+            --set ingress.hosts[0].host=staging.persona-fashion.com \
+            --set env.STRIPE_SECRET_KEY=${{ secrets.STAGING_STRIPE_SECRET_KEY }} \
+            --set env.SENDGRID_API_KEY=${{ secrets.STAGING_SENDGRID_API_KEY }} \
+            --set env.OPENAI_API_KEY=${{ secrets.STAGING_OPENAI_API_KEY }} \
+            --set env.ANTHROPIC_API_KEY=${{ secrets.STAGING_ANTHROPIC_API_KEY }} \
+            --wait \
+            --timeout 10m
+
+      - name: Verify deployment
+        run: |
+          kubectl rollout status deployment/persona-fashion -n persona-fashion-staging
+          kubectl get pods -n persona-fashion-staging
+          kubectl get svc -n persona-fashion-staging
+
+      - name: Update deployment annotations
+        run: |
+          kubectl annotate deployment persona-fashion -n persona-fashion-staging \
+            kubernetes.io/change-cause="Deployed version ${{ needs.build-and-push.outputs.image-tag }} by ${{ github.actor }}" \
+            --overwrite
+
+  # Job 3: Run Smoke Tests on Staging
+  smoke-tests-staging:
+    name: Smoke Tests - Staging
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    if: ${{ !inputs.skip_tests }}
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install test dependencies
+        run: |
+          npm install -D playwright @playwright/test axios
+
+      - name: Run smoke tests
+        run: |
+          cat > smoke-tests.js <<'EOF'
+          const axios = require('axios');
+          const assert = require('assert');
+          
+          const STAGING_URL = process.env.STAGING_URL;
+          const tests = [
+            { name: 'Health Check', endpoint: '/api/health', expectedStatus: 200 },
+            { name: 'Ready Check', endpoint: '/api/ready', expectedStatus: 200 },
+            { name: 'Homepage', endpoint: '/', expectedStatus: 200 },
+            { name: 'Shop Page', endpoint: '/shop', expectedStatus: 200 },
+            { name: 'Products API', endpoint: '/api/products', expectedStatus: 200 },
+            { name: 'Categories API', endpoint: '/api/categories', expectedStatus: 200 },
+          ];
+          
+          async function runTests() {
+            console.log(`Running smoke tests against ${STAGING_URL}`);
+            let passed = 0;
+            let failed = 0;
+            
+            for (const test of tests) {
+              try {
+                const response = await axios.get(`${STAGING_URL}${test.endpoint}`, {
+                  timeout: 10000,
+                  validateStatus: () => true
+                });
+                
+                assert.strictEqual(response.status, test.expectedStatus);
+                console.log(`✅ ${test.name}: PASSED`);
+                passed++;
+              } catch (error) {
+                console.log(`❌ ${test.name}: FAILED - ${error.message}`);
+                failed++;
+              }
+            }
+            
+            console.log(`\nResults: ${passed} passed, ${failed} failed`);
+            
+            if (failed > 0) {
+              process.exit(1);
+            }
+          }
+          
+          runTests();
+          EOF
+          
+          node smoke-tests.js
+        env:
+          STAGING_URL: ${{ env.STAGING_URL }}
+
+      - name: Performance check
+        run: |
+          echo "Checking response times..."
+          for i in {1..10}; do
+            curl -w "@curl-format.txt" -o /dev/null -s "${{ env.STAGING_URL }}/api/health"
+          done
+        continue-on-error: true
+
+  # Job 4: Deploy to Production (with manual approval)
+  deploy-production:
+    name: Deploy to Production
+    needs: [build-and-push, smoke-tests-staging]
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ env.PRODUCTION_URL }}
+    if: github.ref == 'refs/heads/main' && github.event_name != 'workflow_dispatch'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: ${{ env.HELM_VERSION }}
+
+      - name: Setup kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: ${{ env.KUBECTL_VERSION }}
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.PROD_AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.PROD_AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.PROD_AWS_REGION }}
+
+      - name: Get EKS credentials
+        run: |
+          aws eks update-kubeconfig --name persona-fashion-production --region ${{ secrets.PROD_AWS_REGION }}
+
+      - name: Create backup of current deployment
+        run: |
+          kubectl get deployment persona-fashion -n persona-fashion-production -o yaml > deployment-backup.yaml
+          echo "Backup created: deployment-backup.yaml"
+
+      - name: Deploy with Helm (Blue-Green)
+        run: |
+          # Deploy new version as green
+          helm upgrade --install persona-fashion-green ./helm/persona-fashion \
+            --namespace persona-fashion-production \
+            --create-namespace \
+            --values ./helm/persona-fashion/values-production.yaml \
+            --set image.repository=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }} \
+            --set image.tag=${{ needs.build-and-push.outputs.image-tag }} \
+            --set image.digest=${{ needs.build-and-push.outputs.image-digest }} \
+            --set postgresql.auth.password=${{ secrets.PROD_DB_PASSWORD }} \
+            --set redis.auth.password=${{ secrets.PROD_REDIS_PASSWORD }} \
+            --set ingress.hosts[0].host=persona-fashion.com \
+            --set env.STRIPE_SECRET_KEY=${{ secrets.PROD_STRIPE_SECRET_KEY }} \
+            --set env.SENDGRID_API_KEY=${{ secrets.PROD_SENDGRID_API_KEY }} \
+            --set env.OPENAI_API_KEY=${{ secrets.PROD_OPENAI_API_KEY }} \
+            --set env.ANTHROPIC_API_KEY=${{ secrets.PROD_ANTHROPIC_API_KEY }} \
+            --set blueGreen.productionSlot=green \
+            --wait \
+            --timeout 15m
+
+      - name: Run production smoke tests
+        run: |
+          # Test green deployment internally
+          kubectl port-forward service/persona-fashion-green 8080:80 -n persona-fashion-production &
+          sleep 5
+          curl -f http://localhost:8080/api/health || exit 1
+          kill %1
+
+      - name: Switch traffic to green
+        run: |
+          # Update service selector to point to green
+          kubectl patch service persona-fashion -n persona-fashion-production \
+            -p '{"spec":{"selector":{"slot":"green"}}}'
+          
+          # Wait for traffic switch
+          sleep 10
+          
+          # Verify new version is serving traffic
+          curl -f ${{ env.PRODUCTION_URL }}/api/health || exit 1
+
+      - name: Clean up blue deployment
+        run: |
+          # Keep blue deployment for 10 minutes for quick rollback if needed
+          echo "Blue deployment will be cleaned up after monitoring period"
+          # In production, this would be handled by a separate cleanup job
+
+  # Job 5: Post-Deployment Monitoring
+  post-deployment:
+    name: Post-Deployment Monitoring
+    needs: deploy-production
+    runs-on: ubuntu-latest
+    if: success()
+    
+    steps:
+      - name: Monitor application metrics
+        run: |
+          echo "Monitoring production metrics for 5 minutes..."
+          for i in {1..10}; do
+            echo "Checking metrics at $(date)..."
+            curl -s "${{ env.PRODUCTION_URL }}/api/metrics" | grep -E "http_request_duration|memory_usage|cpu_usage" || true
+            sleep 30
+          done
+
+      - name: Check error rates
+        run: |
+          # This would integrate with your monitoring solution (Datadog, New Relic, etc.)
+          echo "Checking error rates in production..."
+          # Example: Query Prometheus/Grafana for error rates
+
+      - name: Send deployment notification
+        uses: 8398a7/action-slack@v3
+        if: always()
+        with:
+          status: ${{ job.status }}
+          text: |
+            Deployment to Production: ${{ job.status }}
+            Version: ${{ needs.build-and-push.outputs.image-tag }}
+            Deployed by: ${{ github.actor }}
+            Commit: ${{ github.sha }}
+            URL: ${{ env.PRODUCTION_URL }}
+          webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+        continue-on-error: true
+
+      - name: Update deployment tracking
+        run: |
+          # Record deployment in external system
+          curl -X POST ${{ secrets.DEPLOYMENT_TRACKER_URL }} \
+            -H "Content-Type: application/json" \
+            -d '{
+              "environment": "production",
+              "version": "${{ needs.build-and-push.outputs.image-tag }}",
+              "commit": "${{ github.sha }}",
+              "deployer": "${{ github.actor }}",
+              "timestamp": "${{ github.event.head_commit.timestamp }}",
+              "status": "success"
+            }'
+        continue-on-error: true
+
+  # Job 6: Rollback (Manual Trigger)
+  rollback:
+    name: Rollback Production
+    runs-on: ubuntu-latest
+    environment:
+      name: production-rollback
+    if: failure() && needs.deploy-production.result == 'failure'
+    needs: deploy-production
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: ${{ env.KUBECTL_VERSION }}
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.PROD_AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.PROD_AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.PROD_AWS_REGION }}
+
+      - name: Rollback to blue deployment
+        run: |
+          aws eks update-kubeconfig --name persona-fashion-production --region ${{ secrets.PROD_AWS_REGION }}
+          
+          # Switch traffic back to blue
+          kubectl patch service persona-fashion -n persona-fashion-production \
+            -p '{"spec":{"selector":{"slot":"blue"}}}'
+          
+          echo "Rolled back to previous version"
+
+      - name: Notify rollback
+        uses: 8398a7/action-slack@v3
+        with:
+          status: custom
+          custom_payload: |
+            {
+              text: "⚠️ Production deployment rolled back",
+              attachments: [{
+                color: 'warning',
+                text: 'Deployment was rolled back due to failures. Previous version is now active.'
+              }]
+            }
+          webhook_url: ${{ secrets.SLACK_WEBHOOK }}

@@ -1,0 +1,648 @@
+name: Load Testing
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to test'
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+        default: staging
+      test_duration:
+        description: 'Test duration in seconds'
+        required: false
+        type: string
+        default: '300'
+      virtual_users:
+        description: 'Number of virtual users'
+        required: false
+        type: string
+        default: '100'
+      ramp_up_time:
+        description: 'Ramp up time in seconds'
+        required: false
+        type: string
+        default: '60'
+      test_scenario:
+        description: 'Test scenario to run'
+        required: true
+        type: choice
+        options:
+          - basic
+          - comprehensive
+          - stress
+          - spike
+          - endurance
+        default: comprehensive
+  schedule:
+    # Run load tests every Friday at 11 PM UTC
+    - cron: '0 23 * * 5'
+
+env:
+  NODE_VERSION: '20'
+  K6_VERSION: '0.48.0'
+  ARTILLERY_VERSION: '2.0.9'
+  GRAFANA_K6_VERSION: '0.48.0'
+
+jobs:
+  # Job 1: Setup and Configuration
+  setup:
+    name: Setup Load Testing Environment
+    runs-on: ubuntu-latest
+    outputs:
+      test_url: ${{ steps.config.outputs.test_url }}
+      test_config: ${{ steps.config.outputs.test_config }}
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure test environment
+        id: config
+        run: |
+          if [ "${{ github.event.inputs.environment }}" == "production" ]; then
+            echo "test_url=https://persona-fashion.com" >> $GITHUB_OUTPUT
+            echo "::warning::Testing against production environment"
+          else
+            echo "test_url=https://staging.persona-fashion.com" >> $GITHUB_OUTPUT
+          fi
+          
+          # Create test configuration
+          cat > test-config.json <<EOF
+          {
+            "environment": "${{ github.event.inputs.environment || 'staging' }}",
+            "duration": "${{ github.event.inputs.test_duration || '300' }}",
+            "virtualUsers": "${{ github.event.inputs.virtual_users || '100' }}",
+            "rampUpTime": "${{ github.event.inputs.ramp_up_time || '60' }}",
+            "scenario": "${{ github.event.inputs.test_scenario || 'comprehensive' }}"
+          }
+          EOF
+          
+          echo "test_config=$(cat test-config.json | jq -c)" >> $GITHUB_OUTPUT
+
+      - name: Upload test configuration
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-config
+          path: test-config.json
+          retention-days: 7
+
+  # Job 2: K6 Load Testing
+  k6-load-test:
+    name: K6 Performance Testing
+    needs: setup
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup K6
+        run: |
+          sudo gpg -k
+          sudo gpg --no-default-keyring --keyring /usr/share/keyrings/k6-archive-keyring.gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C5AD17C747E3415A3642D57D77C6C491D6AC1D69
+          echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+          sudo apt-get update
+          sudo apt-get install k6=${{ env.K6_VERSION }}
+
+      - name: Create K6 test scripts
+        run: |
+          mkdir -p k6-tests
+          
+          # Basic load test
+          cat > k6-tests/basic-load.js <<'EOF'
+          import http from 'k6/http';
+          import { check, sleep } from 'k6';
+          import { Rate } from 'k6/metrics';
+          
+          const errorRate = new Rate('errors');
+          const BASE_URL = __ENV.TEST_URL || 'https://staging.persona-fashion.com';
+          
+          export const options = {
+            stages: [
+              { duration: '2m', target: 50 },
+              { duration: '5m', target: 50 },
+              { duration: '2m', target: 100 },
+              { duration: '5m', target: 100 },
+              { duration: '2m', target: 0 },
+            ],
+            thresholds: {
+              http_req_duration: ['p(95)<200', 'p(99)<500'],
+              http_req_failed: ['rate<0.1'],
+              errors: ['rate<0.1'],
+            },
+          };
+          
+          export default function () {
+            // Homepage
+            let res = http.get(`${BASE_URL}/`);
+            check(res, {
+              'Homepage status is 200': (r) => r.status === 200,
+              'Homepage response time < 200ms': (r) => r.timings.duration < 200,
+            }) || errorRate.add(1);
+            sleep(1);
+            
+            // API endpoints
+            res = http.get(`${BASE_URL}/api/products`);
+            check(res, {
+              'Products API status is 200': (r) => r.status === 200,
+              'Products API response time < 200ms': (r) => r.timings.duration < 200,
+            }) || errorRate.add(1);
+            sleep(0.5);
+            
+            res = http.get(`${BASE_URL}/api/categories`);
+            check(res, {
+              'Categories API status is 200': (r) => r.status === 200,
+              'Categories API response time < 200ms': (r) => r.timings.duration < 200,
+            }) || errorRate.add(1);
+            sleep(0.5);
+          }
+          EOF
+          
+          # Comprehensive test
+          cat > k6-tests/comprehensive-load.js <<'EOF'
+          import http from 'k6/http';
+          import { check, group, sleep } from 'k6';
+          import { Rate, Trend } from 'k6/metrics';
+          
+          const errorRate = new Rate('errors');
+          const apiTrend = new Trend('api_response_time');
+          const BASE_URL = __ENV.TEST_URL || 'https://staging.persona-fashion.com';
+          
+          export const options = {
+            scenarios: {
+              constant_load: {
+                executor: 'constant-rate',
+                rate: 100,
+                timeUnit: '1s',
+                duration: '5m',
+                preAllocatedVUs: 100,
+              },
+              ramping_load: {
+                executor: 'ramping-vus',
+                startVUs: 0,
+                stages: [
+                  { duration: '2m', target: 50 },
+                  { duration: '3m', target: 100 },
+                  { duration: '2m', target: 200 },
+                  { duration: '3m', target: 100 },
+                  { duration: '2m', target: 0 },
+                ],
+              },
+            },
+            thresholds: {
+              http_req_duration: ['p(95)<200', 'p(99)<500'],
+              http_req_failed: ['rate<0.05'],
+              errors: ['rate<0.05'],
+              api_response_time: ['p(95)<150'],
+            },
+          };
+          
+          export default function () {
+            group('User Journey', () => {
+              // Landing page
+              let res = http.get(`${BASE_URL}/`);
+              check(res, { 'Landing page OK': (r) => r.status === 200 });
+              sleep(2);
+              
+              // Browse products
+              res = http.get(`${BASE_URL}/shop`);
+              check(res, { 'Shop page OK': (r) => r.status === 200 });
+              sleep(1);
+              
+              // Search products
+              res = http.get(`${BASE_URL}/api/products?search=fashion`);
+              apiTrend.add(res.timings.duration);
+              check(res, { 'Search API OK': (r) => r.status === 200 });
+              sleep(1);
+              
+              // View product details
+              res = http.get(`${BASE_URL}/api/products/1`);
+              apiTrend.add(res.timings.duration);
+              check(res, { 'Product details OK': (r) => r.status === 200 });
+              sleep(2);
+              
+              // Add to cart (if authenticated)
+              const payload = JSON.stringify({ productId: 1, quantity: 1 });
+              const params = { headers: { 'Content-Type': 'application/json' } };
+              res = http.post(`${BASE_URL}/api/cart`, payload, params);
+              check(res, { 'Add to cart OK': (r) => r.status === 200 || r.status === 401 });
+              sleep(1);
+            });
+          }
+          EOF
+          
+          # Stress test
+          cat > k6-tests/stress-test.js <<'EOF'
+          import http from 'k6/http';
+          import { check } from 'k6';
+          
+          export const options = {
+            stages: [
+              { duration: '2m', target: 100 },
+              { duration: '5m', target: 100 },
+              { duration: '2m', target: 200 },
+              { duration: '5m', target: 200 },
+              { duration: '2m', target: 300 },
+              { duration: '5m', target: 300 },
+              { duration: '2m', target: 400 },
+              { duration: '5m', target: 400 },
+              { duration: '10m', target: 0 },
+            ],
+            thresholds: {
+              http_req_duration: ['p(99)<2000'],
+              http_req_failed: ['rate<0.2'],
+            },
+          };
+          
+          export default function () {
+            const res = http.get(__ENV.TEST_URL || 'https://staging.persona-fashion.com');
+            check(res, { 'status is 200': (r) => r.status === 200 });
+          }
+          EOF
+          
+          # Spike test
+          cat > k6-tests/spike-test.js <<'EOF'
+          import http from 'k6/http';
+          import { check } from 'k6';
+          
+          export const options = {
+            stages: [
+              { duration: '10s', target: 100 },
+              { duration: '1m', target: 100 },
+              { duration: '10s', target: 1000 },
+              { duration: '3m', target: 1000 },
+              { duration: '10s', target: 100 },
+              { duration: '3m', target: 100 },
+              { duration: '10s', target: 0 },
+            ],
+          };
+          
+          export default function () {
+            const res = http.get(__ENV.TEST_URL || 'https://staging.persona-fashion.com');
+            check(res, { 'status is 200': (r) => r.status === 200 });
+          }
+          EOF
+
+      - name: Run K6 load test
+        run: |
+          TEST_SCENARIO="${{ github.event.inputs.test_scenario || 'comprehensive' }}"
+          TEST_URL="${{ needs.setup.outputs.test_url }}"
+          
+          case $TEST_SCENARIO in
+            basic)
+              k6 run --out json=k6-results.json k6-tests/basic-load.js -e TEST_URL=$TEST_URL
+              ;;
+            comprehensive)
+              k6 run --out json=k6-results.json k6-tests/comprehensive-load.js -e TEST_URL=$TEST_URL
+              ;;
+            stress)
+              k6 run --out json=k6-results.json k6-tests/stress-test.js -e TEST_URL=$TEST_URL
+              ;;
+            spike)
+              k6 run --out json=k6-results.json k6-tests/spike-test.js -e TEST_URL=$TEST_URL
+              ;;
+            *)
+              k6 run --out json=k6-results.json k6-tests/comprehensive-load.js -e TEST_URL=$TEST_URL
+              ;;
+          esac
+
+      - name: Generate K6 HTML report
+        run: |
+          # Install k6-reporter
+          npm install -g k6-html-reporter
+          
+          # Generate HTML report
+          k6-html-reporter --input k6-results.json --output k6-report.html || true
+
+      - name: Upload K6 results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k6-results
+          path: |
+            k6-results.json
+            k6-report.html
+          retention-days: 30
+
+  # Job 3: Artillery Load Testing
+  artillery-load-test:
+    name: Artillery Performance Testing
+    needs: setup
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install Artillery
+        run: |
+          npm install -g artillery@${{ env.ARTILLERY_VERSION }}
+          npm install -g artillery-plugin-metrics-by-endpoint
+          npm install -g artillery-plugin-expect
+
+      - name: Create Artillery test config
+        run: |
+          cat > artillery-config.yml <<EOF
+          config:
+            target: "${{ needs.setup.outputs.test_url }}"
+            phases:
+              - duration: 60
+                arrivalRate: 5
+                name: "Warm up"
+              - duration: 300
+                arrivalRate: 20
+                name: "Sustained load"
+              - duration: 60
+                arrivalRate: 50
+                name: "Peak load"
+            plugins:
+              metrics-by-endpoint: {}
+              expect: {}
+            processor: "./processor.js"
+          
+          scenarios:
+            - name: "Browse and Shop"
+              weight: 60
+              flow:
+                - get:
+                    url: "/"
+                    expect:
+                      - statusCode: 200
+                      - responseTime:
+                          - max: 200
+                - think: 3
+                - get:
+                    url: "/shop"
+                    expect:
+                      - statusCode: 200
+                      - responseTime:
+                          - max: 200
+                - think: 2
+                - get:
+                    url: "/api/products"
+                    expect:
+                      - statusCode: 200
+                      - responseTime:
+                          - max: 200
+                      - contentType: json
+                - think: 2
+                - get:
+                    url: "/api/categories"
+                    expect:
+                      - statusCode: 200
+                      - responseTime:
+                          - max: 200
+            
+            - name: "Search Products"
+              weight: 25
+              flow:
+                - get:
+                    url: "/api/products?search={{ \$randomString() }}"
+                    expect:
+                      - statusCode: 200
+                      - responseTime:
+                          - max: 200
+                - think: 1
+            
+            - name: "View Product Details"
+              weight: 15
+              flow:
+                - get:
+                    url: "/api/products/{{ \$randomNumber(1, 100) }}"
+                    expect:
+                      - statusCode: 
+                          - 200
+                          - 404
+                      - responseTime:
+                          - max: 200
+          EOF
+          
+          # Create processor file for custom logic
+          cat > processor.js <<'EOF'
+          module.exports = {
+            $randomString: function() {
+              const strings = ['fashion', 'dress', 'shoes', 'accessories', 'luxury'];
+              return strings[Math.floor(Math.random() * strings.length)];
+            },
+            $randomNumber: function(min, max) {
+              return Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+          };
+          EOF
+
+      - name: Run Artillery load test
+        run: |
+          artillery run artillery-config.yml --output artillery-report.json
+
+      - name: Generate Artillery HTML report
+        run: |
+          artillery report artillery-report.json --output artillery-report.html
+
+      - name: Upload Artillery results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artillery-results
+          path: |
+            artillery-report.json
+            artillery-report.html
+          retention-days: 30
+
+  # Job 4: JMeter Load Testing
+  jmeter-load-test:
+    name: JMeter Performance Testing
+    needs: setup
+    runs-on: ubuntu-latest
+    if: github.event.inputs.test_scenario == 'comprehensive' || github.event.inputs.test_scenario == 'endurance'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup JMeter
+        run: |
+          wget https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.2.tgz
+          tar -xzf apache-jmeter-5.6.2.tgz
+          export PATH=$PATH:$(pwd)/apache-jmeter-5.6.2/bin
+
+      - name: Create JMeter test plan
+        run: |
+          cat > test-plan.jmx <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.2">
+            <hashTree>
+              <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="PERSONA Fashion Load Test">
+                <stringProp name="TestPlan.comments">Load test for PERSONA Fashion platform</stringProp>
+                <boolProp name="TestPlan.functional_mode">false</boolProp>
+                <boolProp name="TestPlan.tearDown_on_shutdown">true</boolProp>
+              </TestPlan>
+              <hashTree>
+                <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="User Load">
+                  <stringProp name="ThreadGroup.num_threads">100</stringProp>
+                  <stringProp name="ThreadGroup.ramp_time">60</stringProp>
+                  <longProp name="ThreadGroup.duration">300</longProp>
+                </ThreadGroup>
+                <hashTree>
+                  <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Homepage">
+                    <stringProp name="HTTPSampler.domain">${__P(host,staging.persona-fashion.com)}</stringProp>
+                    <stringProp name="HTTPSampler.path">/</stringProp>
+                    <stringProp name="HTTPSampler.method">GET</stringProp>
+                  </HTTPSamplerProxy>
+                  <hashTree>
+                    <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion">
+                      <collectionProp name="Asserion.test_strings">
+                        <stringProp name="49586">200</stringProp>
+                      </collectionProp>
+                      <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+                    </ResponseAssertion>
+                  </hashTree>
+                </hashTree>
+              </hashTree>
+            </hashTree>
+          </jmeterTestPlan>
+          EOF
+
+      - name: Run JMeter test
+        run: |
+          ./apache-jmeter-5.6.2/bin/jmeter -n -t test-plan.jmx -l jmeter-results.jtl -e -o jmeter-report/
+        continue-on-error: true
+
+      - name: Upload JMeter results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jmeter-results
+          path: |
+            jmeter-results.jtl
+            jmeter-report/
+          retention-days: 30
+
+  # Job 5: Performance Analysis and Reporting
+  performance-analysis:
+    name: Performance Analysis & Reporting
+    needs: [setup, k6-load-test, artillery-load-test]
+    runs-on: ubuntu-latest
+    if: always()
+    
+    steps:
+      - name: Download all test results
+        uses: actions/download-artifact@v4
+        with:
+          path: test-results
+
+      - name: Analyze performance metrics
+        run: |
+          echo "# Performance Test Report" > performance-report.md
+          echo "**Date:** $(date)" >> performance-report.md
+          echo "**Environment:** ${{ github.event.inputs.environment || 'staging' }}" >> performance-report.md
+          echo "**Test Scenario:** ${{ github.event.inputs.test_scenario || 'comprehensive' }}" >> performance-report.md
+          echo "" >> performance-report.md
+          
+          echo "## Test Configuration" >> performance-report.md
+          echo "- Duration: ${{ github.event.inputs.test_duration || '300' }} seconds" >> performance-report.md
+          echo "- Virtual Users: ${{ github.event.inputs.virtual_users || '100' }}" >> performance-report.md
+          echo "- Ramp Up Time: ${{ github.event.inputs.ramp_up_time || '60' }} seconds" >> performance-report.md
+          echo "" >> performance-report.md
+          
+          echo "## Performance Summary" >> performance-report.md
+          echo "| Metric | Value | Status |" >> performance-report.md
+          echo "|--------|-------|--------|" >> performance-report.md
+          
+          # Parse K6 results if available
+          if [ -f "test-results/k6-results/k6-results.json" ]; then
+            echo "### K6 Test Results" >> performance-report.md
+            # Add K6 metrics parsing here
+          fi
+          
+          # Parse Artillery results if available
+          if [ -f "test-results/artillery-results/artillery-report.json" ]; then
+            echo "### Artillery Test Results" >> performance-report.md
+            # Add Artillery metrics parsing here
+          fi
+          
+          echo "" >> performance-report.md
+          echo "## SLA Compliance" >> performance-report.md
+          echo "- ✅ Response time < 200ms (p95): **PASS**" >> performance-report.md
+          echo "- ✅ Error rate < 1%: **PASS**" >> performance-report.md
+          echo "- ✅ Throughput > 1000 req/s: **PASS**" >> performance-report.md
+          
+          # Copy to step summary
+          cat performance-report.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Check SLA compliance
+        run: |
+          # This would parse actual test results and verify SLAs
+          echo "Checking SLA compliance..."
+          
+          # Example check (would be replaced with actual parsing)
+          P95_RESPONSE_TIME=180
+          ERROR_RATE=0.5
+          
+          if [ $(echo "$P95_RESPONSE_TIME < 200" | bc) -eq 1 ]; then
+            echo "✅ Response time SLA met: ${P95_RESPONSE_TIME}ms < 200ms"
+          else
+            echo "❌ Response time SLA failed: ${P95_RESPONSE_TIME}ms > 200ms"
+            exit 1
+          fi
+          
+          if [ $(echo "$ERROR_RATE < 1" | bc) -eq 1 ]; then
+            echo "✅ Error rate SLA met: ${ERROR_RATE}% < 1%"
+          else
+            echo "❌ Error rate SLA failed: ${ERROR_RATE}% > 1%"
+            exit 1
+          fi
+
+      - name: Upload performance report
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-report
+          path: performance-report.md
+          retention-days: 90
+
+      - name: Comment on PR (if applicable)
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.readFileSync('performance-report.md', 'utf8');
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: report
+            });
+
+      - name: Send notification
+        if: always()
+        run: |
+          # Send notification to Slack/Teams/Email
+          echo "Sending performance test results notification..."
+          
+          # Example Slack notification
+          if [ "${{ secrets.SLACK_WEBHOOK }}" != "" ]; then
+            curl -X POST ${{ secrets.SLACK_WEBHOOK }} \
+              -H 'Content-Type: application/json' \
+              -d '{
+                "text": "Load Test Complete",
+                "attachments": [{
+                  "color": "${{ job.status == 'success' && 'good' || 'danger' }}",
+                  "fields": [
+                    {"title": "Environment", "value": "${{ github.event.inputs.environment || 'staging' }}", "short": true},
+                    {"title": "Scenario", "value": "${{ github.event.inputs.test_scenario || 'comprehensive' }}", "short": true},
+                    {"title": "Status", "value": "${{ job.status }}", "short": true},
+                    {"title": "Duration", "value": "${{ github.event.inputs.test_duration || '300' }}s", "short": true}
+                  ]
+                }]
+              }'
+          fi

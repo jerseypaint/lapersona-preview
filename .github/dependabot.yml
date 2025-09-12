@@ -1,0 +1,121 @@
+version: 2
+updates:
+  # Enable version updates for npm
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 10
+    target-branch: "develop"
+    labels:
+      - "dependencies"
+      - "automated"
+    reviewers:
+      - "engineering-team"
+    assignees:
+      - "devops-team"
+    commit-message:
+      prefix: "chore"
+      prefix-development: "chore"
+      include: "scope"
+    ignore:
+      # Ignore major version updates for critical packages
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+    groups:
+      # Group all minor and patch updates together
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      # Group all @radix-ui packages
+      radix-ui:
+        patterns:
+          - "@radix-ui/*"
+      # Group all @types packages
+      types:
+        patterns:
+          - "@types/*"
+      # Group all testing dependencies
+      testing:
+        patterns:
+          - "*test*"
+          - "*jest*"
+          - "*playwright*"
+      # Group all linting and formatting tools
+      linting:
+        patterns:
+          - "eslint*"
+          - "prettier*"
+          - "*lint*"
+
+  # Enable version updates for Docker
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "03:00"
+      timezone: "UTC"
+    labels:
+      - "docker"
+      - "dependencies"
+      - "automated"
+    reviewers:
+      - "devops-team"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  # Enable version updates for GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "wednesday"
+      time: "03:00"
+      timezone: "UTC"
+    labels:
+      - "github-actions"
+      - "dependencies"
+      - "automated"
+    reviewers:
+      - "devops-team"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    groups:
+      # Group all GitHub Actions updates
+      actions:
+        patterns:
+          - "*"
+
+  # Kubernetes/Helm dependencies (if using external charts)
+  - package-ecosystem: "docker"
+    directory: "/k8s"
+    schedule:
+      interval: "monthly"
+      day: "sunday"
+      time: "03:00"
+      timezone: "UTC"
+    labels:
+      - "kubernetes"
+      - "dependencies"
+      - "automated"
+    reviewers:
+      - "devops-team"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+# Security updates are always created immediately
+# regardless of any schedule restrictions
