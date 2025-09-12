@@ -4,6 +4,8 @@ import express from "express";
 import { websocketHandler } from "./websocketHandler";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { getPoolStats } from "./db";
+import { getDatabaseMetrics, performHealthCheck, getCacheStats, getQueryStats } from "./databaseOptimizations";
 import shopRoutes from "./routes/shop";
 import { productAggregator } from "./productAggregationService";
 import { marketplaceService } from "./marketplaceIntegrations";
@@ -5574,6 +5576,94 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/health/ready", healthCheckService.readiness);
   app.get("/health/live", healthCheckService.liveness);
   app.get("/metrics", healthCheckService.metrics);
+
+  // Database monitoring endpoints
+  app.get("/api/db/pool-stats", async (req, res) => {
+    try {
+      const stats = getPoolStats();
+      res.json({
+        success: true,
+        data: stats,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error: any) {
+      console.error("Error fetching pool stats:", error);
+      res.status(500).json({ 
+        success: false, 
+        error: "Failed to fetch pool statistics" 
+      });
+    }
+  });
+
+  app.get("/api/db/metrics", async (req, res) => {
+    try {
+      const metrics = getDatabaseMetrics();
+      res.json({
+        success: true,
+        data: metrics,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error: any) {
+      console.error("Error fetching database metrics:", error);
+      res.status(500).json({ 
+        success: false, 
+        error: "Failed to fetch database metrics" 
+      });
+    }
+  });
+
+  app.get("/api/db/health", async (req, res) => {
+    try {
+      const health = await performHealthCheck();
+      const statusCode = health.status === 'healthy' ? 200 : 503;
+      res.status(statusCode).json({
+        success: health.status === 'healthy',
+        data: health,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error: any) {
+      console.error("Error performing health check:", error);
+      res.status(503).json({ 
+        success: false, 
+        error: "Health check failed",
+        details: error.message
+      });
+    }
+  });
+
+  app.get("/api/db/cache-stats", async (req, res) => {
+    try {
+      const cacheStats = getCacheStats();
+      res.json({
+        success: true,
+        data: cacheStats,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error: any) {
+      console.error("Error fetching cache stats:", error);
+      res.status(500).json({ 
+        success: false, 
+        error: "Failed to fetch cache statistics" 
+      });
+    }
+  });
+
+  app.get("/api/db/query-stats", async (req, res) => {
+    try {
+      const queryStats = getQueryStats();
+      res.json({
+        success: true,
+        data: queryStats,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error: any) {
+      console.error("Error fetching query stats:", error);
+      res.status(500).json({ 
+        success: false, 
+        error: "Failed to fetch query statistics" 
+      });
+    }
+  });
 
   // Performance testing endpoints (only in development)
   if (process.env.NODE_ENV !== 'production') {

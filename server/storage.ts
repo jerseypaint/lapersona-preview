@@ -28,6 +28,7 @@ import {
 } from "@shared/schema";
 import { db, checkDatabaseHealth, getPoolStats } from "./db";
 import { CircuitBreaker, RetryManager, TimeoutManager } from "./resilience";
+import { executePreparedStatement, clearCache, dbOptimizations } from "./databaseOptimizations";
 
 // Circuit breaker for database operations
 const dbCircuitBreaker = new CircuitBreaker('database', {
@@ -76,13 +77,16 @@ async function withRetry<T>(operation: () => Promise<T>, maxRetries = 5): Promis
   });
 }
 
-// Connection pool monitoring
+// Connection pool monitoring with enhanced metrics
 setInterval(async () => {
   const stats = getPoolStats();
   if (stats.waitingCount > 10) {
     console.warn(`Database pool pressure detected: ${stats.waitingCount} connections waiting`);
   }
-  if (stats.idleCount === 0 && stats.totalCount >= 100) {
+  if (stats.utilizationPercent > 80) {
+    console.warn(`High pool utilization: ${stats.utilizationPercent}%`);
+  }
+  if (stats.idleCount === 0 && stats.totalCount >= 20) {
     console.error('Database pool exhausted! All connections in use.');
   }
 }, 5000);
