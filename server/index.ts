@@ -1,7 +1,6 @@
 import * as Sentry from "@sentry/node";
 import express, { type Request, Response, NextFunction } from "express";
 import compression from "compression";
-import helmet from "helmet";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { seedFashionData } from "./seedFashionData";
@@ -12,12 +11,12 @@ import { productAggregator } from "./productAggregationService";
 import { marketplaceService } from "./marketplaceIntegrations";
 import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
 import { performanceMonitor } from "./performanceMonitor";
-import { generalRateLimit } from "./rateLimiter";
 import { timeoutManager } from "./resilience";
 import { initializeAsosProducts } from "./asosProductService";
 import { initializeLuxuryProducts } from "./luxuryAffiliateService";
 import { initializeFashionMedia } from "./fashionMediaService";
 import { initializeSocialMedia } from "./socialMediaService";
+import { configureSecurity } from "./middleware/security";
 import path from "path";
 
 // Initialize Sentry for error tracking and performance monitoring
@@ -80,20 +79,15 @@ if (process.env.SENTRY_DSN && Sentry.Handlers) {
   }
 }
 
-// Security middleware
-app.use(helmet({
-  contentSecurityPolicy: false, // Disable for development
-  crossOriginEmbedderPolicy: false
-}));
+// Configure comprehensive security middleware
+// This includes Helmet, CSP, CORS, HSTS, input sanitization, and more
+configureSecurity(app);
 
 // Compression middleware
 app.use(compression());
 
 // Performance monitoring
 app.use(performanceMonitor.middleware());
-
-// Global rate limiting
-app.use(generalRateLimit);
 
 // Request timeout handling
 app.use(timeoutManager.timeoutMiddleware(30000));

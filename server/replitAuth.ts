@@ -1,5 +1,6 @@
 import * as client from "openid-client";
 import { Strategy, type VerifyFunction } from "openid-client/passport";
+import crypto from "crypto";
 
 import passport from "passport";
 import session from "express-session";
@@ -42,16 +43,26 @@ export function getSession() {
   });
 
   return session({
+    name: 'persona.sid', // Custom session name instead of default 'connect.sid'
     secret: process.env.SESSION_SECRET!,
     store: sessionStore,
     resave: false,
     saveUninitialized: false,
     rolling: true, // Reset expiry on activity
     cookie: {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      httpOnly: true, // Prevent XSS attacks
+      secure: process.env.NODE_ENV === 'production', // HTTPS only in production
+      sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax', // CSRF protection
       maxAge: sessionTtl,
+      path: '/', // Cookie available to entire site
+      domain: undefined // Let browser handle domain
     },
+    // Additional security settings
+    proxy: process.env.NODE_ENV === 'production', // Trust proxy in production
+    genid: () => {
+      // Generate secure session IDs
+      return crypto.randomBytes(32).toString('hex');
+    }
   });
 }
 
@@ -78,7 +89,8 @@ async function upsertUser(
 }
 
 export async function setupAuth(app: Express) {
-  app.set("trust proxy", 1);
+  // Trust proxy settings for accurate IP and secure cookies
+  app.set("trust proxy", process.env.NODE_ENV === 'production' ? true : 1);
   app.use(getSession());
   app.use(passport.initialize());
   app.use(passport.session());
