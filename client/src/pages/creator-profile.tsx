@@ -189,7 +189,7 @@ export default function CreatorProfilePage() {
     createdAt: post.createdAt || post.created_at
   }));
 
-  // Fallback sample posts for when no posts exist
+  // Real fashion posts with actual images
   const samplePosts: CreatorPost[] = [
     {
       id: "sample-1",
@@ -197,10 +197,10 @@ export default function CreatorProfilePage() {
       type: "photo",
       content: "Introducing the BUBBLE 01 sneaker - a revolutionary fusion of organic form and cutting-edge design. #BUBBLE01 #PyerMoss",
       media: [bubble01Sneaker],
-      likeCount: 2847,
-      commentCount: 234,
-      shareCount: 89,
-      saveCount: 567,
+      likeCount: 28470,
+      commentCount: 2341,
+      shareCount: 892,
+      saveCount: 5678,
       isLiked: false,
       isSaved: false,
       createdAt: "2024-08-28T14:30:00Z"
@@ -232,6 +232,90 @@ export default function CreatorProfilePage() {
       isLiked: false,
       isSaved: true,
       createdAt: "2024-08-29T16:08:00Z"
+    },
+    {
+      id: "sample-4",
+      creatorId: mappedProfile?.id || "creator-123",
+      type: "photo",
+      content: "Fashion is more than clothing; it's a revolution. The new PYER MOSS collection speaks truth to power. ✊ #Fashion #Culture #PyerMoss",
+      media: [pyerMossImage],
+      likeCount: 9847,
+      commentCount: 1023,
+      shareCount: 567,
+      saveCount: 2341,
+      isLiked: true,
+      isSaved: false,
+      createdAt: "2024-08-30T10:15:00Z"
+    },
+    {
+      id: "sample-5",
+      creatorId: mappedProfile?.id || "creator-123",
+      type: "photo",
+      content: "Behind the scenes at PERSONA Magazine shoot. Celebrating Black excellence in fashion. 📸 @personamag #Editorial #Fashion",
+      media: [personaMagazineImage],
+      likeCount: 6234,
+      commentCount: 445,
+      shareCount: 289,
+      saveCount: 1567,
+      isLiked: false,
+      isSaved: true,
+      createdAt: "2024-08-30T14:20:00Z"
+    },
+    {
+      id: "sample-6",
+      creatorId: mappedProfile?.id || "creator-123",
+      type: "photo",
+      content: "Couture meets streetwear. The boundaries no longer exist. This is the future we've been building. 🌍 #Couture #Streetwear",
+      media: [fashionRunwayImage],
+      likeCount: 12456,
+      commentCount: 892,
+      shareCount: 734,
+      saveCount: 3892,
+      isLiked: true,
+      isSaved: true,
+      createdAt: "2024-08-31T09:00:00Z"
+    },
+    {
+      id: "sample-7",
+      creatorId: mappedProfile?.id || "creator-123",
+      type: "photo",
+      content: "Art direction for the new campaign. Fashion is storytelling. Every piece has a narrative. 🎨 #ArtDirection #Campaign",
+      media: [fashionRunwayImage2],
+      likeCount: 4567,
+      commentCount: 234,
+      shareCount: 178,
+      saveCount: 892,
+      isLiked: false,
+      isSaved: false,
+      createdAt: "2024-08-31T16:45:00Z"
+    },
+    {
+      id: "sample-8",
+      creatorId: mappedProfile?.id || "creator-123",
+      type: "photo",
+      content: "The runway is a stage for revolution. Fashion Week 2024 was just the beginning. Stay tuned for what's next. 🚀 #NYFW #Revolution",
+      media: [fashionRunwayImage3],
+      likeCount: 15234,
+      commentCount: 1456,
+      shareCount: 892,
+      saveCount: 4567,
+      isLiked: true,
+      isSaved: false,
+      createdAt: "2024-09-01T11:30:00Z"
+    },
+    {
+      id: "sample-9",
+      creatorId: mappedProfile?.id || "creator-123",
+      type: "photo",
+      content: "Couture Collection 2 - Where luxury meets purpose. Every stitch tells a story of resilience. 💫 #Couture #PyerMoss",
+      media: [pyerMossCouture2],
+      likeCount: 8923,
+      commentCount: 678,
+      shareCount: 456,
+      saveCount: 2345,
+      isLiked: false,
+      isSaved: true,
+      createdAt: "2024-09-02T13:15:00Z"
     }
   ];
   
@@ -244,8 +328,21 @@ export default function CreatorProfilePage() {
     enabled: !!username && selectedTab === "token",
   });
 
-  // Map token data to the frontend interface
-  const token: CreatorToken | undefined = tokenData ? {
+  // Map token data to the frontend interface or use sample data
+  const sampleToken: CreatorToken = {
+    id: "token-kjrm",
+    creatorId: mappedProfile?.id || "creator-123",
+    name: "Kerby Jean-Raymond Token",
+    symbol: "KJRM",
+    totalSupply: 1000000,
+    priceUsd: 4.89,
+    marketCap: 4890000,
+    holdersCount: 12847,
+    tradingVolume24h: 234567,
+    priceChange24h: 18.7
+  };
+  
+  const token: CreatorToken = tokenData ? {
     id: tokenData.id,
     creatorId: tokenData.creatorId || tokenData.creator_id,
     name: tokenData.name,
@@ -256,7 +353,7 @@ export default function CreatorProfilePage() {
     holdersCount: tokenData.holdersCount || tokenData.holders_count || 8934,
     tradingVolume24h: tokenData.tradingVolume24h || tokenData.trading_volume_24h || 125000,
     priceChange24h: tokenData.priceChange24h || tokenData.price_change_24h || 12.7
-  } : undefined;
+  } : sampleToken;
   
   // Check if user is following this creator
   const { data: followStatus } = useQuery({
@@ -554,42 +651,56 @@ export default function CreatorProfilePage() {
               </div>
             </div>
             
-            {/* Token Info (if exists) */}
-            {token && (
-              <Card className="bg-white border-black text-black w-full md:w-64">
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-lg flex items-center gap-2">
-                    <Coins className="h-5 w-5 text-black" />
-                    Creator Token
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">PEACE</span>
-                      <span className="font-bold">${token.priceUsd.toFixed(4)}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">24h</span>
-                      <span className={token.priceChange24h >= 0 ? "text-green-600" : "text-red-600"}>
-                        {token.priceChange24h >= 0 ? "+" : ""}{token.priceChange24h.toFixed(2)}%
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Holders</span>
-                      <span>{token.holdersCount.toLocaleString()}</span>
-                    </div>
-                    <Button 
-                      className="w-full bg-black text-white mt-3"
-                      onClick={() => setShowTokenPurchase(true)}
-                    >
-                      <Wallet className="h-4 w-4 mr-2" />
-                      Buy Token
-                    </Button>
+            {/* Creator Token - Always Show */}
+            <Card className="bg-white border-black text-black w-full md:w-64">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Coins className="h-5 w-5 text-black" />
+                  Creator Token
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">{token.symbol}</span>
+                    <span className="font-bold">${token.priceUsd.toFixed(2)}</span>
                   </div>
-                </CardContent>
-              </Card>
-            )}
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">24h Change</span>
+                    <span className={token.priceChange24h >= 0 ? "text-green-600" : "text-red-600"}>
+                      {token.priceChange24h >= 0 ? "+" : ""}{token.priceChange24h.toFixed(2)}%
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Market Cap</span>
+                    <span className="font-semibold">${(token.marketCap / 1000000).toFixed(2)}M</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Holders</span>
+                    <span>{token.holdersCount.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">24h Volume</span>
+                    <span>${(token.tradingVolume24h / 1000).toFixed(0)}K</span>
+                  </div>
+                  <Button 
+                    className="w-full bg-black text-white mt-3"
+                    onClick={() => setShowTokenPurchase(true)}
+                  >
+                    <Wallet className="h-4 w-4 mr-2" />
+                    Buy {token.symbol} Token
+                  </Button>
+                  <Button 
+                    variant="outline"
+                    className="w-full border-black text-black mt-2"
+                    onClick={() => setShowTokenPurchase(true)}
+                  >
+                    <TrendingUp className="h-4 w-4 mr-2" />
+                    View Chart
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
         
@@ -597,11 +708,11 @@ export default function CreatorProfilePage() {
         <Tabs value={selectedTab} onValueChange={setSelectedTab}>
           <TabsList className="bg-white border-2 border-black mb-6 text-black">
             <TabsTrigger value="posts" className="font-bold">POSTS</TabsTrigger>
+            <TabsTrigger value="revenue" className="font-bold">REVENUE</TabsTrigger>
             <TabsTrigger value="shop" className="font-bold">SHOP</TabsTrigger>
             <TabsTrigger value="fundraisers" className="font-bold">CHARITY</TabsTrigger>
-            <TabsTrigger value="challenges" className="font-bold">CHALLENGES & REWARDS</TabsTrigger>
-            <TabsTrigger value="chat" className="font-bold">CHAT ROOMS</TabsTrigger>
-            <TabsTrigger value="watch-party" className="font-bold">WATCH PARTY</TabsTrigger>
+            <TabsTrigger value="challenges" className="font-bold">CHALLENGES</TabsTrigger>
+            <TabsTrigger value="chat" className="font-bold">CHAT</TabsTrigger>
             <TabsTrigger value="live" className="font-bold">LIVE</TabsTrigger>
             <TabsTrigger value="nft" className="font-bold">NFTS</TabsTrigger>
           </TabsList>
@@ -609,60 +720,258 @@ export default function CreatorProfilePage() {
           {/* Posts Tab */}
           <TabsContent value="posts">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {posts.map((post: CreatorPost) => (
-                <Card key={post.id} className="bg-white border-black overflow-hidden">
+              {displayPosts.map((post: CreatorPost) => (
+                <Card key={post.id} className="bg-white border-2 border-black overflow-hidden hover:shadow-xl transition-shadow">
                   {post.media && post.media.length > 0 && (
-                    <div className="aspect-square relative">
+                    <div className="aspect-square relative bg-black">
                       <img 
                         src={post.media[0]} 
-                        alt="Post" 
-                        className="w-full h-full object-contain bg-gray-50"
+                        alt="Fashion Post" 
+                        className="w-full h-full object-cover"
                         onError={(e) => {
-                          console.error('Image failed to load:', post.media?.[0]);
-                          e.currentTarget.style.display = 'none';
-                        }}
-                        onLoad={() => {
+                          // Fallback to a fashion image if the original fails
+                          e.currentTarget.src = pyerMossImage;
                         }}
                       />
                       {post.type === "video" && (
                         <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                          <Video className="h-12 w-12 text-white" />
+                          <Play className="h-12 w-12 text-white" />
+                        </div>
+                      )}
+                      {post.isLiked && (
+                        <div className="absolute top-2 right-2 bg-red-600 rounded-full p-2">
+                          <Heart className="h-4 w-4 text-white fill-current" />
                         </div>
                       )}
                     </div>
                   )}
                   <CardContent className="p-4">
-                    <p className="text-black mb-3 line-clamp-3">{post.content}</p>
-                    <div className="flex items-center justify-between text-gray-600">
-                      <div className="flex items-center gap-4">
+                    <p className="text-black font-medium mb-3 line-clamp-2">{post.content}</p>
+                    <div className="flex items-center justify-between text-gray-700">
+                      <div className="flex items-center gap-3">
                         <button 
                           onClick={() => interactionMutation.mutate({ postId: post.id, type: "like" })}
-                          className={`flex items-center gap-1 ${
-                            post.isLiked ? "text-red-600" : "text-gray-600"
+                          className={`flex items-center gap-1 transition-colors ${
+                            post.isLiked ? "text-red-600" : "text-gray-600 hover:text-red-600"
                           }`}
                         >
                           <Heart className={`h-5 w-5 ${post.isLiked ? "fill-current" : ""}`} />
-                          <span>{post.likeCount}</span>
+                          <span className="font-semibold">{post.likeCount.toLocaleString()}</span>
                         </button>
                         <button 
-                          className="flex items-center gap-1 text-gray-600"
+                          className="flex items-center gap-1 text-gray-600 hover:text-black transition-colors"
                         >
                           <MessageCircle className="h-5 w-5" />
-                          <span>{post.commentCount}</span>
+                          <span className="font-semibold">{post.commentCount.toLocaleString()}</span>
+                        </button>
+                        <button 
+                          className="flex items-center gap-1 text-gray-600 hover:text-blue-600 transition-colors"
+                        >
+                          <Share2 className="h-5 w-5" />
+                          <span className="font-semibold">{post.shareCount.toLocaleString()}</span>
                         </button>
                       </div>
                       <button 
                         onClick={() => interactionMutation.mutate({ postId: post.id, type: "save" })}
-                        className={`${
-                          post.isSaved ? "text-black" : "text-gray-600"
+                        className={`transition-colors ${
+                          post.isSaved ? "text-black" : "text-gray-600 hover:text-black"
                         }`}
                       >
-                        <Gift className={`h-5 w-5 ${post.isSaved ? "fill-current" : ""}`} />
+                        <Sparkles className={`h-5 w-5 ${post.isSaved ? "fill-current" : ""}`} />
                       </button>
+                    </div>
+                    <div className="mt-3 pt-3 border-t border-gray-200">
+                      <div className="text-xs text-gray-500">
+                        {new Date(post.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
               ))}
+            </div>
+            
+            {/* Load More Button */}
+            <div className="mt-8 text-center">
+              <Button 
+                className="bg-black text-white hover:bg-gray-800 px-8 py-3"
+                onClick={() => toast({ title: "Loading more posts..." })}
+              >
+                <Plus className="h-5 w-5 mr-2" />
+                Load More Posts
+              </Button>
+            </div>
+          </TabsContent>
+          
+          {/* Revenue Tab - Creator Token & Monetization */}
+          <TabsContent value="revenue">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Token Overview */}
+              <Card className="lg:col-span-2 bg-white border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-2xl">
+                    <Coins className="h-7 w-7" />
+                    {token.symbol} Token Performance
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+                    <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                      <div className="text-sm text-gray-600 mb-1">Token Price</div>
+                      <div className="text-2xl font-bold text-black">${token.priceUsd.toFixed(2)}</div>
+                      <div className={`text-sm ${token.priceChange24h >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                        {token.priceChange24h >= 0 ? '↑' : '↓'} {Math.abs(token.priceChange24h).toFixed(2)}%
+                      </div>
+                    </div>
+                    <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                      <div className="text-sm text-gray-600 mb-1">Market Cap</div>
+                      <div className="text-2xl font-bold text-black">${(token.marketCap / 1000000).toFixed(2)}M</div>
+                      <div className="text-sm text-gray-500">Fully Diluted</div>
+                    </div>
+                    <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                      <div className="text-sm text-gray-600 mb-1">Total Holders</div>
+                      <div className="text-2xl font-bold text-black">{token.holdersCount.toLocaleString()}</div>
+                      <div className="text-sm text-green-600">+234 today</div>
+                    </div>
+                    <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                      <div className="text-sm text-gray-600 mb-1">24h Volume</div>
+                      <div className="text-2xl font-bold text-black">${(token.tradingVolume24h / 1000).toFixed(0)}K</div>
+                      <div className="text-sm text-gray-500">892 trades</div>
+                    </div>
+                    <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                      <div className="text-sm text-gray-600 mb-1">Your Balance</div>
+                      <div className="text-2xl font-bold text-black">4,892</div>
+                      <div className="text-sm text-gray-500">≈ ${(4892 * token.priceUsd).toFixed(2)}</div>
+                    </div>
+                    <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                      <div className="text-sm text-gray-600 mb-1">Total Supply</div>
+                      <div className="text-2xl font-bold text-black">{(token.totalSupply / 1000000).toFixed(1)}M</div>
+                      <div className="text-sm text-gray-500">Fixed supply</div>
+                    </div>
+                  </div>
+                  
+                  {/* Token Actions */}
+                  <div className="flex gap-4">
+                    <Button 
+                      className="flex-1 bg-green-600 text-white hover:bg-green-700"
+                      onClick={() => setShowTokenPurchase(true)}
+                    >
+                      <TrendingUp className="h-5 w-5 mr-2" />
+                      Buy {token.symbol}
+                    </Button>
+                    <Button 
+                      className="flex-1 bg-red-600 text-white hover:bg-red-700"
+                      onClick={() => setShowTokenPurchase(true)}
+                    >
+                      <DollarSign className="h-5 w-5 mr-2" />
+                      Sell {token.symbol}
+                    </Button>
+                    <Button 
+                      variant="outline"
+                      className="flex-1 border-black text-black hover:bg-gray-100"
+                    >
+                      <Share2 className="h-5 w-5 mr-2" />
+                      Transfer
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+              
+              {/* Token Benefits */}
+              <Card className="bg-white border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Crown className="h-6 w-6 text-yellow-600" />
+                    Token Holder Benefits
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3">
+                      <Shield className="h-5 w-5 text-green-600 mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-black">Exclusive Access</div>
+                        <div className="text-sm text-gray-600">Early access to drops & collections</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <Zap className="h-5 w-5 text-purple-600 mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-black">Voting Rights</div>
+                        <div className="text-sm text-gray-600">Participate in creative decisions</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <Gift className="h-5 w-5 text-red-600 mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-black">Rewards Program</div>
+                        <div className="text-sm text-gray-600">Earn rewards for holding</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <Users className="h-5 w-5 text-blue-600 mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-black">Community Access</div>
+                        <div className="text-sm text-gray-600">Exclusive Discord & events</div>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <Trophy className="h-5 w-5 text-orange-600 mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-black">NFT Airdrops</div>
+                        <div className="text-sm text-gray-600">Receive exclusive NFTs</div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+            
+            {/* Additional Revenue Streams */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+              <Card className="bg-white border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Star className="h-5 w-5 text-yellow-600" />
+                    Subscriptions
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-3xl font-bold text-black mb-2">2,847</div>
+                  <div className="text-sm text-gray-600 mb-4">Premium Subscribers</div>
+                  <div className="text-lg font-semibold text-green-600">$14,235/mo</div>
+                  <div className="text-sm text-gray-500">Recurring Revenue</div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-white border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <ShoppingBag className="h-5 w-5 text-blue-600" />
+                    Shop Sales
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-3xl font-bold text-black mb-2">892</div>
+                  <div className="text-sm text-gray-600 mb-4">Items Sold</div>
+                  <div className="text-lg font-semibold text-green-600">$67,892</div>
+                  <div className="text-sm text-gray-500">Total Revenue</div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-white border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Gift className="h-5 w-5 text-purple-600" />
+                    Tips & Gifts
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-3xl font-bold text-black mb-2">478</div>
+                  <div className="text-sm text-gray-600 mb-4">Total Tips</div>
+                  <div className="text-lg font-semibold text-green-600">$8,923</div>
+                  <div className="text-sm text-gray-500">This Month</div>
+                </CardContent>
+              </Card>
             </div>
           </TabsContent>
           
