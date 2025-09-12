@@ -5700,6 +5700,139 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Fashion Confessions API endpoints
+  app.get("/api/confessions", async (req, res) => {
+    try {
+      const { category, sortBy, page = 1, limit = 20 } = req.query;
+      
+      // Mock confessions data
+      const confessions = [
+        {
+          id: '1',
+          title: 'My $4,500 Birkin Bag Regret',
+          confession: 'I saw this gorgeous Birkin bag at the boutique and I just HAD to have it. I used my entire monthly salary of $4,500 plus dipped into my emergency savings.',
+          category: 'shopping-addiction',
+          likes: 342,
+          dislikes: 23,
+          comments: 89,
+          isAnonymous: true,
+          mood: 'regretful',
+          timestamp: new Date().toISOString()
+        },
+        {
+          id: '2',
+          title: 'Wearing Fast Fashion to Fashion Week',
+          confession: 'I attended three major Fashion Week events this year wearing the same $29 Zara blazer, $15 H&M pants, and $40 Target shoes.',
+          category: 'fashion-fail',
+          likes: 1247,
+          dislikes: 34,
+          comments: 203,
+          isAnonymous: true,
+          mood: 'proud',
+          timestamp: new Date().toISOString()
+        }
+      ];
+      
+      res.json({ confessions, total: confessions.length });
+    } catch (error) {
+      console.error('Error fetching confessions:', error);
+      res.status(500).json({ error: 'Failed to fetch confessions' });
+    }
+  });
+  
+  app.post("/api/confessions", async (req, res) => {
+    try {
+      const { title, confession, category, isAnonymous, mood } = req.body;
+      
+      const newConfession = {
+        id: `confession_${Date.now()}`,
+        title,
+        confession,
+        category,
+        isAnonymous,
+        mood,
+        likes: 0,
+        dislikes: 0,
+        comments: 0,
+        timestamp: new Date().toISOString()
+      };
+      
+      res.json({ success: true, confession: newConfession });
+    } catch (error) {
+      console.error('Error creating confession:', error);
+      res.status(500).json({ error: 'Failed to create confession' });
+    }
+  });
+  
+  app.post("/api/confessions/:id/like", async (req, res) => {
+    try {
+      const { id } = req.params;
+      res.json({ success: true, liked: true });
+    } catch (error) {
+      console.error('Error liking confession:', error);
+      res.status(500).json({ error: 'Failed to like confession' });
+    }
+  });
+  
+  app.post("/api/confessions/:id/dislike", async (req, res) => {
+    try {
+      const { id } = req.params;
+      res.json({ success: true, disliked: true });
+    } catch (error) {
+      console.error('Error disliking confession:', error);
+      res.status(500).json({ error: 'Failed to dislike confession' });
+    }
+  });
+  
+  app.post("/api/confessions/:id/comment", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { content, isAnonymous } = req.body;
+      
+      const newComment = {
+        id: `comment_${Date.now()}`,
+        confessionId: id,
+        content,
+        isAnonymous,
+        likes: 0,
+        timestamp: new Date().toISOString()
+      };
+      
+      res.json({ success: true, comment: newComment });
+    } catch (error) {
+      console.error('Error adding comment:', error);
+      res.status(500).json({ error: 'Failed to add comment' });
+    }
+  });
+  
+  // Additional social endpoints for feed
+  app.post("/api/social/comment", async (req, res) => {
+    try {
+      const { postId, content } = req.body;
+      const comment = {
+        id: `comment_${Date.now()}`,
+        postId,
+        content,
+        userId: 'user_' + Date.now(),
+        timestamp: new Date().toISOString()
+      };
+      res.json({ success: true, comment });
+    } catch (error) {
+      console.error('Error adding comment:', error);
+      res.status(500).json({ error: 'Failed to add comment' });
+    }
+  });
+  
+  app.post("/api/social/share", async (req, res) => {
+    try {
+      const { postId, platform } = req.body;
+      res.json({ success: true, shared: true, shareUrl: `https://persona.fashion/post/${postId}` });
+    } catch (error) {
+      console.error('Error sharing post:', error);
+      res.status(500).json({ error: 'Failed to share post' });
+    }
+  });
+
   // Register luxury management routes
   registerLuxuryRoutes(app);
   
