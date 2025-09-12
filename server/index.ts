@@ -222,13 +222,15 @@ app.use((req, res, next) => {
 
   // Password protection middleware
   app.use((req: any, res, next) => {
+    log('🔍 Request:', { path: req.path, method: req.method, session: req.session?.authenticated });
+    
     // Allow access to password auth endpoint and static assets
     if (req.path === '/password-auth' || req.path.startsWith('/attached_assets')) {
       return next();
     }
     
     // Check if user is authenticated
-    if (req.session.authenticated) {
+    if (req.session?.authenticated === true) {
       return next();
     }
     
