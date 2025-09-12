@@ -693,8 +693,8 @@ export default function VideoStudio() {
                       ) : panel.status === 'upcoming' ? (
                         <Button 
                           size="sm" 
-                          variant={registeredPanels.includes(panel.id) ? "default" : "outline"}
-                          className={registeredPanels.includes(panel.id) ? "flex-1 bg-white text-black" : "flex-1 border-gray-700 text-white"}
+                          variant={registeredPanels.includes(panel.id) ? "default" : "ghost"}
+                          className={registeredPanels.includes(panel.id) ? "flex-1 bg-white text-black" : "flex-1 border border-gray-700 text-gray-300 bg-black hover:bg-gray-900 hover:text-white"}
                           onClick={() => handlePanelRegistration(panel)}
                           data-testid={`button-register-panel-${panel.id}`}
                         >
@@ -703,8 +703,8 @@ export default function VideoStudio() {
                       ) : (
                         <Button 
                           size="sm" 
-                          variant="outline" 
-                          className="flex-1 border-gray-700 text-white"
+                          variant="ghost" 
+                          className="flex-1 border border-gray-700 text-gray-300 bg-black hover:bg-gray-900 hover:text-white"
                           data-testid={`button-watch-recording-${panel.id}`}
                         >
                           Watch Recording
@@ -747,27 +747,27 @@ export default function VideoStudio() {
               <div className="flex items-center justify-center gap-4">
                 <Button
                   size="sm"
-                  variant={isMuted ? "outline" : "default"}
+                  variant={isMuted ? "ghost" : "default"}
                   onClick={() => setIsMuted(!isMuted)}
-                  className={isMuted ? "border-gray-700 text-white" : "bg-white text-black"}
+                  className={isMuted ? "border border-gray-700 text-gray-300 bg-black hover:bg-gray-900" : "bg-white text-black"}
                   data-testid="button-toggle-mute"
                 >
                   {isMuted ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
                 </Button>
                 <Button
                   size="sm"
-                  variant={isCameraOff ? "outline" : "default"}
+                  variant={isCameraOff ? "ghost" : "default"}
                   onClick={() => setIsCameraOff(!isCameraOff)}
-                  className={isCameraOff ? "border-gray-700 text-white" : "bg-white text-black"}
+                  className={isCameraOff ? "border border-gray-700 text-gray-300 bg-black hover:bg-gray-900" : "bg-white text-black"}
                   data-testid="button-toggle-camera"
                 >
                   {isCameraOff ? <CameraOff className="h-4 w-4" /> : <Camera className="h-4 w-4" />}
                 </Button>
                 <Button
                   size="sm"
-                  variant={isHandRaised ? "default" : "outline"}
+                  variant={isHandRaised ? "default" : "ghost"}
                   onClick={() => setIsHandRaised(!isHandRaised)}
-                  className={isHandRaised ? "bg-white text-black" : "border-gray-700 text-white"}
+                  className={isHandRaised ? "bg-white text-black" : "border border-gray-700 text-gray-300 bg-black hover:bg-gray-900"}
                   data-testid="button-raise-hand"
                 >
                   <Hand className="h-4 w-4" />
@@ -888,9 +888,9 @@ export default function VideoStudio() {
               </div>
               <div className="flex justify-end gap-2">
                 <Button
-                  variant="outline"
+                  variant="ghost"
                   onClick={() => setShowCreateModal(false)}
-                  className="border-gray-700 text-white"
+                  className="border border-gray-700 text-gray-300 bg-black hover:bg-gray-900"
                   data-testid="button-cancel-create"
                 >
                   Cancel
