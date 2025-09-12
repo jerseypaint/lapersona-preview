@@ -62,6 +62,31 @@ import {
 } from "@shared/schema";
 import { eq, ilike, and, or, gte, lte, inArray, sql, desc, asc } from "drizzle-orm";
 
+// Extend Express Session to include cart data
+declare module 'express-session' {
+  interface SessionData {
+    cart: {
+      items: Array<{
+        productId: string;
+        quantity: number;
+        product: {
+          id: string;
+          name: string;
+          brand: string;
+          price: number;
+          image: string;
+          size?: string;
+          color?: string;
+        };
+      }>;
+      total: number;
+      count: number;
+    };
+    userId?: string;
+    user?: any;
+  }
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
   // Serve attached assets as static files with proper CORS headers
   app.use('/attached_assets', (req, res, next) => {

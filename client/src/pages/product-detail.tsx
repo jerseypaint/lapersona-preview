@@ -97,9 +97,27 @@ export default function ProductDetail() {
   }
 
   const productData = product as ProductWithDetails;
-  const bestPrice = productData.retailers.reduce((best, current) => 
-    parseFloat(current.price) < parseFloat(best.price) ? current : best
-  );
+  
+  // Add safe defaults for arrays that might be undefined
+  const productImages = productData.images || [];
+  const productColors = productData.colors || [];
+  const productSizes = productData.sizes || [];
+  const productRetailers = productData.retailers || [];
+  
+  const bestPrice = productRetailers.length > 0 
+    ? productRetailers.reduce((best, current) => 
+        parseFloat(current.price) < parseFloat(best.price) ? current : best
+      )
+    : { 
+        price: productData.price || "0", 
+        originalPrice: null, 
+        isOnSale: false, 
+        retailer: { name: "", url: "" },
+        id: "default",
+        url: "",
+        inStock: true
+      };
+  
   const hasDiscount = bestPrice.isOnSale && bestPrice.originalPrice;
   const relatedProductsFiltered = (relatedProducts as ProductWithDetails[])
     .filter(p => p.id !== productData.id)
@@ -149,13 +167,13 @@ export default function ProductDetail() {
           <div className="space-y-4">
             <div className="relative aspect-square rounded-lg overflow-hidden bg-gray-100">
               <img
-                src={productData.images[selectedImage] || productData.images[0] || "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3"}
+                src={productImages[selectedImage] || productImages[0] || productData.image || "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3"}
                 alt={productData.name}
                 className="w-full h-full object-cover"
               />
               
               {/* Image Navigation */}
-              {productData.images.length > 1 && (
+              {productImages.length > 1 && (
                 <>
                   <Button
                     variant="ghost"
@@ -170,8 +188,8 @@ export default function ProductDetail() {
                     variant="ghost"
                     size="icon"
                     className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white"
-                    onClick={() => setSelectedImage(Math.min(productData.images.length - 1, selectedImage + 1))}
-                    disabled={selectedImage === productData.images.length - 1}
+                    onClick={() => setSelectedImage(Math.min(productImages.length - 1, selectedImage + 1))}
+                    disabled={selectedImage === productImages.length - 1}
                   >
                     <ChevronRight className="h-4 w-4" />
                   </Button>
@@ -195,9 +213,9 @@ export default function ProductDetail() {
             </div>
 
             {/* Thumbnail Images */}
-            {productData.images.length > 1 && (
+            {productImages.length > 1 && (
               <div className="flex space-x-2 overflow-x-auto">
-                {productData.images.map((image, index) => (
+                {productImages.map((image, index) => (
                   <button
                     key={index}
                     className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 ${
@@ -255,7 +273,7 @@ export default function ProductDetail() {
                 )}
               </div>
               <p className="text-sm text-gray-600">
-                Price comparison across {productData.retailers.length} retailers
+                Price comparison across {productRetailers.length} retailers
               </p>
             </div>
 
@@ -268,11 +286,11 @@ export default function ProductDetail() {
             )}
 
             {/* Colors */}
-            {productData.colors.length > 0 && (
+            {productColors.length > 0 && (
               <div>
                 <h3 className="text-lg font-semibold mb-3">Color</h3>
                 <div className="flex flex-wrap gap-2">
-                  {productData.colors.map((color) => (
+                  {productColors.map((color) => (
                     <Button
                       key={color}
                       variant={selectedColor === color ? "default" : "outline"}
@@ -288,11 +306,11 @@ export default function ProductDetail() {
             )}
 
             {/* Sizes */}
-            {productData.sizes.length > 0 && productData.sizes[0] !== "One Size" && (
+            {productSizes.length > 0 && productSizes[0] !== "One Size" && (
               <div>
                 <h3 className="text-lg font-semibold mb-3">Size</h3>
                 <div className="flex flex-wrap gap-2">
-                  {productData.sizes.map((size) => (
+                  {productSizes.map((size) => (
                     <Button
                       key={size}
                       variant={selectedSize === size ? "default" : "outline"}
@@ -336,14 +354,14 @@ export default function ProductDetail() {
               <Button
                 className="w-full h-12 text-lg bg-premium-gold hover:bg-premium-gold/90 text-white"
                 onClick={() => {
-                  if (!selectedColor && productData.colors.length > 0) {
+                  if (!selectedColor && productColors.length > 0) {
                     toast({
                       title: "Please select a color",
                       variant: "destructive"
                     });
                     return;
                   }
-                  if (!selectedSize && productData.sizes.length > 0 && productData.sizes[0] !== "One Size") {
+                  if (!selectedSize && productSizes.length > 0 && productSizes[0] !== "One Size") {
                     toast({
                       title: "Please select a size",
                       variant: "destructive"
@@ -355,10 +373,10 @@ export default function ProductDetail() {
                     name: productData.name,
                     brand: productData.brand.name,
                     price: parseFloat(bestPrice.price),
-                    image: productData.images[0] || "",
+                    image: productImages[0] || productData.image || "",
                     quantity: quantity,
-                    size: selectedSize || productData.sizes[0] || "",
-                    color: selectedColor || productData.colors[0] || ""
+                    size: selectedSize || productSizes[0] || "",
+                    color: selectedColor || productColors[0] || ""
                   });
                 }}
               >
@@ -368,14 +386,14 @@ export default function ProductDetail() {
                 className="w-full h-12 text-lg"
                 variant="outline"
                 onClick={() => {
-                  if (!selectedColor && productData.colors.length > 0) {
+                  if (!selectedColor && productColors.length > 0) {
                     toast({
                       title: "Please select a color",
                       variant: "destructive"
                     });
                     return;
                   }
-                  if (!selectedSize && productData.sizes.length > 0 && productData.sizes[0] !== "One Size") {
+                  if (!selectedSize && productSizes.length > 0 && productSizes[0] !== "One Size") {
                     toast({
                       title: "Please select a size",
                       variant: "destructive"
@@ -387,12 +405,12 @@ export default function ProductDetail() {
                     name: productData.name,
                     brand: productData.brand.name,
                     price: parseFloat(bestPrice.price),
-                    image: productData.images[0] || "",
+                    image: productImages[0] || productData.image || "",
                     quantity: quantity,
-                    size: selectedSize || productData.sizes[0] || "",
-                    color: selectedColor || productData.colors[0] || ""
+                    size: selectedSize || productSizes[0] || "",
+                    color: selectedColor || productColors[0] || ""
                   });
-                  window.location.href = "/wishlist";
+                  window.location.href = "/checkout";
                 }}
               >
                 Buy Now
@@ -457,7 +475,7 @@ export default function ProductDetail() {
                     </tr>
                   </thead>
                   <tbody>
-                    {productData.retailers
+                    {productRetailers
                       .sort((a, b) => parseFloat(a.price) - parseFloat(b.price))
                       .map((retailer, index) => (
                       <tr key={retailer.id} className="border-b hover:bg-gray-50">
