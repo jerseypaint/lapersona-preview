@@ -23,6 +23,7 @@ import {
   Radio, Mic, MicOff, Monitor, MonitorSpeaker, Play, Send,
   HelpCircle, Tag, Paperclip, Smile, GraduationCap, Leaf
 } from "lucide-react";
+import NFTGallery from "@/components/nft-gallery";
 import { motion } from "framer-motion";
 import pyerMossImage from "@assets/PYER+MOSS_1756481615707.webp";
 import personaMagazineImage from "@assets/persona-magazine.png";
@@ -2553,16 +2554,21 @@ export default function CreatorProfilePage() {
                       <Sparkles className="h-5 w-5 text-white" />
                     </div>
                     <h3 className="text-xl font-bold text-black">NFT Collection</h3>
-                    <Badge className="bg-black text-white">17 Items</Badge>
-                  </div>
-                  <div className="text-sm text-gray-600">
-                    Total Value: <span className="font-semibold text-black">2.4 ETH</span>
                   </div>
                 </div>
                 
-                <p className="text-gray-600 mb-4">
-                  Exclusive fashion NFTs created by Sophia Chen. Each piece represents a unique moment in fashion history.
+                <p className="text-gray-600 mb-6">
+                  Exclusive fashion NFTs created by {mappedProfile?.displayName}. Each piece represents a unique moment in fashion history.
                 </p>
+                
+                {/* Integrated NFT Gallery Component */}
+                <NFTGallery 
+                  ownerAddress={mappedProfile?.walletAddress || "0x0000000000000000000000000000000000000000"}
+                  contractAddress="0x0000000000000000000000000000000000000000"
+                  itemsPerRow={3}
+                  showFilters={true}
+                  variant="grid"
+                />
                 
                 <div className="flex items-center gap-4">
                   <div className="text-center">

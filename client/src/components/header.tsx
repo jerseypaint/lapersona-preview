@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/useAuth";
 import { CartDisplay } from "@/components/cart-display";
+import Web3Wallet from "@/components/web3-wallet";
 
 
 interface HeaderProps {
@@ -151,6 +152,9 @@ export default function Header({ onSearch }: HeaderProps) {
 
             {/* User Actions */}
             <div className="flex items-center space-x-2">
+              {/* Web3 Wallet Connection */}
+              <Web3Wallet variant="compact" showBalance={false} />
+              
               {isAuthenticated ? (
                 <>
                   <Button variant="ghost" size="sm" className="relative text-black">

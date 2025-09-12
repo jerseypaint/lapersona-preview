@@ -10,8 +10,9 @@ import { useCart } from "@/hooks/useCart";
 import { useToast } from "@/hooks/use-toast";
 import { 
   ShoppingBag, CreditCard, Truck, ArrowLeft, Lock,
-  Package, User, Mail, Phone, MapPin, Home
+  Package, User, Mail, Phone, MapPin, Home, Coins
 } from "lucide-react";
+import CryptoPayment from "@/components/crypto-payment";
 import { SEOHead } from "@/components/seo-head";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -36,10 +37,11 @@ const checkoutSchema = z.object({
   state: z.string().min(2, "State is required"),
   zipCode: z.string().min(5, "ZIP code is required"),
   country: z.string().min(2, "Country is required"),
-  cardNumber: z.string().min(16, "Card number must be 16 digits"),
-  cardName: z.string().min(2, "Cardholder name is required"),
-  expiryDate: z.string().regex(/^\d{2}\/\d{2}$/, "Format: MM/YY"),
-  cvv: z.string().min(3, "CVV is required"),
+  paymentMethod: z.enum(["card", "crypto"]).default("card"),
+  cardNumber: z.string().min(16, "Card number must be 16 digits").optional(),
+  cardName: z.string().min(2, "Cardholder name is required").optional(),
+  expiryDate: z.string().regex(/^\d{2}\/\d{2}$/, "Format: MM/YY").optional(),
+  cvv: z.string().min(3, "CVV is required").optional(),
   shippingMethod: z.enum(["standard", "express", "overnight"]),
 });
 
@@ -50,6 +52,7 @@ export default function Checkout() {
   const { toast } = useToast();
   const [, navigate] = useLocation();
   const [isProcessing, setIsProcessing] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<"card" | "crypto">("card");
 
   const form = useForm<CheckoutFormData>({
     resolver: zodResolver(checkoutSchema),
