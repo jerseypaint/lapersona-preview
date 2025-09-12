@@ -318,8 +318,10 @@ export default function CreatorProfilePage() {
     }
   ];
   
-  // Use real posts if available, otherwise show sample posts for demo
-  const displayPosts = posts.length > 0 ? posts : samplePosts;
+  // Always show the first 3 PYER MOSS posts (BUBBLE 01, DROP 2, USOMAD), then any additional posts
+  const pyerMossPosts = samplePosts.slice(0, 3); // First 3 posts with the actual PYER MOSS images
+  const additionalPosts = posts.length > 0 ? posts : samplePosts.slice(3);
+  const displayPosts = [...pyerMossPosts, ...additionalPosts];
   
   // Fetch creator token from backend
   const { data: tokenData } = useQuery({
