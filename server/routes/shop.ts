@@ -77,6 +77,7 @@ router.get("/products", async (req, res) => {
         return {
           id: product.id,
           name: product.name,
+          slug: product.slug,
           brand: brand?.name || "Unknown Brand",
           category: category?.name || "Unknown Category",
           subcategory: category?.name || "Unknown Category",
@@ -159,6 +160,97 @@ router.post("/wishlist", isAuthenticated, async (req: any, res) => {
 });
 
 
+
+// Get product details by slug
+router.get("/products/slug/:slug", async (req, res) => {
+  try {
+    const { slug } = req.params;
+
+    // Get product with brand and category by slug
+    const productData = await db.select({
+      product: products,
+      brand: brands,
+      category: categories
+    })
+      .from(products)
+      .leftJoin(brands, eq(products.brandId, brands.id))
+      .leftJoin(categories, eq(products.categoryId, categories.id))
+      .where(eq(products.slug, slug));
+
+    if (!productData.length) {
+      return res.status(404).json({ error: "Product not found" });
+    }
+
+    const { product, brand, category } = productData[0];
+
+    // Get product retailers with retailer info joined
+    const productRetailerData = await db.select({
+      productRetailer: productRetailers,
+      retailer: retailers
+    })
+      .from(productRetailers)
+      .leftJoin(retailers, eq(productRetailers.retailerId, retailers.id))
+      .where(eq(productRetailers.productId, product.id));
+
+    const retailerList = productRetailerData.map(({ productRetailer, retailer }) => ({
+      retailerId: productRetailer.retailerId,
+      retailer: {
+        id: retailer?.id || 0,
+        name: retailer?.name || "Unknown Retailer",
+        website: retailer?.website || "",
+        logo: retailer?.logo || "",
+        isPartner: retailer?.isPartner || false,
+        apiIntegration: retailer?.apiIntegration || null
+      },
+      price: productRetailer.price,
+      originalPrice: productRetailer.originalPrice,
+      isOnSale: productRetailer.isOnSale,
+      inStock: productRetailer.inStock,
+      url: productRetailer.url,
+      shippingInfo: productRetailer.shippingInfo || "Free shipping over $100",
+      lastUpdated: productRetailer.lastUpdated,
+      priceHistory: productRetailer.priceHistory || []
+    }));
+
+    const productWithDetails = {
+      id: product.id,
+      name: product.name,
+      slug: product.slug,
+      description: product.description,
+      brandId: product.brandId,
+      categoryId: product.categoryId,
+      price: product.price,
+      originalPrice: product.originalPrice,
+      images: product.images || [],
+      colors: product.colors || [],
+      sizes: product.sizes || [],
+      gender: product.gender,
+      material: product.material,
+      careInstructions: product.careInstructions,
+      sustainabilityRating: product.sustainabilityRating,
+      affiliateUrl: product.affiliateUrl,
+      externalId: product.externalId,
+      isNew: product.isNew,
+      isTrending: product.isTrending,
+      isOnSale: product.isOnSale,
+      inStock: product.inStock,
+      rating: product.rating,
+      reviewCount: product.reviewCount,
+      createdAt: product.createdAt,
+      styleVector: product.styleVector,
+      tags: product.tags || [],
+      materials: product.materials || [],
+      brand: brand || { id: 0, name: "Unknown Brand", slug: "", logo: null, description: null, isLuxury: false, website: null, apiIntegration: null },
+      category: category || { id: 0, name: "Unknown Category", slug: "", parentId: null, image: null },
+      retailers: retailerList
+    };
+
+    res.json(productWithDetails);
+  } catch (error) {
+    console.error("Error fetching product details by slug:", error);
+    res.status(500).json({ error: "Failed to fetch product details" });
+  }
+});
 
 // Get product details with all retailer options
 router.get("/products/:id", async (req, res) => {

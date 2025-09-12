@@ -5,6 +5,9 @@ import { ProductWithDetails } from "@/lib/types";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ProductCard from "@/components/product-card";
+import { useCart } from "@/hooks/useCart";
+import { useWishlist } from "@/hooks/useWishlist";
+import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -31,10 +34,13 @@ export default function ProductDetail() {
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const [quantity, setQuantity] = useState(1);
+  const { addToCart } = useCart();
+  const { toggleWishlist, isInWishlist } = useWishlist();
+  const { toast } = useToast();
 
   const { data: product, isLoading, error } = useQuery({
-    queryKey: [`/api/products/slug/${slug}`],
+    queryKey: [`/api/shop/products/slug/${slug}`],
     enabled: !!slug,
   });
 
@@ -100,7 +106,9 @@ export default function ProductDetail() {
     .slice(0, 4);
 
   const handleWishlistToggle = () => {
-    setIsWishlisted(!isWishlisted);
+    if (productData) {
+      toggleWishlist(productData.id);
+    }
   };
 
   const handlePriceAlert = () => {
@@ -297,15 +305,107 @@ export default function ProductDetail() {
               </div>
             )}
 
+            {/* Quantity Selector */}
+            <div>
+              <h3 className="text-lg font-semibold mb-3">Quantity</h3>
+              <div className="flex items-center space-x-4">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                  disabled={quantity <= 1}
+                >
+                  -
+                </Button>
+                <span className="font-semibold text-lg w-12 text-center">{quantity}</span>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={() => setQuantity(quantity + 1)}
+                  disabled={quantity >= 10}
+                >
+                  +
+                </Button>
+              </div>
+            </div>
+
+            {/* Add to Cart and Buy Now Buttons */}
+            <div className="space-y-3">
+              <Button
+                className="w-full h-12 text-lg bg-premium-gold hover:bg-premium-gold/90 text-white"
+                onClick={() => {
+                  if (!selectedColor && productData.colors.length > 0) {
+                    toast({
+                      title: "Please select a color",
+                      variant: "destructive"
+                    });
+                    return;
+                  }
+                  if (!selectedSize && productData.sizes.length > 0 && productData.sizes[0] !== "One Size") {
+                    toast({
+                      title: "Please select a size",
+                      variant: "destructive"
+                    });
+                    return;
+                  }
+                  addToCart({
+                    productId: String(productData.id),
+                    name: productData.name,
+                    brand: productData.brand.name,
+                    price: parseFloat(bestPrice.price),
+                    image: productData.images[0] || "",
+                    quantity: quantity,
+                    size: selectedSize || productData.sizes[0] || "",
+                    color: selectedColor || productData.colors[0] || ""
+                  });
+                }}
+              >
+                Add to Cart
+              </Button>
+              <Button
+                className="w-full h-12 text-lg"
+                variant="outline"
+                onClick={() => {
+                  if (!selectedColor && productData.colors.length > 0) {
+                    toast({
+                      title: "Please select a color",
+                      variant: "destructive"
+                    });
+                    return;
+                  }
+                  if (!selectedSize && productData.sizes.length > 0 && productData.sizes[0] !== "One Size") {
+                    toast({
+                      title: "Please select a size",
+                      variant: "destructive"
+                    });
+                    return;
+                  }
+                  addToCart({
+                    productId: String(productData.id),
+                    name: productData.name,
+                    brand: productData.brand.name,
+                    price: parseFloat(bestPrice.price),
+                    image: productData.images[0] || "",
+                    quantity: quantity,
+                    size: selectedSize || productData.sizes[0] || "",
+                    color: selectedColor || productData.colors[0] || ""
+                  });
+                  window.location.href = "/wishlist";
+                }}
+              >
+                Buy Now
+              </Button>
+            </div>
+
             {/* Action Buttons */}
             <div className="flex space-x-4">
               <Button
                 onClick={handleWishlistToggle}
-                variant={isWishlisted ? "default" : "outline"}
+                variant={isInWishlist(productData.id) ? "default" : "outline"}
                 className="flex-1"
               >
-                <Heart className={`h-4 w-4 mr-2 ${isWishlisted ? 'fill-current' : ''}`} />
-                {isWishlisted ? 'Wishlisted' : 'Add to Wishlist'}
+                <Heart className={`h-4 w-4 mr-2 ${isInWishlist(productData.id) ? 'fill-current' : ''}`} />
+                {isInWishlist(productData.id) ? 'Wishlisted' : 'Add to Wishlist'}
               </Button>
               <Button onClick={handlePriceAlert} variant="outline">
                 <Bell className="h-4 w-4 mr-2" />
