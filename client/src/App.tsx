@@ -105,6 +105,7 @@ const SingleSpacePhilosophy = lazy(() => import("@/pages/single-space-philosophy
 const SingleSpaceConfirmation = lazy(() => import("@/pages/single-space-confirmation"));
 const WatchPartyStatus = lazy(() => import("@/pages/watch-party-status"));
 const ApiKeyCollection = lazy(() => import("@/pages/api-key-collection"));
+const SentryTest = lazy(() => import("@/pages/sentry-test"));
 
 // Loading component for Suspense
 const LoadingSpinner = () => (
@@ -233,6 +234,7 @@ function Router() {
           <Route path="/creator-directory" component={CreatorDirectory} />
           <Route path="/creator/:username" component={CreatorProfile} />
           <Route path="/api-keys" component={ApiKeyCollection} />
+          <Route path="/sentry-test" component={SentryTest} />
           <Route component={NotFound} />
           </Switch>
         </Suspense>

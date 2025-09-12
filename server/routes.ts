@@ -5841,6 +5841,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Register creator routes
   app.use("/api/creators", creatorRoutes);
+  
+  // Register Sentry test routes (only in development)
+  if (process.env.NODE_ENV !== 'production') {
+    const { registerSentryTestRoutes } = await import("./routes/sentry-test");
+    registerSentryTestRoutes(app);
+  }
 
   const httpServer = createServer(app);
   

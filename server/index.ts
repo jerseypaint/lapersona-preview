@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/node";
 import express, { type Request, Response, NextFunction } from "express";
 import compression from "compression";
 import helmet from "helmet";
@@ -19,7 +20,65 @@ import { initializeFashionMedia } from "./fashionMediaService";
 import { initializeSocialMedia } from "./socialMediaService";
 import path from "path";
 
+// Initialize Sentry for error tracking and performance monitoring
+if (process.env.SENTRY_DSN) {
+  try {
+    Sentry.init({
+      dsn: process.env.SENTRY_DSN,
+      environment: process.env.NODE_ENV || 'development',
+      // Performance Monitoring
+      tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
+    
+    // Additional options
+    attachStacktrace: true,
+    shutdownTimeout: 5000,
+    
+    // Configure breadcrumbs
+    beforeBreadcrumb(breadcrumb) {
+      // Filter out sensitive data from breadcrumbs
+      if (breadcrumb.category === 'console' && breadcrumb.level === 'debug') {
+        return null;
+      }
+      return breadcrumb;
+    },
+    
+    // Configure error filtering
+    beforeSend(event, hint) {
+      // Filter out specific errors if needed
+      if (event.exception?.values?.[0]?.type === 'NetworkError') {
+        return null;
+      }
+      
+      // Add additional context
+      event.tags = {
+        ...event.tags,
+        component: 'backend',
+        platform: 'persona-fashion',
+      };
+      
+      return event;
+    },
+  });
+  
+    log("Sentry initialized for error tracking and performance monitoring");
+  } catch (error) {
+    log("Sentry initialization failed:", error);
+  }
+} else {
+  log("Sentry DSN not configured - error tracking disabled");
+}
+
 const app = express();
+
+// Sentry request handler - must be first middleware
+if (process.env.SENTRY_DSN && Sentry.Handlers) {
+  if (Sentry.Handlers.requestHandler) {
+    app.use(Sentry.Handlers.requestHandler());
+  }
+  if (Sentry.Handlers.tracingHandler) {
+    app.use(Sentry.Handlers.tracingHandler());
+  }
+}
 
 // Security middleware
 app.use(helmet({
@@ -186,19 +245,55 @@ app.use((req, res, next) => {
     log("Social media initialization failed:", error);
   });
 
-  app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
+  // Sentry error handler - must be before any other error middleware
+  if (process.env.SENTRY_DSN && Sentry.Handlers && Sentry.Handlers.errorHandler) {
+    app.use(Sentry.Handlers.errorHandler());
+  }
+
+  app.use((err: any, req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = status >= 500 
       ? "Something went wrong on our end. Please try again later."
       : err.message || "Unable to complete your request. Please try again.";
 
+    // Capture error context for Sentry
+    if (process.env.SENTRY_DSN) {
+      Sentry.withScope((scope) => {
+        scope.setContext('request', {
+          url: req.url,
+          method: req.method,
+          headers: req.headers,
+          query: req.query,
+          body: req.body,
+        });
+        
+        // Add user context if available
+        if ((req as any).user) {
+          scope.setUser({
+            id: (req as any).user.id,
+            email: (req as any).user.email,
+            username: (req as any).user.username,
+          });
+        }
+        
+        // Add additional tags
+        scope.setTag('error.status', status);
+        scope.setTag('error.path', req.path);
+        
+        // Send to Sentry if it's a server error
+        if (status >= 500) {
+          Sentry.captureException(err);
+        }
+      });
+    }
+
     res.status(status).json({ message });
     
-    // Only log errors in production, don't throw them to avoid crashes
+    // Log errors locally
     if (process.env.NODE_ENV === 'production') {
       console.error('Production error:', err);
     } else {
-      throw err;
+      console.error('Development error:', err);
     }
   });
 
@@ -223,3 +318,36 @@ app.use((req, res, next) => {
     log(`serving on port ${port}`);
   });
 })();
+
+// Graceful shutdown with Sentry
+process.on('SIGTERM', async () => {
+  log('SIGTERM signal received: closing HTTP server');
+  if (process.env.SENTRY_DSN) {
+    await Sentry.close(2000);
+  }
+  process.exit(0);
+});
+
+process.on('SIGINT', async () => {
+  log('SIGINT signal received: closing HTTP server');
+  if (process.env.SENTRY_DSN) {
+    await Sentry.close(2000);
+  }
+  process.exit(0);
+});
+
+// Capture unhandled rejections
+process.on('unhandledRejection', (error: Error) => {
+  console.error('Unhandled Rejection:', error);
+  if (process.env.SENTRY_DSN) {
+    Sentry.captureException(error);
+  }
+});
+
+process.on('uncaughtException', (error: Error) => {
+  console.error('Uncaught Exception:', error);
+  if (process.env.SENTRY_DSN) {
+    Sentry.captureException(error);
+  }
+  process.exit(1);
+});
