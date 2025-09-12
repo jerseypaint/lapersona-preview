@@ -29,6 +29,7 @@ import { predictionMarketService } from "./predictionMarketService";
 import { registerLuxuryRoutes } from "./routes/luxuryRoutes";
 import creatorRoutes from "./routes/creators";
 import { pexelsService } from "./pexelsService";
+import { healthCheckSystem } from "./services/healthCheckSystem";
 import fs from "fs";
 import path from "path";
 import { z } from "zod";
@@ -221,6 +222,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // ====== HEALTH CHECK ENDPOINTS (before auth) ======
+  // These endpoints are not rate-limited and are accessible without authentication
+  
+  // Liveness probe - Simple check if app is running (for Kubernetes)
+  app.get('/health/live', (req, res) => healthCheckSystem.liveness(req, res));
+  app.get('/api/health/live', (req, res) => healthCheckSystem.liveness(req, res));
+  
+  // Readiness probe - Check all dependencies are ready (for load balancers)
+  app.get('/health/ready', (req, res) => healthCheckSystem.readiness(req, res));
+  app.get('/api/health/ready', (req, res) => healthCheckSystem.readiness(req, res));
+  
+  // Deep health check - Detailed system status
+  app.get('/health/deep', (req, res) => healthCheckSystem.deepHealthCheck(req, res));
+  app.get('/api/health/deep', (req, res) => healthCheckSystem.deepHealthCheck(req, res));
+  
+  // Prometheus-compatible metrics endpoint
+  app.get('/metrics', (req, res) => healthCheckSystem.getPrometheusMetrics(req, res));
+  
+  // Status page endpoint
+  app.get('/api/status', (req, res) => healthCheckSystem.getStatusPage(req, res));
+  
+  // Monitoring dashboard endpoint
+  app.get('/api/metrics', (req, res) => healthCheckSystem.getMetricsDashboard(req, res));
+  app.get('/api/metrics/dashboard', (req, res) => healthCheckSystem.getMetricsDashboard(req, res));
+  
+  // Legacy health check endpoints (maintain backwards compatibility)
+  app.get('/api/health', async (req, res) => {
+    try {
+      const health = await healthCheckSystem.readiness(req, res);
+    } catch (error) {
+      res.status(503).json({ status: 'unhealthy', error: 'Health check failed' });
+    }
+  });
+  
   // Auth middleware
   await setupAuth(app);
 

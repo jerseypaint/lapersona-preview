@@ -137,6 +137,20 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  // Run startup probe before initializing the application
+  const { healthCheckSystem } = await import("./services/healthCheckSystem");
+  
+  console.log('=== RUNNING STARTUP PROBE ===');
+  const startupResult = await healthCheckSystem.startupProbe();
+  
+  if (!startupResult.success) {
+    console.error('⚠️ Startup probe failed but continuing in degraded mode');
+    // In production, you might want to fail fast here
+    // process.exit(1);
+  } else {
+    console.log('✅ Startup probe passed successfully');
+  }
+  
   // Initialize database optimizations
   const { databaseOptimizer } = await import("./databaseOptimizer");
   const { enterpriseCache } = await import("./enterpriseCaching");

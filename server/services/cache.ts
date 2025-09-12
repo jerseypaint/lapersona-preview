@@ -426,6 +426,62 @@ class RedisCacheService {
       await (this.client as IORedis).quit();
     }
   }
+
+  // Health check for the cache service
+  async healthCheck(): Promise<boolean> {
+    try {
+      // If no client is configured, consider it healthy (no cache)
+      if (!this.client) {
+        return true;
+      }
+
+      // Check if Redis is available
+      if (!this.isAvailable()) {
+        return false;
+      }
+
+      // Test cache operation
+      const testKey = '__health_check__';
+      const testValue = Date.now().toString();
+      
+      // Try to set and get a value
+      await this.set('system', testKey, testValue, 5);
+      const retrieved = await this.get<string>('system', testKey);
+      
+      // Clean up test key
+      await this.delete('system', testKey);
+      
+      return retrieved === testValue;
+    } catch (error) {
+      console.error('Cache health check failed:', error);
+      return false;
+    }
+  }
+
+  // Warm up the cache with critical data
+  async warmUp(): Promise<void> {
+    try {
+      console.log('🔥 Warming up cache...');
+      
+      // This is a placeholder - in production, you'd warm up with critical data
+      // For example, preload popular products, categories, etc.
+      
+      // Test connectivity
+      const healthy = await this.healthCheck();
+      if (healthy) {
+        console.log('✅ Cache warmed up successfully');
+      } else {
+        console.log('⚠️ Cache warmup partial - cache not fully available');
+      }
+    } catch (error) {
+      console.error('Cache warmup failed:', error);
+    }
+  }
+
+  // Alias for delete method (del is commonly used)
+  async del(namespace: string, identifier: string | object): Promise<void> {
+    return this.delete(namespace, identifier);
+  }
 }
 
 // Export singleton instance
