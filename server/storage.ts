@@ -303,11 +303,13 @@ export class DatabaseStorage implements IStorage {
       id: r.id,
       productId: r.productId,
       retailerId: r.retailerId,
+      retailerProductId: null,
       price: r.price,
       originalPrice: r.originalPrice,
       isOnSale: r.isOnSale,
       inStock: r.inStock,
       url: r.url,
+      shippingInfo: null,
       lastUpdated: r.lastUpdated,
       priceHistory: r.priceHistory,
       retailer: r.retailer
@@ -341,7 +343,6 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getProducts(filters: SearchFilters = {}, userId?: string): Promise<ProductWithDetails[]> {
-    let query = db.select().from(products);
     const conditions = [];
 
     // Apply filters
@@ -383,29 +384,32 @@ export class DatabaseStorage implements IStorage {
       conditions.push(sql`${products.sizes} && ${JSON.stringify(filters.sizes)}`);
     }
 
+    // Build the query based on conditions and sorting
+    let query = db.select().from(products);
+    
     if (conditions.length > 0) {
-      query = query.where(and(...conditions));
+      query = db.select().from(products).where(and(...conditions));
     }
 
-    // Apply sorting
-    if (filters.sortBy) {
-      switch (filters.sortBy) {
-        case 'newest':
-          query = query.orderBy(desc(products.createdAt));
-          break;
-        case 'rating':
-          query = query.orderBy(desc(products.rating));
-          break;
-        // Price sorting will be handled after enrichment
-      }
-    }
-
-    // Apply pagination
+    // Apply sorting and pagination based on filters
     const limit = filters.limit || 20;
     const offset = ((filters.page || 1) - 1) * limit;
-    query = query.limit(limit).offset(offset);
-
-    const productResults = await query;
+    
+    let productResults: any[];
+    
+    if (filters.sortBy === 'newest') {
+      productResults = conditions.length > 0 
+        ? await db.select().from(products).where(and(...conditions)).orderBy(desc(products.createdAt)).limit(limit).offset(offset)
+        : await db.select().from(products).orderBy(desc(products.createdAt)).limit(limit).offset(offset);
+    } else if (filters.sortBy === 'rating') {
+      productResults = conditions.length > 0
+        ? await db.select().from(products).where(and(...conditions)).orderBy(desc(products.rating)).limit(limit).offset(offset)
+        : await db.select().from(products).orderBy(desc(products.rating)).limit(limit).offset(offset);
+    } else {
+      productResults = conditions.length > 0
+        ? await db.select().from(products).where(and(...conditions)).limit(limit).offset(offset)
+        : await db.select().from(products).limit(limit).offset(offset);
+    }
     
     // Enrich with details
     const enrichedProducts = await Promise.all(
@@ -584,11 +588,13 @@ export class DatabaseStorage implements IStorage {
       id: r.id,
       productId: r.productId,
       retailerId: r.retailerId,
+      retailerProductId: null,
       price: r.price,
       originalPrice: r.originalPrice,
       isOnSale: r.isOnSale,
       inStock: r.inStock,
       url: r.url,
+      shippingInfo: null,
       lastUpdated: r.lastUpdated,
       priceHistory: r.priceHistory,
       retailer: r.retailer
@@ -618,7 +624,7 @@ export class DatabaseStorage implements IStorage {
   async upsertUser(userData: UpsertUser): Promise<User> {
     const [user] = await db
       .insert(users)
-      .values(userData)
+      .values([userData])
       .onConflictDoUpdate({
         target: users.id,
         set: {
@@ -683,7 +689,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async addToWishlist(wishlistItem: InsertWishlist): Promise<Wishlist> {
-    const [newWishlistItem] = await db.insert(wishlist).values(wishlistItem).returning();
+    const [newWishlistItem] = await db.insert(wishlist).values([wishlistItem]).returning();
     return newWishlistItem;
   }
 
@@ -691,7 +697,7 @@ export class DatabaseStorage implements IStorage {
     const result = await db
       .delete(wishlist)
       .where(and(eq(wishlist.userId, userId), eq(wishlist.productId, productId)));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   async isProductWishlisted(userId: string, productId: number): Promise<boolean> {
@@ -705,7 +711,7 @@ export class DatabaseStorage implements IStorage {
 
 
   async recordInteraction(interaction: InsertUserInteraction): Promise<UserInteraction> {
-    const [newInteraction] = await db.insert(userInteractions).values(interaction).returning();
+    const [newInteraction] = await db.insert(userInteractions).values([interaction]).returning();
     return newInteraction;
   }
 
@@ -771,8 +777,8 @@ export class DatabaseStorage implements IStorage {
       .from(products)
       .where(inArray(products.id, viewedProductIds));
 
-    const brandIds = [...new Set(viewedProducts.map(p => p.brandId))];
-    const categoryIds = [...new Set(viewedProducts.map(p => p.categoryId))];
+    const brandIds = Array.from(new Set(viewedProducts.map(p => p.brandId)));
+    const categoryIds = Array.from(new Set(viewedProducts.map(p => p.categoryId)));
 
     // Find similar products
     const recommendedProducts = await db
@@ -815,6 +821,334 @@ export class DatabaseStorage implements IStorage {
       price: h.price,
       date: h.date?.toISOString() || new Date().toISOString()
     }));
+  }
+
+  // Creative Director Portfolio Methods
+  async getCreativeDirectorProfile(userId: number): Promise<any | undefined> {
+    return undefined;
+  }
+
+  async createCreativeDirectorProfile(profile: any): Promise<any> {
+    return profile;
+  }
+
+  async updateCreativeDirectorProfile(id: number, profile: any): Promise<any | undefined> {
+    return profile;
+  }
+
+  async getCreativeSubmissions(filters?: any): Promise<any[]> {
+    return [];
+  }
+
+  async getCreativeSubmission(id: number): Promise<any | undefined> {
+    return undefined;
+  }
+
+  async createCreativeSubmission(submission: any): Promise<any> {
+    return submission;
+  }
+
+  async updateCreativeSubmission(id: number, updates: any): Promise<any | undefined> {
+    return updates;
+  }
+
+  async createBrandReview(review: any): Promise<any> {
+    return review;
+  }
+
+  async getSubmissionReviews(submissionId: number): Promise<any[]> {
+    return [];
+  }
+
+  // Creator Profile Methods
+  async getCreatorProfile(userId: string): Promise<CreatorProfile | undefined> {
+    const [profile] = await db
+      .select()
+      .from(creatorProfiles)
+      .where(eq(creatorProfiles.userId, userId));
+    return profile;
+  }
+
+  async getCreatorProfileByUsername(username: string): Promise<CreatorProfile | undefined> {
+    const [profile] = await db
+      .select()
+      .from(creatorProfiles)
+      .where(eq(creatorProfiles.username, username));
+    return profile;
+  }
+
+  async createCreatorProfile(profile: InsertCreatorProfile): Promise<CreatorProfile> {
+    const [newProfile] = await db.insert(creatorProfiles).values([profile]).returning();
+    return newProfile;
+  }
+
+  async updateCreatorProfile(id: string, updates: Partial<InsertCreatorProfile>): Promise<CreatorProfile | undefined> {
+    const [updatedProfile] = await db
+      .update(creatorProfiles)
+      .set(updates)
+      .where(eq(creatorProfiles.id, id))
+      .returning();
+    return updatedProfile;
+  }
+
+  // Creator Posts
+  async getCreatorPosts(creatorId: string, limit: number = 10, offset: number = 0): Promise<CreatorPost[]> {
+    return await db
+      .select()
+      .from(creatorPosts)
+      .where(eq(creatorPosts.creatorId, creatorId))
+      .orderBy(desc(creatorPosts.createdAt))
+      .limit(limit)
+      .offset(offset);
+  }
+
+  async getCreatorPost(postId: string): Promise<CreatorPost | undefined> {
+    const [post] = await db
+      .select()
+      .from(creatorPosts)
+      .where(eq(creatorPosts.id, postId));
+    return post;
+  }
+
+  async createCreatorPost(post: InsertCreatorPost): Promise<CreatorPost> {
+    const [newPost] = await db.insert(creatorPosts).values([post]).returning();
+    return newPost;
+  }
+
+  async updateCreatorPost(postId: string, updates: Partial<InsertCreatorPost>): Promise<CreatorPost | undefined> {
+    const [updatedPost] = await db
+      .update(creatorPosts)
+      .set(updates)
+      .where(eq(creatorPosts.id, postId))
+      .returning();
+    return updatedPost;
+  }
+
+  async deleteCreatorPost(postId: string): Promise<boolean> {
+    const result = await db.delete(creatorPosts).where(eq(creatorPosts.id, postId));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  // Creator Followers
+  async getCreatorFollowers(creatorId: string): Promise<CreatorFollower[]> {
+    return await db
+      .select()
+      .from(creatorFollowers)
+      .where(eq(creatorFollowers.creatorId, creatorId));
+  }
+
+  async followCreator(follower: InsertCreatorFollower): Promise<CreatorFollower> {
+    const [newFollower] = await db.insert(creatorFollowers).values([follower]).returning();
+    return newFollower;
+  }
+
+  async unfollowCreator(creatorId: string, followerId: string): Promise<boolean> {
+    const result = await db
+      .delete(creatorFollowers)
+      .where(and(
+        eq(creatorFollowers.creatorId, creatorId),
+        eq(creatorFollowers.followerId, followerId)
+      ));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  async isFollowing(creatorId: string, followerId: string): Promise<boolean> {
+    const [follower] = await db
+      .select()
+      .from(creatorFollowers)
+      .where(and(
+        eq(creatorFollowers.creatorId, creatorId),
+        eq(creatorFollowers.followerId, followerId)
+      ));
+    return !!follower;
+  }
+
+  // Creator Tokens
+  async getCreatorToken(creatorId: string): Promise<CreatorToken | undefined> {
+    const [token] = await db
+      .select()
+      .from(creatorTokens)
+      .where(eq(creatorTokens.creatorId, creatorId));
+    return token;
+  }
+
+  async createCreatorToken(token: InsertCreatorToken): Promise<CreatorToken> {
+    const [newToken] = await db.insert(creatorTokens).values([token]).returning();
+    return newToken;
+  }
+
+  async updateCreatorToken(tokenId: string, updates: Partial<InsertCreatorToken>): Promise<CreatorToken | undefined> {
+    const [updatedToken] = await db
+      .update(creatorTokens)
+      .set(updates)
+      .where(eq(creatorTokens.id, tokenId))
+      .returning();
+    return updatedToken;
+  }
+
+  // Token Transactions
+  async getTokenTransactions(tokenId: string, limit: number = 50): Promise<TokenTransaction[]> {
+    return await db
+      .select()
+      .from(tokenTransactions)
+      .where(eq(tokenTransactions.tokenId, tokenId))
+      .orderBy(desc(tokenTransactions.createdAt))
+      .limit(limit);
+  }
+
+  async createTokenTransaction(transaction: InsertTokenTransaction): Promise<TokenTransaction> {
+    const [newTransaction] = await db.insert(tokenTransactions).values([transaction]).returning();
+    return newTransaction;
+  }
+
+  // Creator Rewards
+  async getCreatorRewards(creatorId: string): Promise<CreatorReward[]> {
+    return await db
+      .select()
+      .from(creatorRewards)
+      .where(eq(creatorRewards.creatorId, creatorId));
+  }
+
+  async createCreatorReward(reward: InsertCreatorReward): Promise<CreatorReward> {
+    const [newReward] = await db.insert(creatorRewards).values([reward]).returning();
+    return newReward;
+  }
+
+  async updateCreatorReward(rewardId: string, updates: Partial<InsertCreatorReward>): Promise<CreatorReward | undefined> {
+    const [updatedReward] = await db
+      .update(creatorRewards)
+      .set(updates)
+      .where(eq(creatorRewards.id, rewardId))
+      .returning();
+    return updatedReward;
+  }
+
+  // Creator Shop
+  async getCreatorShop(creatorId: string): Promise<CreatorShop | undefined> {
+    const [shop] = await db
+      .select()
+      .from(creatorShops)
+      .where(eq(creatorShops.creatorId, creatorId));
+    return shop;
+  }
+
+  async createCreatorShop(shop: InsertCreatorShop): Promise<CreatorShop> {
+    const [newShop] = await db.insert(creatorShops).values([shop]).returning();
+    return newShop;
+  }
+
+  async getCreatorProducts(shopId: string): Promise<CreatorProduct[]> {
+    return await db
+      .select()
+      .from(creatorProducts)
+      .where(eq(creatorProducts.shopId, shopId));
+  }
+
+  async createCreatorProduct(product: InsertCreatorProduct): Promise<CreatorProduct> {
+    const [newProduct] = await db.insert(creatorProducts).values([product]).returning();
+    return newProduct;
+  }
+
+  async updateCreatorProduct(productId: string, updates: Partial<InsertCreatorProduct>): Promise<CreatorProduct | undefined> {
+    const [updatedProduct] = await db
+      .update(creatorProducts)
+      .set(updates)
+      .where(eq(creatorProducts.id, productId))
+      .returning();
+    return updatedProduct;
+  }
+
+  // Creator Fundraisers
+  async getCreatorFundraisers(creatorId: string): Promise<CreatorFundraiser[]> {
+    return await db
+      .select()
+      .from(creatorFundraisers)
+      .where(eq(creatorFundraisers.creatorId, creatorId));
+  }
+
+  async createCreatorFundraiser(fundraiser: InsertCreatorFundraiser): Promise<CreatorFundraiser> {
+    const [newFundraiser] = await db.insert(creatorFundraisers).values([fundraiser]).returning();
+    return newFundraiser;
+  }
+
+  async updateCreatorFundraiser(fundraiserId: string, updates: Partial<InsertCreatorFundraiser>): Promise<CreatorFundraiser | undefined> {
+    const [updatedFundraiser] = await db
+      .update(creatorFundraisers)
+      .set(updates)
+      .where(eq(creatorFundraisers.id, fundraiserId))
+      .returning();
+    return updatedFundraiser;
+  }
+
+  // Creator Chat Rooms
+  async getCreatorChatRooms(creatorId: string): Promise<CreatorChatRoom[]> {
+    return await db
+      .select()
+      .from(creatorChatRooms)
+      .where(eq(creatorChatRooms.creatorId, creatorId));
+  }
+
+  async createCreatorChatRoom(chatRoom: InsertCreatorChatRoom): Promise<CreatorChatRoom> {
+    const [newChatRoom] = await db.insert(creatorChatRooms).values([chatRoom]).returning();
+    return newChatRoom;
+  }
+
+  // Creator Challenges
+  async getCreatorChallenges(creatorId: string): Promise<CreatorChallenge[]> {
+    return await db
+      .select()
+      .from(creatorChallenges)
+      .where(eq(creatorChallenges.creatorId, creatorId));
+  }
+
+  async createCreatorChallenge(challenge: InsertCreatorChallenge): Promise<CreatorChallenge> {
+    const [newChallenge] = await db.insert(creatorChallenges).values([challenge]).returning();
+    return newChallenge;
+  }
+
+  async updateCreatorChallenge(challengeId: string, updates: Partial<InsertCreatorChallenge>): Promise<CreatorChallenge | undefined> {
+    const [updatedChallenge] = await db
+      .update(creatorChallenges)
+      .set(updates)
+      .where(eq(creatorChallenges.id, challengeId))
+      .returning();
+    return updatedChallenge;
+  }
+
+  // Post Interactions
+  async createPostInteraction(interaction: InsertPostInteraction): Promise<PostInteraction> {
+    const [newInteraction] = await db.insert(postInteractions).values([interaction]).returning();
+    return newInteraction;
+  }
+
+  async getPostInteractions(postId: string, type?: string): Promise<PostInteraction[]> {
+    if (type) {
+      return await db
+        .select()
+        .from(postInteractions)
+        .where(and(
+          eq(postInteractions.postId, postId),
+          eq(postInteractions.type, type)
+        ));
+    }
+    
+    return await db
+      .select()
+      .from(postInteractions)
+      .where(eq(postInteractions.postId, postId));
+  }
+
+  // Charity Donations
+  async createCharityDonation(donation: InsertCharityDonation): Promise<CharityDonation> {
+    const [newDonation] = await db.insert(charityDonations).values([donation]).returning();
+    return newDonation;
+  }
+
+  async getCharityDonations(creatorId: string): Promise<CharityDonation[]> {
+    return await db
+      .select()
+      .from(charityDonations)
+      .where(eq(charityDonations.creatorId, creatorId));
   }
 }
 

@@ -6,8 +6,19 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Check, Crown, Sparkles, Star } from "lucide-react";
+import { Check, Crown, Sparkles, Star, LucideIcon } from "lucide-react";
 import Header from "@/components/header";
+
+interface SubscriptionTier {
+  id: string;
+  name: string;
+  price: number;
+  description: string;
+  features: string[];
+  icon: LucideIcon;
+  color: string;
+  badge: string;
+}
 
 // Make sure to call `loadStripe` outside of a component's render to avoid
 // recreating the `Stripe` object on every render.
@@ -16,7 +27,7 @@ if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
 }
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 
-const SubscriptionCheckoutForm = ({ selectedTier }: { selectedTier: any }) => {
+const SubscriptionCheckoutForm = ({ selectedTier }: { selectedTier: SubscriptionTier }) => {
   const stripe = useStripe();
   const elements = useElements();
   const { toast } = useToast();
@@ -67,10 +78,10 @@ const SubscriptionCheckoutForm = ({ selectedTier }: { selectedTier: any }) => {
 
 export default function SubscriptionCheckout() {
   const [clientSecret, setClientSecret] = useState("");
-  const [selectedTier, setSelectedTier] = useState(null);
+  const [selectedTier, setSelectedTier] = useState<SubscriptionTier | null>(null);
   const { toast } = useToast();
 
-  const subscriptionTiers = [
+  const subscriptionTiers: SubscriptionTier[] = [
     {
       id: "fashionsense_pro",
       name: "FashionSense Pro",
