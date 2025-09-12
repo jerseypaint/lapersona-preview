@@ -146,24 +146,24 @@ export default function CreatorProfilePage() {
   });
 
   // Map the database fields to the frontend interface
-  const mappedProfile: CreatorProfile | undefined = profile ? {
-    id: profile.id,
-    userId: profile.userId || profile.user_id,
-    username: profile.username,
-    displayName: profile.displayName || profile.display_name,
-    bio: profile.bio,
-    profileImage: profile.profileImageUrl || profile.profile_image_url || profile.profileImage,
-    coverImage: profile.coverImageUrl || profile.cover_image_url || profile.coverImage,
+  const mappedProfile: CreatorProfile | undefined = profile && typeof profile === 'object' && Object.keys(profile).length > 0 ? {
+    id: (profile as any).id || '',
+    userId: (profile as any).userId || (profile as any).user_id || '',
+    username: (profile as any).username || username || '',
+    displayName: (profile as any).displayName || (profile as any).display_name || username || '',
+    bio: (profile as any).bio || '',
+    profileImage: (profile as any).profileImageUrl || (profile as any).profile_image_url || (profile as any).profileImage || '',
+    coverImage: (profile as any).coverImageUrl || (profile as any).cover_image_url || (profile as any).coverImage || '',
     category: "Fashion Designer",
-    isVerified: profile.isVerified || profile.is_verified,
-    followerCount: profile.followersCount || profile.followers_count || profile.followerCount,
-    followingCount: profile.followingCount || profile.following_count || 892,
-    postCount: profile.postsCount || profile.posts_count || profile.postCount,
-    tokenSymbol: profile.tokenSymbol || profile.token_symbol,
-    walletAddress: profile.walletAddress || profile.wallet_address,
-    website: profile.website,
-    socialLinks: profile.socialLinks,
-    joinedAt: profile.createdAt || profile.created_at || profile.joinedAt
+    isVerified: (profile as any).isVerified || (profile as any).is_verified || false,
+    followerCount: (profile as any).followersCount || (profile as any).followers_count || (profile as any).followerCount || 0,
+    followingCount: (profile as any).followingCount || (profile as any).following_count || 892,
+    postCount: (profile as any).postsCount || (profile as any).posts_count || (profile as any).postCount || 0,
+    tokenSymbol: (profile as any).tokenSymbol || (profile as any).token_symbol || '',
+    walletAddress: (profile as any).walletAddress || (profile as any).wallet_address || '',
+    website: (profile as any).website || '',
+    socialLinks: (profile as any).socialLinks || {},
+    joinedAt: (profile as any).createdAt || (profile as any).created_at || (profile as any).joinedAt || new Date().toISOString()
   } : undefined;
   
   // Fetch creator posts
@@ -173,20 +173,20 @@ export default function CreatorProfilePage() {
   });
 
   // Map the database posts to the frontend interface
-  const posts: CreatorPost[] = postsData.map((post: any) => ({
-    id: post.id,
-    creatorId: post.creatorId || post.creator_id,
-    type: post.type as "photo" | "video" | "text",
-    content: post.title + (post.description ? `\n\n${post.description}` : ""),
-    media: post.mediaUrls || post.media_urls || [],
-    likeCount: post.likesCount || post.likes_count || 0,
-    commentCount: post.commentsCount || post.comments_count || 0,
-    shareCount: post.sharesCount || post.shares_count || 0,
-    saveCount: post.savesCount || post.saves_count || 0,
-    isLiked: post.isLiked || false,
-    isSaved: post.isSaved || false,
-    createdAt: post.createdAt || post.created_at
-  }));
+  const posts: CreatorPost[] = Array.isArray(postsData) ? postsData.map((post: any) => ({
+    id: post?.id || '',
+    creatorId: post?.creatorId || post?.creator_id || '',
+    type: (post?.type as "photo" | "video" | "text") || "text",
+    content: (post?.title || '') + (post?.description ? `\n\n${post.description}` : ""),
+    media: post?.mediaUrls || post?.media_urls || [],
+    likeCount: post?.likesCount || post?.likes_count || 0,
+    commentCount: post?.commentsCount || post?.comments_count || 0,
+    shareCount: post?.sharesCount || post?.shares_count || 0,
+    saveCount: post?.savesCount || post?.saves_count || 0,
+    isLiked: post?.isLiked || false,
+    isSaved: post?.isSaved || false,
+    createdAt: post?.createdAt || post?.created_at || new Date().toISOString()
+  })) : [];
 
   // Real fashion posts with actual images
   const samplePosts: CreatorPost[] = [
@@ -343,17 +343,17 @@ export default function CreatorProfilePage() {
     priceChange24h: 18.7
   };
   
-  const token: CreatorToken = tokenData ? {
-    id: tokenData.id,
-    creatorId: tokenData.creatorId || tokenData.creator_id,
-    name: tokenData.name,
-    symbol: tokenData.symbol,
-    totalSupply: tokenData.totalSupply || tokenData.total_supply || 1000000,
-    priceUsd: tokenData.priceUsd || tokenData.price_usd || 2.45,
-    marketCap: tokenData.marketCap || tokenData.market_cap || 2450000,
-    holdersCount: tokenData.holdersCount || tokenData.holders_count || 8934,
-    tradingVolume24h: tokenData.tradingVolume24h || tokenData.trading_volume_24h || 125000,
-    priceChange24h: tokenData.priceChange24h || tokenData.price_change_24h || 12.7
+  const token: CreatorToken = tokenData && typeof tokenData === 'object' && Object.keys(tokenData).length > 0 ? {
+    id: (tokenData as any)?.id || '',
+    creatorId: (tokenData as any)?.creatorId || (tokenData as any)?.creator_id || '',
+    name: (tokenData as any)?.name || '',
+    symbol: (tokenData as any)?.symbol || '',
+    totalSupply: (tokenData as any)?.totalSupply || (tokenData as any)?.total_supply || 1000000,
+    priceUsd: (tokenData as any)?.priceUsd || (tokenData as any)?.price_usd || 2.45,
+    marketCap: (tokenData as any)?.marketCap || (tokenData as any)?.market_cap || 2450000,
+    holdersCount: (tokenData as any)?.holdersCount || (tokenData as any)?.holders_count || 8934,
+    tradingVolume24h: (tokenData as any)?.tradingVolume24h || (tokenData as any)?.trading_volume_24h || 125000,
+    priceChange24h: (tokenData as any)?.priceChange24h || (tokenData as any)?.price_change_24h || 12.7
   } : sampleToken;
   
   // Check if user is following this creator
@@ -362,22 +362,21 @@ export default function CreatorProfilePage() {
     enabled: !!mappedProfile?.id && isAuthenticated,
   });
 
-  const isFollowing = followStatus?.following || false;
+  const isFollowing = followStatus && typeof followStatus === 'object' ? (followStatus as any)?.following || false : false;
 
   // Follow/unfollow mutation
   const followMutation = useMutation({
     mutationFn: async () => {
       if (!mappedProfile?.id) throw new Error("No profile ID");
-      return apiRequest(`/api/creators/follow/${mappedProfile.id}`, {
-        method: "POST",
-      });
+      return apiRequest("POST", `/api/creators/follow/${mappedProfile.id}`);
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: [`/api/creators/follow/${mappedProfile?.id}/status`] });
       queryClient.invalidateQueries({ queryKey: [`/api/creators/profile/${username}`] });
+      const isFollowingNow = data && typeof data === 'object' ? (data as any)?.following || false : false;
       toast({
-        title: data.following ? "Following creator" : "Unfollowed creator",
-        description: data.following 
+        title: isFollowingNow ? "Following creator" : "Unfollowed creator",
+        description: isFollowingNow 
           ? `You are now following ${mappedProfile?.displayName}` 
           : `You have unfollowed ${mappedProfile?.displayName}`,
       });
@@ -394,10 +393,7 @@ export default function CreatorProfilePage() {
   // Create post mutation
   const createPostMutation = useMutation({
     mutationFn: async (postData: any) => {
-      return apiRequest("/api/creators/posts", {
-        method: "POST",
-        body: JSON.stringify(postData),
-      });
+      return apiRequest("POST", "/api/creators/posts", postData);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [`/api/creators/profile/${username}/posts`] });
@@ -420,10 +416,7 @@ export default function CreatorProfilePage() {
   // Post interaction mutation (like, comment, share, save)
   const interactionMutation = useMutation({
     mutationFn: async ({ postId, type, comment }: { postId: string; type: string; comment?: string }) => {
-      return apiRequest(`/api/creators/posts/${postId}/interact`, {
-        method: "POST",
-        body: JSON.stringify({ type, comment }),
-      });
+      return apiRequest("POST", `/api/creators/posts/${postId}/interact`, { type, comment });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [`/api/creators/profile/${username}/posts`] });
@@ -598,11 +591,11 @@ export default function CreatorProfilePage() {
                 ) : (
                   <>
                     <Button 
-                      onClick={() => followMutation.mutate(profile.id)}
+                      onClick={() => followMutation.mutate()}
                       className="bg-black text-white hover:bg-gray-800"
                       disabled={followMutation.isPending}
                     >
-                      {followMutation.isPending ? "Loading..." : "Follow"}
+                      {followMutation.isPending ? "Loading..." : (isFollowing ? "Unfollow" : "Follow")}
                     </Button>
                     <Button 
                       variant="outline"
@@ -4213,7 +4206,7 @@ export default function CreatorProfilePage() {
       <Dialog open={showGiftModal} onOpenChange={setShowGiftModal}>
         <DialogContent className="max-w-md bg-white border-black">
           <DialogHeader>
-            <DialogTitle className="text-black">Send Gift to {profile.displayName}</DialogTitle>
+            <DialogTitle className="text-black">Send Gift to {mappedProfile?.displayName}</DialogTitle>
             <DialogDescription className="text-gray-600">
               Show your appreciation during the live stream
             </DialogDescription>
@@ -4362,7 +4355,7 @@ export default function CreatorProfilePage() {
       <Dialog open={showMessageModal} onOpenChange={setShowMessageModal}>
         <DialogContent className="max-w-md bg-white border-black">
           <DialogHeader>
-            <DialogTitle className="text-black">Message {profile.displayName}</DialogTitle>
+            <DialogTitle className="text-black">Message {mappedProfile?.displayName}</DialogTitle>
             <DialogDescription className="text-gray-600">
               Send a direct message to connect with this creator
             </DialogDescription>
@@ -4464,9 +4457,9 @@ export default function CreatorProfilePage() {
                   <Shield className="h-4 w-4 text-blue-600 mt-0.5" />
                   <div className="text-xs text-blue-800">
                     {messageType === "direct" ? (
-                      <p><strong>Private Message:</strong> Only you and {profile.displayName} will see this message. Messages are encrypted for privacy.</p>
+                      <p><strong>Private Message:</strong> Only you and {mappedProfile?.displayName} will see this message. Messages are encrypted for privacy.</p>
                     ) : (
-                      <p><strong>Public Comment:</strong> This message will be visible to other followers and may appear on {profile.displayName}'s public feed.</p>
+                      <p><strong>Public Comment:</strong> This message will be visible to other followers and may appear on {mappedProfile?.displayName}'s public feed.</p>
                     )}
                   </div>
                 </div>
@@ -4510,8 +4503,8 @@ export default function CreatorProfilePage() {
                 <h3 className="text-lg font-semibold text-black">Message Sent!</h3>
                 <p className="text-gray-600">
                   {messageType === "direct" 
-                    ? `Your private message has been sent to ${profile.displayName}. They'll be notified and can respond directly.`
-                    : `Your public comment has been posted to ${profile.displayName}'s feed. Other followers can now see and interact with it.`
+                    ? `Your private message has been sent to ${mappedProfile?.displayName}. They'll be notified and can respond directly.`
+                    : `Your public comment has been posted to ${mappedProfile?.displayName}'s feed. Other followers can now see and interact with it.`
                   }
                 </p>
               </div>
@@ -4545,7 +4538,7 @@ export default function CreatorProfilePage() {
               <div className="bg-gray-50 border border-gray-300 p-3 rounded-lg text-left">
                 <h4 className="font-medium text-black mb-2">What's Next?</h4>
                 <ul className="text-sm text-gray-600 space-y-1">
-                  <li>• Turn on notifications to get updates from {profile.displayName}</li>
+                  <li>• Turn on notifications to get updates from {mappedProfile?.displayName}</li>
                   <li>• Follow their other social media accounts</li>
                   <li>• Check out their shop for exclusive pieces</li>
                   <li>• Join their live streams and watch parties</li>
@@ -4560,7 +4553,7 @@ export default function CreatorProfilePage() {
       <Dialog open={showSubscriptionModal} onOpenChange={setShowSubscriptionModal}>
         <DialogContent className="max-w-lg bg-white border-black max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-black">Subscribe to {profile.displayName}</DialogTitle>
+            <DialogTitle className="text-black">Subscribe to {mappedProfile?.displayName}</DialogTitle>
             <DialogDescription className="text-gray-600">
               {subscriptionStep === "plan" && "Choose your subscription plan"}
               {subscriptionStep === "payment" && "Enter your payment information"}
@@ -4898,7 +4891,7 @@ export default function CreatorProfilePage() {
               <div className="space-y-2">
                 <h3 className="text-lg font-semibold text-black">Welcome to {selectedPlan === "premium" ? "Premium" : "VIP"}!</h3>
                 <p className="text-gray-600">
-                  Your subscription to {profile.displayName} is now active. You now have access to exclusive content and perks.
+                  Your subscription to {mappedProfile?.displayName} is now active. You now have access to exclusive content and perks.
                 </p>
               </div>
 
@@ -4964,7 +4957,7 @@ export default function CreatorProfilePage() {
       <Dialog open={showShareModal} onOpenChange={setShowShareModal}>
         <DialogContent className="max-w-md bg-white border-black">
           <DialogHeader>
-            <DialogTitle className="text-black">Share {profile.displayName}'s Profile</DialogTitle>
+            <DialogTitle className="text-black">Share {mappedProfile?.displayName}'s Profile</DialogTitle>
             <DialogDescription className="text-gray-600">
               Help others discover this amazing creator
             </DialogDescription>
@@ -4990,8 +4983,8 @@ export default function CreatorProfilePage() {
                 className="border-black text-black p-4 h-auto flex flex-col gap-2"
                 onClick={() => {
                   const shareData = {
-                    title: `Check out ${profile.displayName} on FashionSense`,
-                    text: `${profile.displayName} - ${profile.bio}`,
+                    title: `Check out ${mappedProfile?.displayName} on FashionSense`,
+                    text: `${mappedProfile?.displayName} - ${mappedProfile?.bio}`,
                     url: window.location.href
                   };
                   if (navigator.share) {
@@ -5007,7 +5000,7 @@ export default function CreatorProfilePage() {
                 variant="outline"
                 className="border-black text-black p-4 h-auto flex flex-col gap-2"
                 onClick={() => {
-                  window.open(`https://twitter.com/intent/tweet?text=Check out ${profile.displayName} on FashionSense&url=${encodeURIComponent(window.location.href)}`, '_blank');
+                  window.open(`https://twitter.com/intent/tweet?text=Check out ${mappedProfile?.displayName} on FashionSense&url=${encodeURIComponent(window.location.href)}`, '_blank');
                 }}
               >
                 <div className="text-2xl">𝕏</div>
