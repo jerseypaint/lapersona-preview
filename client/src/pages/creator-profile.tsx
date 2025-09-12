@@ -166,11 +166,9 @@ export default function CreatorProfilePage() {
     joinedAt: (profile as any).createdAt || (profile as any).created_at || (profile as any).joinedAt || new Date().toISOString()
   } : undefined;
   
-  // Fetch creator posts
-  const { data: postsData = [], isLoading: postsLoading } = useQuery({
-    queryKey: [`/api/creators/profile/${username}/posts`],
-    enabled: !!username && selectedTab === "posts",
-  });
+  // Skip fetching posts from backend to improve performance - using static posts only
+  const postsData: any[] = [];
+  const postsLoading = false;
 
   // Map the database posts to the frontend interface
   const posts: CreatorPost[] = Array.isArray(postsData) ? postsData.map((post: any) => ({
@@ -318,15 +316,13 @@ export default function CreatorProfilePage() {
     }
   ];
   
-  // Always show the first 3 PYER MOSS posts (BUBBLE 01, DROP 2, USOMAD), then any additional posts
-  const pyerMossPosts = samplePosts.slice(0, 3); // First 3 posts with the actual PYER MOSS images
-  const additionalPosts = posts.length > 0 ? posts : samplePosts.slice(3);
-  const displayPosts = [...pyerMossPosts, ...additionalPosts];
+  // Show only the first 3 PYER MOSS posts for faster loading
+  const displayPosts = samplePosts.slice(0, 3); // Only show the top 3 posts
   
-  // Fetch creator token from backend
+  // Fetch creator token from backend only when revenue tab is selected
   const { data: tokenData } = useQuery({
     queryKey: [`/api/creators/profile/${username}/token`],
-    enabled: !!username && selectedTab === "token",
+    enabled: !!username && selectedTab === "revenue", // Only fetch when revenue tab is active
   });
 
   // Map token data to the frontend interface or use sample data
@@ -784,16 +780,7 @@ export default function CreatorProfilePage() {
               ))}
             </div>
             
-            {/* Load More Button */}
-            <div className="mt-8 text-center">
-              <Button 
-                className="bg-black text-white hover:bg-gray-800 px-8 py-3"
-                onClick={() => toast({ title: "Loading more posts..." })}
-              >
-                <Plus className="h-5 w-5 mr-2" />
-                Load More Posts
-              </Button>
-            </div>
+            {/* Removed Load More button - showing only top 3 posts */}
           </TabsContent>
           
           {/* Revenue Tab - Creator Token & Monetization */}
