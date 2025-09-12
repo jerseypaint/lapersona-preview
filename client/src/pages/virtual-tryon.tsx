@@ -69,11 +69,7 @@ export default function VirtualTryOn() {
 
   const startTryOnMutation = useMutation({
     mutationFn: async (productId: number) => {
-      await apiRequest("/api/virtual-tryon/start", {
-        method: "POST",
-        body: JSON.stringify({ productId, measurements }),
-        headers: { "Content-Type": "application/json" },
-      });
+      await apiRequest("POST", "/api/virtual-tryon/start", { productId, measurements });
     },
     onSuccess: () => {
       toast({
@@ -99,38 +95,17 @@ export default function VirtualTryOn() {
     },
   });
 
-  const mockProducts = [
-    {
-      id: 1,
-      name: "Silk Midi Dress",
-      brand: "The Row",
-      price: "$1,890",
-      image: "/api/placeholder/300/400",
-      colors: ["Black", "Navy", "Cream"],
-      sizes: ["XS", "S", "M", "L"],
-      fit: "Relaxed"
-    },
-    {
-      id: 2,
-      name: "Cashmere Blazer",
-      brand: "Loro Piana",
-      price: "$3,200",
-      image: "/api/placeholder/300/400",
-      colors: ["Camel", "Navy", "Grey"],
-      sizes: ["34", "36", "38", "40"],
-      fit: "Tailored"
-    },
-    {
-      id: 3,
-      name: "High-Waist Trousers",
-      brand: "Bottega Veneta",
-      price: "$1,450",
-      image: "/api/placeholder/300/400",
-      colors: ["Black", "Brown", "Olive"],
-      sizes: ["24", "26", "28", "30"],
-      fit: "Slim"
-    }
-  ];
+  // Use real products from API instead of mock data
+  const productsToDisplay = recommendedProducts && Array.isArray(recommendedProducts) && recommendedProducts.length > 0 ? recommendedProducts.map((product: any) => ({
+    id: product.id,
+    name: product.name,
+    brand: product.brand?.name || product.brandName || 'Premium Brand',
+    price: `$${product.price || 0}`,
+    image: product.images?.[0] || product.image || '/api/fashion-media/image/product',
+    colors: product.colors || ["Black", "Navy", "Cream"],
+    sizes: product.sizes || ["XS", "S", "M", "L"],
+    fit: product.fit || "Regular"
+  })) : [];
 
   if (isLoading) {
     return (
@@ -216,8 +191,8 @@ export default function VirtualTryOn() {
                                   <Shirt className="h-24 w-24 text-white/60" />
                                 </div>
                                 <div className="bg-black/50 rounded-lg p-4">
-                                  <h3 className="font-semibold text-lg">{selectedProduct.name}</h3>
-                                  <p className="text-sm opacity-75">{selectedProduct.brand}</p>
+                                  <h3 className="font-semibold text-lg">{(selectedProduct as any).name}</h3>
+                                  <p className="text-sm opacity-75">{(selectedProduct as any).brand}</p>
                                   <Badge className="mt-2 bg-green-500">Perfect Fit - 96%</Badge>
                                 </div>
                               </div>
@@ -490,11 +465,11 @@ export default function VirtualTryOn() {
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-4">
-                        {mockProducts.map((product) => (
+                        {productsToDisplay.map((product: any) => (
                           <div 
                             key={product.id}
                             className={`relative p-4 border-2 rounded-xl cursor-pointer transition-all duration-300 ${
-                              selectedProduct?.id === product.id 
+                              (selectedProduct as any)?.id === product.id 
                                 ? 'border-black bg-gray-50 shadow-lg transform scale-[1.02]' 
                                 : 'border-gray-200 hover:border-gray-300 hover:shadow-md'
                             }`}
@@ -505,7 +480,7 @@ export default function VirtualTryOn() {
                                 <div className="w-20 h-24 bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg flex items-center justify-center">
                                   <Shirt className="h-8 w-8 text-gray-400" />
                                 </div>
-                                {selectedProduct?.id === product.id && (
+                                {(selectedProduct as any)?.id === product.id && (
                                   <div className="absolute -top-2 -right-2 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
                                     <Check className="h-3 w-3 text-white" />
                                   </div>
@@ -575,7 +550,7 @@ export default function VirtualTryOn() {
                         <div>
                           <Label className="text-sm font-medium">Colors</Label>
                           <div className="flex space-x-2 mt-2">
-                            {selectedProduct.colors.map((color, i) => (
+                            {(selectedProduct as any).colors.map((color: string, i: number) => (
                               <div key={i} className="w-8 h-8 rounded-full border-2 border-gray-200 cursor-pointer" />
                             ))}
                           </div>
@@ -583,7 +558,7 @@ export default function VirtualTryOn() {
                         <div>
                           <Label className="text-sm font-medium">Size</Label>
                           <div className="flex flex-wrap gap-2 mt-2">
-                            {selectedProduct.sizes.map((size, i) => (
+                            {(selectedProduct as any).sizes.map((size: string, i: number) => (
                               <Badge key={i} variant="outline" className="cursor-pointer hover:bg-gray-100">
                                 {size}
                               </Badge>

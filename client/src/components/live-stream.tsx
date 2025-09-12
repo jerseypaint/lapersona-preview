@@ -88,7 +88,7 @@ const LIVE_STREAMS: LiveStream[] = [
     streamer: {
       id: 'user1',
       username: 'FashionMaven',
-      avatar: '/api/placeholder/40/40',
+      avatar: '/api/fashion-media/image/creator-avatar',
       isVerified: true,
       followerCount: 125000
     },
@@ -96,7 +96,7 @@ const LIVE_STREAMS: LiveStream[] = [
     viewerCount: 2847,
     startTime: new Date(Date.now() - 1800000),
     duration: 1800,
-    thumbnailUrl: '/api/placeholder/320/180',
+    thumbnailUrl: '/api/fashion-media/image/stream-thumbnail',
     isLive: true,
     tags: ['summer', 'haul', 'affordable'],
     description: 'Trying on my latest summer finds from various brands!'
@@ -107,7 +107,7 @@ const LIVE_STREAMS: LiveStream[] = [
     streamer: {
       id: 'user2',
       username: 'VintageVibes',
-      avatar: '/api/placeholder/40/40',
+      avatar: '/api/fashion-media/image/creator-avatar',
       isVerified: true,
       followerCount: 89000
     },
@@ -115,7 +115,7 @@ const LIVE_STREAMS: LiveStream[] = [
     viewerCount: 1523,
     startTime: new Date(Date.now() - 3600000),
     duration: 3600,
-    thumbnailUrl: '/api/placeholder/320/180',
+    thumbnailUrl: '/api/fashion-media/image/stream-thumbnail',
     isLive: true,
     tags: ['vintage', 'styling', 'tips'],
     description: 'Learn how to incorporate vintage pieces into modern outfits'
@@ -126,7 +126,7 @@ const LIVE_STREAMS: LiveStream[] = [
     streamer: {
       id: 'user3',
       username: 'LuxuryLess',
-      avatar: '/api/placeholder/40/40',
+      avatar: '/api/fashion-media/image/creator-avatar',
       isVerified: false,
       followerCount: 45000
     },
@@ -134,7 +134,7 @@ const LIVE_STREAMS: LiveStream[] = [
     viewerCount: 892,
     startTime: new Date(Date.now() - 900000),
     duration: 900,
-    thumbnailUrl: '/api/placeholder/320/180',
+    thumbnailUrl: '/api/fashion-media/image/stream-thumbnail',
     isLive: true,
     tags: ['designer', 'dupes', 'comparison'],
     description: 'Testing expensive vs affordable fashion alternatives'

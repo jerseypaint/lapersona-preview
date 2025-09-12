@@ -30,7 +30,7 @@ export default function CategoryShowcase() {
               style={{ animationDelay: `${index * 150}ms` }}
             >
               <img
-                src={category.image || "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3"}
+                src={category.image || "/api/fashion-media/image/category"}
                 alt={`${category.name} fashion`}
                 className="w-full h-full object-cover group-hover:scale-110 transition-all duration-700 ease-out"
               />

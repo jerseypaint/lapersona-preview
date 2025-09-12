@@ -19,7 +19,7 @@ import {
   Clock, TrendingUp, Users, Globe, Zap, Camera, Video, Edit3, Send,
   Crown, Sparkles, Play, Image as ImageIcon, BarChart3, CheckCircle,
   Plus, Flame, FileText, Archive, Download, Upload, Calendar, Tag,
-  Star, Award, Trending, Activity, Target, Settings, ChevronRight,
+  Star, Award, TrendingUp as Trending, Activity, Target, Settings, ChevronRight,
   ExternalLink, Copy, Flag, ThumbsUp, ThumbsDown, MoreHorizontal,
   Rss, Newspaper, Mic, Radio, Tv, MonitorPlay, Smartphone, Tablet,
   Laptop, Watch, Headphones, Volume2, Bell, AlertCircle, Info
@@ -238,7 +238,7 @@ export default function FashionNewsEditorial() {
       author: {
         name: 'Isabella Rodriguez',
         title: 'Senior Fashion Editor',
-        avatar: '/api/placeholder/150/150',
+        avatar: '/api/fashion-media/image/creator-avatar',
         verified: true,
         followers: 125000,
         bio: 'Award-winning fashion journalist with 15+ years covering international fashion weeks'
@@ -257,8 +257,8 @@ export default function FashionNewsEditorial() {
       premium: true,
       exclusive: true,
       featured: true,
-      coverImage: '/api/placeholder/600/400',
-      gallery: ['/api/placeholder/400/300', '/api/placeholder/400/300', '/api/placeholder/400/300'],
+      coverImage: '/api/fashion-media/image/editorial',
+      gallery: ['/api/fashion-media/image/gallery', '/api/fashion-media/image/gallery', '/api/fashion-media/image/gallery'],
       seoScore: 94,
       engagementRate: 8.7,
       revenueGenerated: 2847,
@@ -282,7 +282,7 @@ export default function FashionNewsEditorial() {
       author: {
         name: 'Marcus Chen',
         title: 'Beauty & Tech Correspondent',
-        avatar: '/api/placeholder/150/150',
+        avatar: '/api/fashion-media/image/creator-avatar',
         verified: true,
         followers: 89000,
         bio: 'Technology and beauty expert covering innovation in cosmetics and digital transformation'
@@ -300,7 +300,7 @@ export default function FashionNewsEditorial() {
       premium: false,
       exclusive: false,
       featured: true,
-      coverImage: '/api/placeholder/600/400',
+      coverImage: '/api/fashion-media/image/editorial',
       seoScore: 91,
       engagementRate: 7.8,
       revenueGenerated: 1567,
@@ -322,7 +322,7 @@ export default function FashionNewsEditorial() {
       author: {
         name: 'Dr. Sarah Green',
         title: 'Sustainability Editor',
-        avatar: '/api/placeholder/150/150',
+        avatar: '/api/fashion-media/image/creator-avatar',
         verified: true,
         followers: 67000,
         bio: 'Environmental scientist turned fashion sustainability advocate and policy expert'
@@ -340,7 +340,7 @@ export default function FashionNewsEditorial() {
       premium: true,
       exclusive: false,
       featured: false,
-      coverImage: '/api/placeholder/600/400',
+      coverImage: '/api/fashion-media/image/editorial',
       seoScore: 88,
       engagementRate: 6.9,
       revenueGenerated: 987,
@@ -362,7 +362,7 @@ export default function FashionNewsEditorial() {
       author: {
         name: 'Zoe Martinez',
         title: 'Street Style Photographer',
-        avatar: '/api/placeholder/150/150',
+        avatar: '/api/fashion-media/image/creator-avatar',
         verified: true,
         followers: 156000,
         bio: 'Documentary photographer capturing authentic street fashion across global cities'
@@ -380,7 +380,7 @@ export default function FashionNewsEditorial() {
       premium: false,
       exclusive: false,
       featured: true,
-      coverImage: '/api/placeholder/600/400',
+      coverImage: '/api/fashion-media/image/editorial',
       seoScore: 92,
       engagementRate: 9.2,
       revenueGenerated: 3245,

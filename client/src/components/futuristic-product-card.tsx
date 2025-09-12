@@ -29,7 +29,7 @@ export function FuturisticProductCard({
   onWishlistToggle, 
   onQuickView 
 }: FuturisticProductCardProps) {
-  const imageUrl = product.images?.[0] || '/api/placeholder/400/600';
+  const imageUrl = product.images?.[0] || '/api/fashion-media/image/product';
   const price = product.minPrice === product.maxPrice ? 
     `$${product.minPrice}` : 
     `$${product.minPrice} - $${product.maxPrice}`;

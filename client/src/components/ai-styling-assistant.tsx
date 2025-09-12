@@ -183,7 +183,7 @@ export function AIStylingAssistant() {
       {
         id: "SA001",
         analysisType: "Complete Style Assessment",
-        imageUrl: "/api/placeholder/400/600",
+        imageUrl: "/api/fashion-media/image/outfit",
         overallRating: 4.2,
         styleCategory: "Business Professional",
         bodyType: "Rectangle",
@@ -236,7 +236,7 @@ export function AIStylingAssistant() {
       {
         id: "SA002",
         analysisType: "Casual Weekend Assessment",
-        imageUrl: "/api/placeholder/400/600",
+        imageUrl: "/api/fashion-media/image/outfit",
         overallRating: 3.6,
         styleCategory: "Casual Chic",
         bodyType: "Pear",
@@ -289,7 +289,7 @@ export function AIStylingAssistant() {
       {
         id: "SA003",
         analysisType: "Evening Event Analysis",
-        imageUrl: "/api/placeholder/400/600",
+        imageUrl: "/api/fashion-media/image/outfit",
         overallRating: 4.8,
         styleCategory: "Elegant Evening",
         bodyType: "Hourglass",

@@ -635,7 +635,7 @@ export function DesignerShowcase() {
                   <CardContent className="p-4">
                     <div className="flex items-center space-x-3 mb-3">
                       <Avatar className="w-8 h-8">
-                        <AvatarImage src={`/api/placeholder/32/32`} />
+                        <AvatarImage src={`/api/fashion-media/image/creator-avatar`} />
                         <AvatarFallback>D</AvatarFallback>
                       </Avatar>
                       <div>
@@ -928,7 +928,7 @@ export function DesignerShowcase() {
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center space-x-3">
                         <Avatar className="w-10 h-10">
-                          <AvatarImage src={`/api/placeholder/40/40`} />
+                          <AvatarImage src={`/api/fashion-media/image/creator-avatar`} />
                           <AvatarFallback>D</AvatarFallback>
                         </Avatar>
                         <div>

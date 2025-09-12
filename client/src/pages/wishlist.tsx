@@ -33,16 +33,19 @@ export default function Wishlist() {
 
   // Handle move to cart
   const handleMoveToCart = async (item: any) => {
-    const product = item.product || item;
-    const productId = item.productId || item.id;
+    // Only access item.product if it exists, otherwise we have incomplete data
+    if (!item.product) return;
+    
+    const product = item.product;
+    const productId = item.productId;
     
     // Add to cart
     addToCart({
       productId: String(productId),
       name: product.name,
-      brand: product.brand || product.brandName || 'Unknown',
+      brand: product.brand || 'Unknown',
       price: product.price,
-      image: product.images?.[0] || product.image || '/api/placeholder/300/400',
+      image: product.image || '/api/fashion-media/image/product',
       quantity: 1
     });
     
@@ -133,10 +136,13 @@ export default function Wishlist() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {wishlist.map((item) => {
-          const product = item.product || item;
-          const productId = item.productId || item.id;
+          // Skip items without product data
+          if (!item.product) return null;
+          
+          const product = item.product;
+          const productId = item.productId;
           const isProcessing = processingItems.has(productId);
-          const brandName = product.brand?.name || product.brandName || product.brand || 'Unknown Brand';
+          const brandName = product.brand || 'Unknown Brand';
           
           return (
             <Card key={item.id} className="overflow-hidden group">
@@ -144,11 +150,11 @@ export default function Wishlist() {
                 {/* Product Image */}
                 <div className="relative aspect-[3/4] overflow-hidden bg-gray-100">
                   <img
-                    src={product.images?.[0] || product.image || '/api/placeholder/300/400'}
+                    src={product.image || '/api/fashion-media/image/product'}
                     alt={product.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     onError={(e) => {
-                      e.currentTarget.src = '/api/placeholder/300/400';
+                      e.currentTarget.src = '/api/fashion-media/image/product';
                     }}
                   />
                   <Badge className="absolute top-2 right-2 bg-red-500 text-white">
@@ -166,16 +172,6 @@ export default function Wishlist() {
                   
                   <div className="flex items-center gap-2">
                     <span className="text-lg font-bold">${product.price}</span>
-                    {product.originalPrice && product.originalPrice > product.price && (
-                      <>
-                        <span className="text-sm text-muted-foreground line-through">
-                          ${product.originalPrice}
-                        </span>
-                        <Badge variant="secondary" className="text-xs">
-                          {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF
-                        </Badge>
-                      </>
-                    )}
                   </div>
 
                   {/* Action Buttons */}
@@ -232,8 +228,7 @@ export default function Wishlist() {
                 <span className="text-muted-foreground">Estimated Total:</span>
                 <span className="font-semibold">
                   ${wishlist.reduce((sum, item) => {
-                    const product = item.product || item;
-                    const price = product.price || 0;
+                    const price = item.product?.price || 0;
                     return sum + price;
                   }, 0).toFixed(2)}
                 </span>

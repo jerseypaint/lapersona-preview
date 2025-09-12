@@ -72,7 +72,7 @@ export default function ProductCard({ product, onWishlistToggle, showAffiliateIn
         {/* Product Image */}
         <div className="aspect-[3/4] overflow-hidden rounded-t-3xl">
           <img
-            src={product.images?.[0] || "/api/placeholder/300/400"}
+            src={product.images?.[0] || "/api/fashion-media/image/product"}
             alt={product.name}
             className="w-full h-full object-cover group-hover:scale-110 transition-all duration-500 ease-out"
           />

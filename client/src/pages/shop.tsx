@@ -599,7 +599,7 @@ export default function Shop() {
                     </button>
 
                     <img 
-                      src={product.images[0] || `https://via.placeholder.com/400x600/f8f8f8/333?text=${encodeURIComponent(product.name)}`} 
+                      src={product.images[0] || '/api/fashion-media/image/product'} 
                       alt={product.name}
                       className="w-full aspect-[3/4] object-cover"
                     />
@@ -665,7 +665,7 @@ export default function Shop() {
               <div className="space-y-4">
                 <div className="overflow-hidden">
                   <img 
-                    src={selectedProduct.images[0] || `https://via.placeholder.com/600x800/f8f8f8/333?text=${encodeURIComponent(selectedProduct.name)}`} 
+                    src={selectedProduct.images[0] || '/api/fashion-media/image/product'} 
                     alt={selectedProduct.name}
                     className="w-full"
                   />

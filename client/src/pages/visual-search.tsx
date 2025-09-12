@@ -76,15 +76,15 @@ export default function VisualSearch() {
           name: "Structured Wool Blazer",
           slug: "structured-wool-blazer",
           description: "Tailored blazer with sharp shoulders and clean lines, perfect for professional settings",
-          images: ["/api/placeholder/400/500"],
-          brand: { id: 1, name: "The Row", slug: "the-row", website: null, logo: null, apiIntegration: null, isLuxury: true },
+          images: ["/api/fashion-media/image/product"],
+          brand: { id: 1, name: "The Row", slug: "the-row", description: null, website: null, logo: null, apiIntegration: null, isLuxury: true },
           category: { id: 1, name: "Blazers", slug: "blazers", image: null, parentId: null },
           retailers: [
             { id: 1, retailer: { id: 1, name: "Net-A-Porter", website: "netaporter.com", logo: null, apiIntegration: null, isPartner: true }, 
-              productId: "1", retailerId: "1", price: "2890", url: "https://netaporter.com/product/1", lastUpdated: new Date(), priceHistory: [] }
+              productId: 1, retailerId: 1, retailerProductId: null, price: "2890", originalPrice: null, isOnSale: false, inStock: true, url: "https://netaporter.com/product/1", shippingInfo: null, lastUpdated: new Date(), priceHistory: [] }
           ],
-          minPrice: 2890,
-          maxPrice: 2890,
+          minPrice: "2890",
+          maxPrice: "2890",
           colors: ["Black", "Navy", "Charcoal"],
           sizes: ["34", "36", "38", "40"],
           materials: ["Wool", "Silk Lining"],
@@ -93,32 +93,38 @@ export default function VisualSearch() {
           hasPriceAlert: false,
           recommendationScore: 0.96,
           isNew: false,
+          isOnSale: false,
           isTrending: true,
           rating: "4.9",
           reviewCount: 234,
           categoryId: 1,
           brandId: 1,
-          sku: null,
+          price: "2890",
+          originalPrice: null,
+          material: "Wool",
+          careInstructions: "Dry clean only",
+          sustainabilityRating: 4,
+          affiliateUrl: "https://netaporter.com/product/1",
+          externalId: "NAP-001",
+          inStock: true,
+          styleVector: null,
           tags: null,
-          metaTitle: null,
-          metaDescription: null,
-          createdAt: new Date(),
-          updatedAt: new Date()
+          createdAt: new Date()
         },
         {
           id: 2,
           name: "High-Waist Tailored Trousers",
           slug: "high-waist-tailored-trousers",
           description: "Elegant high-waisted trousers with a contemporary fit and sophisticated silhouette",
-          images: ["/api/placeholder/400/500"],
-          brand: { id: 2, name: "Bottega Veneta", slug: "bottega-veneta", website: null, logo: null, apiIntegration: null, isLuxury: true },
+          images: ["/api/fashion-media/image/product"],
+          brand: { id: 2, name: "Bottega Veneta", slug: "bottega-veneta", description: null, website: null, logo: null, apiIntegration: null, isLuxury: true },
           category: { id: 2, name: "Trousers", slug: "trousers", image: null, parentId: null },
           retailers: [
             { id: 2, retailer: { id: 2, name: "Matches Fashion", website: "matchesfashion.com", logo: null, apiIntegration: null, isPartner: true }, 
-              productId: "2", retailerId: "2", price: "1650", url: "https://matchesfashion.com/product/2", lastUpdated: new Date(), priceHistory: [] }
+              productId: 2, retailerId: 2, retailerProductId: null, price: "1650", originalPrice: null, isOnSale: false, inStock: true, url: "https://matchesfashion.com/product/2", shippingInfo: null, lastUpdated: new Date(), priceHistory: [] }
           ],
-          minPrice: 1650,
-          maxPrice: 1650,
+          minPrice: "1650",
+          maxPrice: "1650",
           colors: ["Black", "Charcoal", "Navy"],
           sizes: ["24", "26", "28", "30"],
           materials: ["Wool", "Elastane"],
@@ -127,32 +133,38 @@ export default function VisualSearch() {
           hasPriceAlert: false,
           recommendationScore: 0.92,
           isNew: false,
+          isOnSale: false,
           isTrending: false,
           rating: "4.7",
           reviewCount: 156,
           categoryId: 2,
           brandId: 2,
-          sku: null,
+          price: "1650",
+          originalPrice: null,
+          material: "Wool",
+          careInstructions: "Dry clean only",
+          sustainabilityRating: 4,
+          affiliateUrl: "https://matchesfashion.com/product/2",
+          externalId: "MF-002",
+          inStock: true,
+          styleVector: null,
           tags: null,
-          metaTitle: null,
-          metaDescription: null,
-          createdAt: new Date(),
-          updatedAt: new Date()
+          createdAt: new Date()
         },
         {
           id: 3,
           name: "Minimal Leather Handbag",
           slug: "minimal-leather-handbag",
           description: "Understated luxury handbag crafted from finest Italian leather with clean architectural lines",
-          images: ["/api/placeholder/400/500"],
-          brand: { id: 3, name: "Loro Piana", slug: "loro-piana", website: null, logo: null, apiIntegration: null, isLuxury: true },
+          images: ["/api/fashion-media/image/product"],
+          brand: { id: 3, name: "Loro Piana", slug: "loro-piana", description: null, website: null, logo: null, apiIntegration: null, isLuxury: true },
           category: { id: 3, name: "Handbags", slug: "handbags", image: null, parentId: null },
           retailers: [
             { id: 3, retailer: { id: 3, name: "Farfetch", website: "farfetch.com", logo: null, apiIntegration: null, isPartner: true }, 
-              productId: "3", retailerId: "3", price: "3200", url: "https://farfetch.com/product/3", lastUpdated: new Date(), priceHistory: [] }
+              productId: 3, retailerId: 3, retailerProductId: null, price: "3200", originalPrice: null, isOnSale: false, inStock: true, url: "https://farfetch.com/product/3", shippingInfo: null, lastUpdated: new Date(), priceHistory: [] }
           ],
-          minPrice: 3200,
-          maxPrice: 3200,
+          minPrice: "3200",
+          maxPrice: "3200",
           colors: ["Black", "Brown", "Grey"],
           sizes: ["One Size"],
           materials: ["Leather"],
@@ -161,17 +173,23 @@ export default function VisualSearch() {
           hasPriceAlert: false,
           recommendationScore: 0.88,
           isNew: true,
+          isOnSale: false,
           isTrending: false,
           rating: "4.8",
           reviewCount: 89,
           categoryId: 3,
           brandId: 3,
-          sku: null,
+          price: "3200",
+          originalPrice: null,
+          material: "Leather",
+          careInstructions: "Professional leather care",
+          sustainabilityRating: 5,
+          affiliateUrl: "https://farfetch.com/product/3",
+          externalId: "FF-003",
+          inStock: true,
+          styleVector: null,
           tags: null,
-          metaTitle: null,
-          metaDescription: null,
-          createdAt: new Date(),
-          updatedAt: new Date()
+          createdAt: new Date()
         }
       ];
       
@@ -497,7 +515,7 @@ export default function VisualSearch() {
                         <div key={brand} className="space-y-2">
                           <div className="flex items-center justify-between">
                             <span className="font-medium">{brand}</span>
-                            <Badge className="bg-black text-white">{score}%</Badge>
+                            <Badge className="bg-black text-white">{score as any}%</Badge>
                           </div>
                           <Progress value={score as number} className="h-2" />
                         </div>

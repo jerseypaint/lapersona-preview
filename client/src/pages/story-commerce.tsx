@@ -126,10 +126,10 @@ export default function StoryCommerce() {
       id: 1,
       creatorId: 'beauty_guru_sarah',
       creatorName: 'Sarah Beauty',
-      creatorAvatar: '/api/placeholder/avatar1.jpg',
+      creatorAvatar: '/api/fashion-media/image/creator-avatar',
       content: {
         type: 'video',
-        url: '/api/placeholder/beauty-tutorial.mp4',
+        url: '/api/fashion-media/video/beauty-tutorial',
         duration: 30
       },
       products: [
@@ -138,7 +138,7 @@ export default function StoryCommerce() {
           name: 'Luxury Foundation',
           price: 89,
           brand: 'Charlotte Tilbury',
-          image: '/api/placeholder/foundation.jpg',
+          image: '/api/fashion-media/image/product',
           position: { x: 70, y: 40 },
           affiliateCommission: 15,
           stockLevel: 12,
@@ -149,7 +149,7 @@ export default function StoryCommerce() {
           name: 'Highlighter Palette',
           price: 52,
           brand: 'Fenty Beauty',
-          image: '/api/placeholder/highlighter.jpg',
+          image: '/api/fashion-media/image/product',
           position: { x: 30, y: 60 },
           affiliateCommission: 12,
           stockLevel: 5
