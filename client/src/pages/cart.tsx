@@ -91,7 +91,7 @@ export default function Cart() {
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-full sm:w-32 h-48 sm:h-32 object-cover rounded-lg">
+                      className="w-full sm:w-32 h-48 sm:h-32 object-cover rounded-lg"
                     />
                     <div className="flex-1">
                       <div className="flex justify-between mb-2">
