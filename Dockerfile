@@ -1,6 +1,6 @@
 # Multi-stage Dockerfile for PERSONA Fashion Platform
 # Stage 1: Dependencies
-FROM node:20-alpine AS deps
+FROM node:24-alpine AS deps
 RUN apk add --no-cache libc6-compat python3 make g++
 WORKDIR /app
 
@@ -13,7 +13,7 @@ RUN npm ci --only=production && \
     npm cache clean --force
 
 # Stage 2: Build Dependencies
-FROM node:20-alpine AS build-deps
+FROM node:24-alpine AS build-deps
 RUN apk add --no-cache libc6-compat python3 make g++
 WORKDIR /app
 
@@ -25,7 +25,7 @@ RUN npm ci && \
     npm cache clean --force
 
 # Stage 3: Builder
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
@@ -39,7 +39,7 @@ COPY . .
 RUN npm run build
 
 # Stage 4: Production Runner
-FROM node:20-alpine AS runner
+FROM node:24-alpine AS runner
 WORKDIR /app
 
 # Install dumb-init for proper signal handling
